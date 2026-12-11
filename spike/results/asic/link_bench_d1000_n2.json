@@ -1,0 +1,59 @@
+{
+  "achieved_period_ps": 1677.25,
+  "bench": "link",
+  "cell_area_um2": 279.0,
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 7,
+    "end": "g_data[23]",
+    "report": "Startpoint: u_grp/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_1_Y_DFFASRHQNx1_ASAP7_75t_R_D\n            (rising edge-triggered flip-flop clocked by clk)\nEndpoint: g_data[23] (output port clocked by clk)\nPath Group: clk\nPath Type: max\n\nFanout   Delay    Time   Description\n---------------------------------------------------------------\n          0.00    0.00   clock clk (rise edge)\n       1483.85 1483.85   clock network delay (propagated)\n          0.00 1483.85 ^ u_grp/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_1_Y_DFFASRHQNx1_ASAP7_75t_R_D/CLK (DFFASRHQNx1_ASAP7_75t_R)\n         64.54 1548.40 v u_grp/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_1_Y_DFFASRHQNx1_ASAP7_75t_R_D/QN (DFFASRHQNx1_ASAP7_75t_R)\n     1                   u_grp/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_1_A (net)\n         26.22 1574.61 v rebuffer190/Y (BUFx6f_ASAP7_75t_R)\n     4                   net190 (net)\n         28.17 1602.78 v repeater145/Y (BUFx12f_ASAP7_75t_R)\n     6                   net145 (net)\n         18.10 1620.88 v split196/Y (BUFx12f_ASAP7_75t_R)\n     7                   net196 (net)\n         20.44 1641.33 v u_grp/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_1_A_AND2x2_ASAP7_75t_R_A_8/Y (AND2x2_ASAP7_75t_R)\n     1                   u_grp/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_1_A_AND2x2_ASAP7_75t_R_A_8_Y (net)\n         34.60 1675.92 v u_grp/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_1_A_AND2x2_ASAP7_75t_R_A_8_Y_AO21x1_ASAP7_75t_R_B/Y (AO21x2_ASAP7_75t_R)\n     1                   g_data[23] (net)\n          1.33 1677.25 v g_data[23] (out)\n               1677.25   data arrival time\n\n        500.00  500.00   clock clk (rise edge)\n          0.00  500.00   clock network delay (propagated)\n          0.00  500.00   clock reconvergence pessimism\n          0.00  500.00   output external delay\n                500.00   data required time\n---------------------------------------------------------------\n                500.00   data required time\n               -1677.25   data arrival time\n---------------------------------------------------------------\n               -1177.25   slack (VIOLATED)",
+    "start": "u_grp/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_1_Y_DFFASRHQNx1_ASAP7_75t_R_D"
+  },
+  "detail_route": false,
+  "die_um": [
+    1010.0,
+    40.0
+  ],
+  "distance_um": 1000,
+  "fmax_mhz": 596.2,
+  "keep_hier": true,
+  "link_stages": 2,
+  "max_fanout": 16,
+  "met": false,
+  "period_ps": 500,
+  "planned": [
+    2,
+    500.0
+  ],
+  "pnr_s": 27.0,
+  "reg2reg": {
+    "achieved_period_ps": 1177.57,
+    "end": "g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28_Y_DFFHQx4_ASAP7_75t_R_D",
+    "endpoints_listed": 0,
+    "fmax_mhz": 849.2,
+    "met": false,
+    "note": "reg->reg only, same post-global-route parasitics as the all-paths numbers; TNS summed over endpoints listed (cap 20000)",
+    "report": "Startpoint: u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_Y_DFFASRHQNx1_ASAP7_75t_R_D\n            (rising edge-triggered flip-flop clocked by clk)\nEndpoint: g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28_Y_DFFHQx4_ASAP7_75t_R_D\n          (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\nFanout   Delay    Time   Description\n---------------------------------------------------------------\n          0.00    0.00   clock clk (rise edge)\n       1486.68 1486.68   clock network delay (propagated)\n          0.00 1486.68 ^ u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_Y_DFFASRHQNx1_ASAP7_75t_R_D/CLK (DFFASRHQNx1_ASAP7_75t_R)\n        121.16 1607.84 v u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_Y_DFFASRHQNx1_ASAP7_75t_R_D/QN (DFFASRHQNx1_ASAP7_75t_R)\n     4                   u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_A (net)\n         22.53 1630.37 v repeater135/A (BUFx6f_ASAP7_75t_R)\n         52.85 1683.22 v repeater135/Y (BUFx6f_ASAP7_75t_R)\n    15                   net135 (net)\n          0.02 1683.24 v u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_A_AND2x2_ASAP7_75t_R_A_12/A (AND2x2_ASAP7_75t_R)\n         26.59 1709.83 v u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_A_AND2x2_ASAP7_75t_R_A_12/Y (AND2x2_ASAP7_75t_R)\n     1                   u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_A_AND2x2_ASAP7_75t_R_A_12_Y (net)\n          0.30 1710.14 v u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_A_AND2x2_ASAP7_75t_R_A_12_Y_AO21x1_ASAP7_75t_R_B/B (AO21x2_ASAP7_75t_R)\n         50.52 1760.66 v u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_A_AND2x2_ASAP7_75t_R_A_12_Y_AO21x1_ASAP7_75t_R_B/Y (AO21x2_ASAP7_75t_R)\n     1                   d[0][3] (net)\n         32.25 1792.91 v repeater16/A (BUFx16f_ASAP7_75t_R)\n         51.44 1844.35 v repeater16/Y (BUFx16f_ASAP7_75t_R)\n     2                   net16 (net)\n         45.24 1889.59 v g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28_B_AND3x1_ASAP7_75t_R_Y/C (AND3x1_ASAP7_75t_R)\n         47.37 1936.96 v g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28_B_AND3x1_ASAP7_75t_R_Y/Y (AND3x1_ASAP7_75t_R)\n     1                   g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28_B (net)\n          0.37 1937.33 v g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28/B (AO21x1_ASAP7_75t_R)\n         27.95 1965.28 v g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28/Y (AO21x1_ASAP7_75t_R)\n     1                   g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28_Y (net)\n          0.20 1965.47 v g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28_Y_DFFHQx4_ASAP7_75t_R_D/D (DFFHQx4_ASAP7_75t_R)\n               1965.47   data arrival time\n\n        500.00  500.00   clock clk (rise edge)\n        786.34 1286.34   clock network delay (propagated)\n          0.00 1286.34   clock reconvergence pessimism\n               1286.34 ^ g_hop[0].u_link/in_valid_AND2x2_ASAP7_75t_R_B_Y_XNOR2x2_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_A_Y_AND3x1_ASAP7_75t_R_B_Y_AO21x1_ASAP7_75t_R_B_A2_AO21x1_ASAP7_75t_R_A2_28_Y_DFFHQx4_ASAP7_75t_R_D/CLK (DFFHQx4_ASAP7_75t_R)\n          1.57 1287.91   library setup time\n               1287.91   data required time\n---------------------------------------------------------------\n               1287.91   data required time\n               -1965.47   data arrival time\n---------------------------------------------------------------\n               -677.57   slack (VIOLATED)",
+    "start": "u_hub/out_ready_AND2x2_ASAP7_75t_R_A_Y_XNOR2x2_ASAP7_75t_R_B_2_Y_DFFASRHQNx1_ASAP7_75t_R_D",
+    "tns_ps": null,
+    "violating_endpoints": null,
+    "wns_ps": -677.57,
+    "worst_slack_ps": -677.57
+  },
+  "reg2reg_ideal_clock": {
+    "achieved_period_ps": 483.04,
+    "fmax_mhz": 2070.2,
+    "met": true,
+    "note": "same placement/parasitics, clock treated as ideal (no CTS skew/latency)",
+    "worst_slack_ps": 16.96
+  },
+  "synth_area_um2": 186.15744,
+  "synth_cells": 1184,
+  "synth_s": 0.5,
+  "target_util": 0.5,
+  "tns_ps": -90471.43,
+  "top": "link_bench",
+  "utilization_pct": 1,
+  "wns_ps": -1177.25,
+  "worst_slack_ps": -1177.25
+}

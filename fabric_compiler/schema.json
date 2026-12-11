@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fabric-compiler/spec/0.1",
+  "title": "fabric-compiler spec (spike subset, schema_version 0.1)",
+  "description": "Topology, master view, constraints, traffic and budgets for one chip. Spike subset: one master, one clock domain, inline register lists standing in for RDL import.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "chip",
+    "bus",
+    "clocks",
+    "blocks",
+    "instances",
+    "masters",
+    "views",
+    "constraints"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "description": "Spec schema version. Only 0.1 exists."
+    },
+    "chip": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Chip name; prefixes every generated module and file."
+    },
+    "params": {
+      "type": "object",
+      "description": "Integer parameters referenced by instance counts and group sizes.",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "bus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "master_protocol",
+        "leaf_protocol"
+      ],
+      "description": "SPIKE-ONLY PLACEHOLDER for the open first-bus decision.",
+      "properties": {
+        "master_protocol": {
+          "enum": [
+            "axi4-lite"
+          ],
+          "description": "Protocol of the master port. Spike supports axi4-lite only."
+        },
+        "leaf_protocol": {
+          "enum": [
+            "apb4"
+          ],
+          "description": "Protocol of register-block leaves. Spike supports apb4 only."
+        },
+        "addr_width": {
+          "const": 32,
+          "description": "Address width in bits. Spike: 32."
+        },
+        "data_width": {
+          "const": 32,
+          "description": "Data width in bits. Spike: 32."
+        }
+      }
+    },
+    "clocks": {
+      "type": "object",
+      "description": "Clock domains. Spike: exactly one.",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Register block types. Spike: inline register lists stand in for RDL import (PROC-3).",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "size",
+          "regs"
+        ],
+        "properties": {
+          "size": {
+            "type": "integer",
+            "minimum": 4,
+            "description": "Address window size in bytes; must be a power of two."
+          },
+          "regs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "offset",
+                "access"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]*$",
+                  "description": "Register name, upper case."
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Byte offset in the block; 4-byte aligned."
+                },
+                "access": {
+                  "enum": [
+                    "rw",
+                    "ro"
+                  ],
+                  "description": "Spike access types: rw (software read/write) or ro (read-only; writes are ignored with OKAY)."
+                },
+                "reset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "description": "Reset value (rw) or constant value (ro without hw)."
+                },
+                "hw": {
+                  "type": "boolean",
+                  "description": "ro register driven by hardware."
+                },
+                "doc": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "instances": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Where blocks live. Bridges and pipeline stages never appear here; the compiler chooses them.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "block"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "block": {
+            "type": "string"
+          },
+          "count": {
+            "description": "Instance array size: integer or a params name.",
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "Hierarchy group this instance hangs off."
+          },
+          "group_by": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "prefix",
+              "size"
+            ],
+            "description": "Split an instance array into groups of size elements named prefix0, prefix1, ...",
+            "properties": {
+              "prefix": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "size": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "group"
+            ]
+          },
+          {
+            "required": [
+              "group_by"
+            ]
+          }
+        ]
+      }
+    },
+    "masters": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Bus masters. Spike: exactly one (multi-master views are MVP work).",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "protocol",
+          "clock"
+        ],
+        "properties": {
+          "protocol": {
+            "enum": [
+              "axi4-lite"
+            ]
+          },
+          "clock": {
+            "type": "string"
+          },
+          "security": {
+            "enum": [
+              "secure",
+              "nonsecure"
+            ]
+          }
+        }
+      }
+    },
+    "views": {
+      "type": "object",
+      "description": "Each master's view of the whole map.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "map"
+        ],
+        "properties": {
+          "map": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "base"
+              ],
+              "properties": {
+                "base": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "stride": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "freq"
+      ],
+      "properties": {
+        "freq": {
+          "type": "object",
+          "description": "Target frequency per clock domain, e.g. {core: 150MHz}. The spike's one knob.",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?\\s*(Hz|kHz|MHz|GHz)$"
+          }
+        },
+        "objective": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "latency",
+              "area"
+            ]
+          },
+          "description": "Tie-break order when several configurations meet the constraints."
+        },
+        "pins": {
+          "type": "object",
+          "description": "FAB-8 escape hatch: force a cut point on (true) or off (false). Keys: decode_reg, port_slice.<group>, leaf_rdreg.<group>.",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "description": "Per-master profiles for the perf model; never change RTL.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sequence"
+          ],
+          "properties": {
+            "sequence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "maxProperties": 1,
+                "properties": {
+                  "write": {
+                    "type": "string"
+                  },
+                  "read": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budgets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "profile",
+          "limit_us"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string",
+            "description": "master.profile"
+          },
+          "limit_us": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  }
+}

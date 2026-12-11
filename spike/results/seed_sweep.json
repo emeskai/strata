@@ -1,0 +1,199 @@
+{
+  "rows": [
+    {
+      "config": "no_cuts",
+      "critical": "apb.cluster3",
+      "fmax_mhz": 94.71,
+      "pnr_s": 402.6,
+      "seed": 1,
+      "util": {
+        "TRELLIS_COMB": 8400,
+        "TRELLIS_FF": 3956
+      }
+    },
+    {
+      "config": "no_cuts",
+      "critical": "apb.cluster3",
+      "fmax_mhz": 99.02,
+      "pnr_s": 73.0,
+      "seed": 2,
+      "util": {
+        "TRELLIS_COMB": 8400,
+        "TRELLIS_FF": 3956
+      }
+    },
+    {
+      "config": "no_cuts",
+      "critical": "demux.resp_mux",
+      "fmax_mhz": 94.27,
+      "pnr_s": 50.6,
+      "seed": 3,
+      "util": {
+        "TRELLIS_COMB": 8400,
+        "TRELLIS_FF": 3956
+      }
+    },
+    {
+      "config": "no_cuts",
+      "critical": "demux.resp_mux",
+      "fmax_mhz": 92.55,
+      "pnr_s": 58.1,
+      "seed": 4,
+      "util": {
+        "TRELLIS_COMB": 8400,
+        "TRELLIS_FF": 3956
+      }
+    },
+    {
+      "config": "no_cuts",
+      "critical": "demux.resp_mux",
+      "fmax_mhz": 90.88,
+      "pnr_s": 37.0,
+      "seed": 5,
+      "util": {
+        "TRELLIS_COMB": 8400,
+        "TRELLIS_FF": 3956
+      }
+    },
+    {
+      "config": "leaf_rdreg_only",
+      "critical": "apb_leaf.cluster2",
+      "fmax_mhz": 103.58,
+      "pnr_s": 36.3,
+      "seed": 1,
+      "util": {
+        "TRELLIS_COMB": 4505,
+        "TRELLIS_FF": 4550
+      }
+    },
+    {
+      "config": "leaf_rdreg_only",
+      "critical": "demux.resp_mux",
+      "fmax_mhz": 92.15,
+      "pnr_s": 48.0,
+      "seed": 2,
+      "util": {
+        "TRELLIS_COMB": 4505,
+        "TRELLIS_FF": 4550
+      }
+    },
+    {
+      "config": "leaf_rdreg_only",
+      "critical": "unclassified",
+      "fmax_mhz": 103.5,
+      "pnr_s": 38.9,
+      "seed": 3,
+      "util": {
+        "TRELLIS_COMB": 4505,
+        "TRELLIS_FF": 4550
+      }
+    },
+    {
+      "config": "leaf_rdreg_only",
+      "critical": "unclassified",
+      "fmax_mhz": 101.67,
+      "pnr_s": 23.3,
+      "seed": 4,
+      "util": {
+        "TRELLIS_COMB": 4505,
+        "TRELLIS_FF": 4550
+      }
+    },
+    {
+      "config": "leaf_rdreg_only",
+      "critical": "apb_leaf.cluster2",
+      "fmax_mhz": 105.25,
+      "pnr_s": 38.1,
+      "seed": 5,
+      "util": {
+        "TRELLIS_COMB": 4505,
+        "TRELLIS_FF": 4550
+      }
+    },
+    {
+      "config": "all_cuts",
+      "critical": "apb_leaf.cluster0",
+      "fmax_mhz": 110.52,
+      "pnr_s": 38.3,
+      "seed": 1,
+      "util": {
+        "TRELLIS_COMB": 8458,
+        "TRELLIS_FF": 5357
+      }
+    },
+    {
+      "config": "all_cuts",
+      "critical": "apb_leaf.cluster1",
+      "fmax_mhz": 91.52,
+      "pnr_s": 83.2,
+      "seed": 2,
+      "util": {
+        "TRELLIS_COMB": 8458,
+        "TRELLIS_FF": 5357
+      }
+    },
+    {
+      "config": "all_cuts",
+      "critical": "apb_leaf.cluster0",
+      "fmax_mhz": 92.4,
+      "pnr_s": 49.6,
+      "seed": 3,
+      "util": {
+        "TRELLIS_COMB": 8458,
+        "TRELLIS_FF": 5357
+      }
+    },
+    {
+      "config": "all_cuts",
+      "critical": "apb_leaf.cluster1",
+      "fmax_mhz": 100.73,
+      "pnr_s": 60.4,
+      "seed": 4,
+      "util": {
+        "TRELLIS_COMB": 8458,
+        "TRELLIS_FF": 5357
+      }
+    },
+    {
+      "config": "all_cuts",
+      "critical": "apb_leaf.cluster0",
+      "fmax_mhz": 102.17,
+      "pnr_s": 47.9,
+      "seed": 5,
+      "util": {
+        "TRELLIS_COMB": 8458,
+        "TRELLIS_FF": 5357
+      }
+    }
+  ],
+  "summary": {
+    "all_cuts": {
+      "max": 110.52,
+      "mean": 99.47,
+      "median": 100.73,
+      "min": 91.52,
+      "n": 5,
+      "pass_at_100": 3,
+      "stdev": 6.99
+    },
+    "leaf_rdreg_only": {
+      "max": 105.25,
+      "mean": 101.23,
+      "median": 103.5,
+      "min": 92.15,
+      "n": 5,
+      "pass_at_100": 4,
+      "stdev": 4.68
+    },
+    "no_cuts": {
+      "max": 99.02,
+      "mean": 94.29,
+      "median": 94.27,
+      "min": 90.88,
+      "n": 5,
+      "pass_at_100": 0,
+      "stdev": 2.73
+    }
+  },
+  "target_mhz": 100
+}

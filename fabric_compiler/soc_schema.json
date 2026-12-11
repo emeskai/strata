@@ -1,0 +1,1460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fabric-compiler SoC fabric spec (Phase 3: multi-master, OT, CDC, power, variants, RDL registers, physical sizing, traffic)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chip",
+    "fabric_clock",
+    "clocks",
+    "masters",
+    "blocks"
+  ],
+  "properties": {
+    "chip": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "fabric_clock": {
+      "type": "string",
+      "description": "clock of the fabric core and all masters"
+    },
+    "arbitration": {
+      "enum": [
+        "round_robin",
+        "priority"
+      ],
+      "default": "round_robin"
+    },
+    "leaf_bus": {
+      "type": "string",
+      "default": "apb4",
+      "description": "bus between fabric and blocks (registered bus plugins)"
+    },
+    "clocks": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "freq"
+        ],
+        "properties": {
+          "freq": {
+            "type": "string",
+            "pattern": "^[0-9.]+ ?(MHz|GHz)$"
+          },
+          "reset": {
+            "enum": [
+              "active_low",
+              "active_high"
+            ],
+            "default": "active_low"
+          },
+          "group": {
+            "type": "string",
+            "description": "clocks in different groups are asynchronous"
+          },
+          "ratio": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 16,
+            "description": "Phase 7B: this clock = fabric clock / ratio, edge-aligned, same group -> fc_sync_ratio_bridge"
+          }
+        }
+      }
+    },
+    "power_domains": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "switchable": {
+            "type": "boolean",
+            "default": false
+          },
+          "isolation": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "enum": [
+                  "error",
+                  "value"
+                ]
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              }
+            }
+          },
+          "clock_gate": {
+            "type": "boolean"
+          },
+          "retention": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wake": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "no_wake_shadow": {
+            "type": "boolean",
+            "description": "accesses while off never wake the domain (metadata)"
+          },
+          "qchannel": {
+            "type": "boolean",
+            "description": "PWR-5: ARM Q-channel quiescence handshake on this switchable domain"
+          },
+          "wake_latency_ns": {
+            "type": "number",
+            "minimum": 0,
+            "description": "PWR-6: power-up latency of the domain"
+          }
+        }
+      }
+    },
+    "masters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "bus",
+          "view"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "bus": {
+            "type": "string"
+          },
+          "ot_depth": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              {
+                "const": "auto"
+              }
+            ],
+            "default": 1,
+            "description": "integer, or auto = sized from traffic (bandwidth-delay product)"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "view": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "access": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/access"
+                }
+              }
+            }
+          },
+          "traffic": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rate_mops": {
+                "type": "number",
+                "minimum": 0
+              },
+              "read_frac": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "targets": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "max_wake_latency_ns": {
+            "type": "number",
+            "minimum": 0,
+            "description": "PWR-6: worst wake latency this master tolerates (FC620)"
+          },
+          "rw_policy": {
+            "enum": [
+              "write_first",
+              "read_first"
+            ],
+            "default": "write_first",
+            "description": "per-master override of the top-level rw_policy"
+          },
+          "on_deny": {
+            "enum": [
+              "slverr",
+              "decerr",
+              "raz_wi"
+            ],
+            "default": "slverr",
+            "description": "Phase 7A: answer to fabric denials (unmapped, permission, security): slverr | decerr | raz_wi (OKAY, reads 0, writes dropped: the map cannot be probed)"
+          },
+          "security_prot": {
+            "type": "boolean",
+            "description": "Phase 7A: expose awprot/arprot (AXI4-Lite); default on when the master reaches a require_secure / require_privileged block"
+          },
+          "secure": {
+            "type": "boolean",
+            "default": true,
+            "description": "Phase 7A static AxPROT[1]==0 for masters without prot ports"
+          },
+          "privileged": {
+            "type": "boolean",
+            "default": true,
+            "description": "Phase 7A static AxPROT[0] for masters without prot ports"
+          },
+          "firewall_exempt": {
+            "type": "boolean",
+            "default": false,
+            "description": "Phase 7A: the runtime firewall locks do not apply to this master"
+          },
+          "completion_timeout_cycles": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Phase 7A FAB-7: the master's own completion timeout in fabric cycles; every reachable leaf timeout + fabric path must be shorter (FC712)"
+          },
+          "addr_hi": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295,
+            "default": 0,
+            "description": "Phase 7A (bundle.addr_width 64): AxADDR[63:32] of this master's 4 GiB aperture"
+          },
+          "ordering": {
+            "enum": [
+              "per_target",
+              "strict"
+            ],
+            "default": "per_target",
+            "description": "Phase 7B: strict holds a write to a different target until every earlier write of this master has its response"
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "base"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "base": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "regs": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 1024
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 256
+          },
+          "stride": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "clock": {
+            "type": "string"
+          },
+          "power_domain": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "rdl": {
+            "type": "string",
+            "description": "SystemRDL 2.0 file (relative to the spec) defining this block's registers"
+          },
+          "rdl_top": {
+            "type": "string",
+            "description": "addrmap to elaborate when the .rdl defines several"
+          },
+          "registers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/register"
+            },
+            "description": "register definitions (fabric rdl-import output)"
+          },
+          "kind": {
+            "enum": [
+              "csr",
+              "external",
+              "memory",
+              "irq",
+              "pmu",
+              "perfmon"
+            ],
+            "default": "csr",
+            "description": "csr: registers in the generated CSR; external: whole region outside (ext_req/ext_resp port); memory: memory window; irq/pmu/perfmon: Phase 5B controllers (config in top-level interrupts / pmu / perf_monitors)"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 4,
+            "description": "bytes of address space (kind external)"
+          },
+          "memory": {
+            "$ref": "#/$defs/memory"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "offset inside the parent composite (subblocks only)"
+          },
+          "subblocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/subblock"
+            },
+            "description": "composite block: each instance holds these sub-blocks at base + i*stride + offset"
+          },
+          "hw_ports": {
+            "type": "boolean",
+            "description": "export hw read/write ports for RDL-imported fields (hw = r/w/rw)"
+          },
+          "block_ot": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64,
+            "description": "per-block outstanding requests (queue depth); default min(4, global order depth)"
+          },
+          "require_secure": {
+            "type": "boolean",
+            "description": "Phase 7A: only AxPROT secure (prot[1]=0) accesses; others are denied (on_deny)"
+          },
+          "require_privileged": {
+            "type": "boolean",
+            "description": "Phase 7A: only AxPROT privileged (prot[0]=1) accesses"
+          },
+          "firewall": {
+            "type": "boolean",
+            "description": "Phase 7A: lockable by the runtime firewall (lock-until-reset)"
+          },
+          "timeout_cycles": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 1048576,
+            "description": "Phase 7A FAB-7: leaf response timeout in the block's clock cycles -> SLVERR + fault capture"
+          },
+          "shadow": {
+            "type": "boolean",
+            "description": "Phase 7A REG-8: every register (except the commit register) is shadowed"
+          },
+          "shadow_commit": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)?$",
+            "description": "Phase 7A REG-8: REG or REG.FIELD whose software write of 1 makes all shadow registers live in one cycle"
+          },
+          "broadcast": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "base"
+            ],
+            "description": "Phase 7A (composite / count arrays): write-only broadcast window; base must be aligned to 2 x pow2(stride); MASK_LO/HI at base + pow2(stride)",
+            "properties": {
+              "base": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mask": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          },
+          "broadcast_base": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Phase 7A shorthand for broadcast: {base}"
+          },
+          "soft_reset": {
+            "type": "boolean",
+            "default": false,
+            "description": "Phase 7C: per-block soft (warm) reset with drain-before-reset"
+          }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/overlay"
+      }
+    },
+    "physical": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "area_budget_um2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "distance_um": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": "fabric hub -> block (or block family) wire distance"
+        },
+        "calibration": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "boot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "master": {
+          "type": "string"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "broadcast": {
+          "type": "boolean",
+          "default": true,
+          "description": "Phase 7A: model identical per-instance config of broadcast arrays as one broadcast write per register"
+        }
+      }
+    },
+    "perf_budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boot_us": {
+          "type": "number",
+          "minimum": 0
+        },
+        "p99_ns": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "memories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "base",
+          "entries",
+          "width_bits"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "base": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "entries": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1048576
+          },
+          "width_bits": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096,
+            "description": "any positive width; not required to be a multiple of 64"
+          },
+          "align_bits": {
+            "type": "integer",
+            "minimum": 32,
+            "multipleOf": 32,
+            "default": 64,
+            "description": "entry stride alignment; stride_bytes = ceil(width_bits/align_bits)*align_bits/8"
+          },
+          "coalescing": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "default: width_bits > 32 (the bus width)"
+              },
+              "commit_policy": {
+                "enum": [
+                  "on_last_word",
+                  "explicit_flush",
+                  "always_rmw"
+                ],
+                "default": "on_last_word"
+              }
+            }
+          },
+          "clock": {
+            "type": "string"
+          },
+          "power_domain": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stride": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "hw_port": {
+            "type": "boolean",
+            "default": false,
+            "description": "Phase 6: add a hardware-side entry-wide port (hw_req_*/hw_resp_*) arbitrated with the bus side onto the single SRAM port"
+          },
+          "hw_sw_priority": {
+            "enum": [
+              "hw_priority",
+              "sw_priority",
+              "round_robin"
+            ],
+            "default": "hw_priority",
+            "description": "Phase 6: who wins the SRAM port when HW and SW can both proceed in the same cycle"
+          },
+          "atomicity": {
+            "enum": [
+              "commit_on_last_word_only",
+              "shadow",
+              "allow_partial"
+            ],
+            "description": "Phase 7A HW/SW entry atomicity; default with hw_port: commit_on_last_word_only (on_last_word) / shadow (explicit_flush). HW never sees a half-written entry"
+          },
+          "max_stall_cycles": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "Phase 7A starvation bound: the lower-priority side (hw_priority / sw_priority) wins the next grant after waiting this many cycles"
+          },
+          "require_secure": {
+            "type": "boolean",
+            "description": "Phase 7A: only AxPROT secure (prot[1]=0) accesses; others are denied (on_deny)"
+          },
+          "require_privileged": {
+            "type": "boolean",
+            "description": "Phase 7A: only AxPROT privileged (prot[0]=1) accesses"
+          },
+          "firewall": {
+            "type": "boolean",
+            "description": "Phase 7A: lockable by the runtime firewall (lock-until-reset)"
+          },
+          "timeout_cycles": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 1048576,
+            "description": "Phase 7A FAB-7: leaf response timeout in the block's clock cycles -> SLVERR + fault capture"
+          },
+          "read_latency": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "default": 1,
+            "description": "Phase 7B: fixed SRAM macro read latency in cycles (pre-RTL performance model; the macro drives mem_rvalid)"
+          },
+          "ecc": {
+            "enum": [
+              "none",
+              "secded"
+            ],
+            "default": "none",
+            "description": "Phase 7C: SECDED(39,32) per 32-bit lane via fc_sram_ecc"
+          },
+          "sleep_pins": {
+            "type": "boolean",
+            "default": false,
+            "description": "Phase 7C: mem_ls / mem_dslp / mem_sd outputs + MEM_PWR CSR"
+          },
+          "sram_adapter": {
+            "type": "boolean",
+            "default": false,
+            "description": "Phase 7C: use fc_mem_core + fc_sram_ecc (fixed read_latency, no mem_rvalid pin) without ECC/sleep"
+          },
+          "port_type": {
+            "enum": [
+              "1rw",
+              "1r1w",
+              "2rw"
+            ],
+            "default": "1rw",
+            "description": "Phase 7C: only 1rw is implemented (FC907 otherwise)"
+          },
+          "hw_load": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.95,
+            "description": "Phase 7C perf model: fraction of SRAM cycles used by the HW port (SW/HW contention per port_type)"
+          }
+        }
+      },
+      "description": "memory windows (sugar for blocks with kind: memory)"
+    },
+    "id_rom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base"
+      ],
+      "properties": {
+        "base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "tile_family": {
+          "type": "string",
+          "description": "block family whose enabled instances form the active-tile bitmask (default: the largest array)"
+        }
+      }
+    },
+    "block_ot": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "description": "default per-block queue depth (default min(4, global order depth))"
+    },
+    "interrupts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "type": {
+                "enum": [
+                  "level",
+                  "edge"
+                ]
+              },
+              "polarity": {
+                "enum": [
+                  "high",
+                  "low"
+                ]
+              },
+              "group": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "outputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          }
+        }
+      },
+      "description": "IRQ-1..4: interrupt aggregation (needs a block with kind: irq)"
+    },
+    "pmu": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "type": "string"
+        },
+        "counters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "PMU-1/2: 64-bit event counters; events named fabric.<master>.req|stall|resp are wired internally, others become inputs"
+    },
+    "perf_monitors": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "block": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "description": "PERF-9: per-master transaction / stall / peak-OT / max-latency monitors (needs a block with kind: perfmon)"
+    },
+    "hierarchy": {
+      "enum": [
+        "auto",
+        "flat",
+        "grouped"
+      ],
+      "default": "auto",
+      "description": "Phase 6 SoC core structure: flat (1-cycle decode, (T+1)-way fan-out/mux), grouped (2-level registered decode + <=4-ary fc_tnode tree, closes 2 GHz on large fabrics), auto = grouped iff the flat core misses the fabric clock (FC403)"
+    },
+    "rw_policy": {
+      "enum": [
+        "write_first",
+        "read_first"
+      ],
+      "default": "write_first",
+      "description": "Phase 6: AXI4-Lite same-cycle AW/W vs AR arbitration; the loser is owed the next slot (no starvation)"
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Phase 7A: the master-side request bundle, widened once (sideband above the 69-bit core bundle; leaves keep the core bundle)",
+      "properties": {
+        "addr_width": {
+          "enum": [
+            32,
+            64
+          ],
+          "default": 32,
+          "description": "64: AXI4-Lite masters get 64-bit AxADDR; the fabric occupies the 4 GiB aperture masters.<m>.addr_hi (others -> DECERR)"
+        },
+        "id_width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16,
+          "default": 0,
+          "description": "AxID width (echoed in order on BID/RID); 0 = no ID ports"
+        },
+        "user_width": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "default": 0,
+          "description": "AxUSER width (carried in the sideband); 0 = no USER ports"
+        }
+      }
+    },
+    "on_deny": {
+      "enum": [
+        "slverr",
+        "decerr",
+        "raz_wi"
+      ],
+      "default": "slverr",
+      "description": "Phase 7A default for masters.<m>.on_deny"
+    },
+    "firewall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base"
+      ],
+      "description": "Phase 7A runtime lock-until-reset firewall CSR (WLOCK/RLOCK write-1-to-set); locks the blocks marked firewall: true",
+      "properties": {
+        "base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "default": "firewall"
+        }
+      }
+    },
+    "fault_capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base"
+      ],
+      "description": "Phase 7A fault-capture CSR (first leaf timeout {master, write, address}, overflow, count)",
+      "properties": {
+        "base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "default": "fault"
+        }
+      }
+    },
+    "fence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base"
+      ],
+      "description": "Phase 7B fence CSR (RO BARRIER, readable by every master; a read is a full barrier)",
+      "properties": {
+        "base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "default": "fence"
+        }
+      }
+    },
+    "dft": {
+      "type": "boolean",
+      "default": false,
+      "description": "Phase 7B: add a test_mode input (clock gates forced on, reset synchronizers bypassed)"
+    },
+    "cdc": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Phase 7B CDC options",
+      "properties": {
+        "sync_stages": {
+          "enum": [
+            2,
+            3,
+            "auto"
+          ],
+          "default": "auto",
+          "description": "auto: 3 when either side of a crossing is >= 1500 MHz, else 2. Without a cdc: section every FIFO keeps 2-FF (FC903 warns above 1500 MHz)."
+        }
+      }
+    },
+    "soft_reset_ctrl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base"
+      ],
+      "description": "Phase 7C soft-reset control CSR block (REQ doorbell bit i = i-th soft_reset block; STATUS BUSY[15:0] / DONE[31:16])",
+      "properties": {
+        "base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "default": "soft_rst"
+        }
+      }
+    },
+    "partitions": {
+      "description": "Phase 8: explicit physical hierarchy. A root partition object, or a list of top-level children under an implicit root 'top_split'.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/p8node"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/p8node"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "partition_bus": {
+      "enum": [
+        "fc",
+        "apb4",
+        "axi4lite"
+      ],
+      "default": "fc",
+      "description": "Phase 8: default partition boundary bus"
+    }
+  },
+  "$defs": {
+    "perm": {
+      "enum": [
+        "RW",
+        "RO",
+        "WO",
+        "NONE"
+      ]
+    },
+    "access": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/perm"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "perm"
+          ],
+          "properties": {
+            "perm": {
+              "$ref": "#/$defs/perm"
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "offset",
+                  "size",
+                  "perm"
+                ],
+                "properties": {
+                  "offset": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 4
+                  },
+                  "perm": {
+                    "$ref": "#/$defs/perm"
+                  }
+                }
+              }
+            },
+            "require_secure": {
+              "type": "boolean",
+              "description": "Phase 7A: this master may reach the entry only with AxPROT secure"
+            },
+            "require_privileged": {
+              "type": "boolean",
+              "description": "Phase 7A: only with AxPROT privileged"
+            }
+          }
+        }
+      ]
+    },
+    "overlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "disable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "masters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "register": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "offset"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "multipleOf": 4
+        },
+        "reset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "desc": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "lsb",
+              "width",
+              "sw"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+              },
+              "lsb": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              "sw": {
+                "enum": [
+                  "rw",
+                  "r",
+                  "w",
+                  "rw1",
+                  "w1",
+                  "na"
+                ]
+              },
+              "hw": {
+                "type": "string"
+              },
+              "reset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "desc": {
+                "type": "string"
+              },
+              "onread": {
+                "type": "string"
+              },
+              "onwrite": {
+                "type": "string"
+              },
+              "write_once": {
+                "type": "boolean"
+              },
+              "lock_by": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*$"
+              },
+              "hw_precedence": {
+                "enum": [
+                  "hw_wins",
+                  "sw_wins"
+                ]
+              },
+              "swmod": {
+                "type": "boolean"
+              },
+              "enum": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "warm_sticky": {
+                "type": "boolean",
+                "description": "Phase 7C REG-7: cleared only by the cold reset"
+              }
+            }
+          }
+        },
+        "external": {
+          "type": "boolean",
+          "description": "no storage in the generated CSR; exported ext_wr/ext_rd handshake"
+        },
+        "doorbell": {
+          "type": "boolean",
+          "description": "software write emits a 1-cycle db_pulse + db_data; no storage"
+        },
+        "width": {
+          "enum": [
+            32,
+            64
+          ],
+          "default": 32,
+          "description": "64: atomic LO/HI pair with shadow latch"
+        },
+        "hw": {
+          "type": "string"
+        },
+        "hw_precedence": {
+          "enum": [
+            "hw_wins",
+            "sw_wins"
+          ]
+        },
+        "shadow": {
+          "type": "boolean",
+          "description": "Phase 7A REG-8: shadow register (needs the block's shadow_commit)"
+        },
+        "warm_sticky": {
+          "type": "boolean",
+          "description": "Phase 7C REG-7: every field of the register is warm-sticky"
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entries",
+        "width_bits"
+      ],
+      "properties": {
+        "entries": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "width_bits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096,
+          "description": "any positive width; not required to be a multiple of 64"
+        },
+        "align_bits": {
+          "type": "integer",
+          "minimum": 32,
+          "multipleOf": 32,
+          "default": 64,
+          "description": "entry stride alignment; stride_bytes = ceil(width_bits/align_bits)*align_bits/8"
+        },
+        "coalescing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "default: width_bits > 32 (the bus width)"
+            },
+            "commit_policy": {
+              "enum": [
+                "on_last_word",
+                "explicit_flush",
+                "always_rmw"
+              ],
+              "default": "on_last_word"
+            }
+          }
+        },
+        "hw_port": {
+          "type": "boolean",
+          "default": false,
+          "description": "Phase 6: add a hardware-side entry-wide port (hw_req_*/hw_resp_*) arbitrated with the bus side onto the single SRAM port"
+        },
+        "hw_sw_priority": {
+          "enum": [
+            "hw_priority",
+            "sw_priority",
+            "round_robin"
+          ],
+          "default": "hw_priority",
+          "description": "Phase 6: who wins the SRAM port when HW and SW can both proceed in the same cycle"
+        },
+        "atomicity": {
+          "enum": [
+            "commit_on_last_word_only",
+            "shadow",
+            "allow_partial"
+          ],
+          "description": "Phase 7A HW/SW entry atomicity; default with hw_port: commit_on_last_word_only (on_last_word) / shadow (explicit_flush). HW never sees a half-written entry"
+        },
+        "max_stall_cycles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Phase 7A starvation bound: the lower-priority side (hw_priority / sw_priority) wins the next grant after waiting this many cycles"
+        }
+      }
+    },
+    "subblock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "offset"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "regs": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1024
+        },
+        "clock": {
+          "type": "string"
+        },
+        "power_domain": {
+          "type": "string"
+        },
+        "rdl": {
+          "type": "string",
+          "description": "SystemRDL 2.0 file (relative to the spec) defining this block's registers"
+        },
+        "rdl_top": {
+          "type": "string",
+          "description": "addrmap to elaborate when the .rdl defines several"
+        },
+        "registers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/register"
+          },
+          "description": "register definitions (fabric rdl-import output)"
+        },
+        "kind": {
+          "enum": [
+            "csr",
+            "external",
+            "memory",
+            "irq",
+            "pmu",
+            "perfmon"
+          ],
+          "default": "csr",
+          "description": "csr: registers in the generated CSR; external: whole region outside (ext_req/ext_resp port); memory: memory window; irq/pmu/perfmon: Phase 5B controllers (config in top-level interrupts / pmu / perf_monitors)"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 4,
+          "description": "bytes of address space (kind external)"
+        },
+        "memory": {
+          "$ref": "#/$defs/memory"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "offset inside the parent composite (subblocks only)"
+        },
+        "hw_ports": {
+          "type": "boolean",
+          "description": "export hw read/write ports for RDL-imported fields (hw = r/w/rw)"
+        },
+        "block_ot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "description": "per-block outstanding requests (queue depth); default min(4, global order depth)"
+        },
+        "require_secure": {
+          "type": "boolean",
+          "description": "Phase 7A: only AxPROT secure (prot[1]=0) accesses; others are denied (on_deny)"
+        },
+        "require_privileged": {
+          "type": "boolean",
+          "description": "Phase 7A: only AxPROT privileged (prot[0]=1) accesses"
+        },
+        "firewall": {
+          "type": "boolean",
+          "description": "Phase 7A: lockable by the runtime firewall (lock-until-reset)"
+        },
+        "timeout_cycles": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1048576,
+          "description": "Phase 7A FAB-7: leaf response timeout in the block's clock cycles -> SLVERR + fault capture"
+        },
+        "shadow": {
+          "type": "boolean",
+          "description": "Phase 7A REG-8: every register (except the commit register) is shadowed"
+        },
+        "shadow_commit": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)?$",
+          "description": "Phase 7A REG-8: REG or REG.FIELD whose software write of 1 makes all shadow registers live in one cycle"
+        }
+      }
+    },
+    "p8node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "children"
+      ],
+      "description": "Phase 8 partition (physical hierarchy node): one standalone splitter module rtl/<chip>_split_<name>.sv",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bus": {
+          "enum": [
+            "fc",
+            "apb4",
+            "axi4lite"
+          ],
+          "description": "protocol of this partition's upstream boundary port"
+        },
+        "pipe_stages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "default": 1
+        },
+        "ot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "relative_addr": {
+          "type": "boolean",
+          "default": false,
+          "description": "forward child-relative addresses (default: full address)"
+        },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/p8node"
+              }
+            ]
+          }
+        },
+        "clock": {
+          "type": "string",
+          "description": "Phase 9: partition clock; a clock different from the parent puts ONE CDC at the partition boundary"
+        },
+        "power_domain": {
+          "type": "string",
+          "description": "Phase 9: switchable power domain, isolated ONCE at the partition boundary"
+        },
+        "timeout_cycles": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 65535,
+          "description": "Phase 9: partition-boundary timeout in parent-clock cycles (SLVERR + timeout_irq, late responses drained)"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 64,
+          "description": "Phase 9 stamp-once: N identical tiles share ONE splitter module"
+        }
+      }
+    }
+  }
+}

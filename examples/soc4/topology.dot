@@ -1,0 +1,35 @@
+digraph soc4 {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=11];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#eef2ff"];
+  edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_masters { label="masters"; style=rounded;
+    m_host [label="host\naxi4-lite OT 4\nview base 0x0", fillcolor="#e0f2fe"];
+    m_mcu [label="mcu\naxi4-lite OT 2\nview base 0x10000", fillcolor="#e0f2fe"];
+    m_debug [label="debug\napb4 OT 1\nview base 0x0", fillcolor="#e0f2fe"];
+  }
+  fabric [label="fabric core\n2000 MHz round_robin\norder FIFO 8", shape=box3d, fillcolor="#fef3c7"];
+  subgraph cluster_pd_aon { label="aon (always-on)"; style="rounded";
+    b_ctrl [label="ctrl\n0x0\nclk core"];
+    b_dma [label="dma\n0x1000\nclk core"];
+    b_uart [label="uart\n0x2000\nclk periph"];
+    b_secure [label="secure\n0x5000\nclk core\nfrozen"];
+    b_tile [label="tile[0..3]\n0x8000 stride 0x100\nclk core", shape=box3d];
+  }
+  subgraph cluster_pd_pd_aux { label="pd_aux (switchable, iso=value)"; style="dashed";
+    b_aux [label="aux\n0x4000\nclk core"];
+  }
+  subgraph cluster_pd_pd_dsp { label="pd_dsp (switchable, iso=error)"; style="dashed";
+    b_dsp [label="dsp\n0x3000\nclk periph"];
+  }
+  m_host -> fabric;
+  m_mcu -> fabric;
+  m_debug -> fabric;
+  fabric -> b_ctrl;
+  fabric -> b_dma;
+  fabric -> b_uart [label="CDC core->periph"];
+  fabric -> b_dsp [label="CDC core->periph\nISO error"];
+  fabric -> b_aux [label="ISO value"];
+  fabric -> b_secure;
+  fabric -> b_tile;
+}

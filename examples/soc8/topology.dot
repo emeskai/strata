@@ -1,0 +1,37 @@
+digraph soc8 {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=11];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#eef2ff"];
+  edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_masters { label="masters"; style=rounded;
+    m_cpu [label="cpu\naxi4-lite OT 4\nview base 0x0", fillcolor="#e0f2fe"];
+    m_dbg [label="dbg\napb4 OT 1\nview base 0x0", fillcolor="#e0f2fe"];
+  }
+  fabric [label="fabric core\n1000 MHz round_robin\norder FIFO 8", shape=box3d, fillcolor="#fef3c7"];
+  subgraph cluster_pd_aon { label="aon (always-on)"; style="rounded";
+    b_ctrl_a [label="ctrl_a\n0x100000\nclk core"];
+    b_dma_a [label="dma_a\n0x100100\nclk core"];
+    b_ctrl_b [label="ctrl_b\n0x200000\nclk core"];
+    b_dma_b [label="dma_b\n0x200100\nclk core"];
+    b_ctrl_c [label="ctrl_c\n0x300000\nclk core"];
+    b_dma_c [label="dma_c\n0x300100\nclk core"];
+  }
+  m_cpu -> fabric;
+  m_dbg -> fabric;
+  s_top_split [label="top_split\nsplitter depth 1\n[0x100000, 0x310000)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_hier_a [label="hier_a\nsplitter depth 2\n[0x100000, 0x100200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_hier_b [label="hier_b\nsplitter depth 2\n[0x200000, 0x201000)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_hier_c [label="hier_c\nsplitter depth 2\n[0x300000, 0x310000)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_hier_c_sub [label="hier_c_sub\nsplitter depth 3\n[0x300000, 0x300200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  fabric -> s_top_split;
+  s_top_split -> s_hier_a [label="0x100000"];
+  s_top_split -> s_hier_b [label="0x200000"];
+  s_top_split -> s_hier_c [label="0x300000"];
+  s_hier_a -> b_ctrl_a [label="0x100000"];
+  s_hier_a -> b_dma_a [label="0x100100"];
+  s_hier_b -> b_ctrl_b [label="0x200000"];
+  s_hier_b -> b_dma_b [label="0x200100"];
+  s_hier_c -> s_hier_c_sub [label="0x300000"];
+  s_hier_c_sub -> b_ctrl_c [label="0x300000"];
+  s_hier_c_sub -> b_dma_c [label="0x300100"];
+}

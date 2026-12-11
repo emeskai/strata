@@ -1,0 +1,10 @@
+// Generic system control block (written from scratch for fabric-compiler examples).
+addrmap sysctrl {
+    desc = "System control: chip id, reset and clock-enable controls.";
+    default regwidth = 32;
+    reg { field { sw = r; hw = na; desc = "Chip id."; } ID[31:0] = 32'hFAB0_0064; } CHIP_ID @ 0x0;
+    reg { field { sw = rw; hw = r; desc = "Per-cluster soft reset."; } RST[7:0] = 8'hFF; } SOFT_RST @ 0x4;
+    reg { field { sw = rw; hw = r; desc = "Per-cluster clock enable."; } CE[7:0] = 0; } CLK_EN @ 0x8;
+    reg { field { sw = rw; hw = r; desc = "Power domain request."; } PD_ON[1:0] = 0; } PWR_REQ @ 0xC;
+    reg { field { sw = r; hw = w; desc = "Power domain status."; } PD_ST[1:0] = 0; } PWR_ST @ 0x10;
+};

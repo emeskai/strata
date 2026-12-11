@@ -1,0 +1,108 @@
+{
+  "classes": {
+    "apb@6": {
+      "measured_ns": null,
+      "upper_ns": 9.494
+    },
+    "apb@7": {
+      "measured_ns": 10.559,
+      "upper_ns": 10.559
+    },
+    "apb_leaf@5": {
+      "measured_ns": 10.094,
+      "upper_ns": 9.494
+    },
+    "apb_mux@4": {
+      "measured_ns": null,
+      "upper_ns": 10.094
+    },
+    "apb_mux@5": {
+      "measured_ns": null,
+      "upper_ns": 9.494
+    },
+    "apb_wr@4": {
+      "measured_ns": null,
+      "upper_ns": 9.494
+    },
+    "bridge_fsm_floor@3": {
+      "measured_ns": null,
+      "upper_ns": 9.494
+    },
+    "demux.decode_load@4": {
+      "measured_ns": null,
+      "upper_ns": 10.094
+    },
+    "demux.ready_loop@3": {
+      "measured_ns": null,
+      "upper_ns": 10.094
+    },
+    "demux.ready_loop@6": {
+      "measured_ns": 9.494,
+      "upper_ns": 10.559
+    },
+    "demux.resp_mux@3": {
+      "measured_ns": null,
+      "upper_ns": 9.494
+    },
+    "req@3": {
+      "measured_ns": null,
+      "upper_ns": 10.094
+    },
+    "req@6": {
+      "measured_ns": null,
+      "upper_ns": 9.494
+    }
+  },
+  "device": "ecp5-25k (calibrated from nextpnr runs)",
+  "noise_frac": 0.08,
+  "runs": [
+    {
+      "cuts_on": [],
+      "delay_ns": 10.559,
+      "fmax_mhz": 94.71,
+      "segment": "apb.cluster3",
+      "target_mhz": 80
+    },
+    {
+      "cuts_on": [
+        "leaf_rdreg.cluster0",
+        "leaf_rdreg.cluster1",
+        "leaf_rdreg.cluster2",
+        "leaf_rdreg.cluster3"
+      ],
+      "delay_ns": 9.494,
+      "fmax_mhz": 105.33,
+      "segment": "demux.ready_loop",
+      "target_mhz": 100
+    },
+    {
+      "cuts_on": [
+        "leaf_rdreg.cluster0",
+        "leaf_rdreg.cluster1",
+        "leaf_rdreg.cluster2",
+        "leaf_rdreg.cluster3"
+      ],
+      "delay_ns": 9.494,
+      "fmax_mhz": 105.33,
+      "segment": "demux.ready_loop",
+      "target_mhz": 105
+    },
+    {
+      "cuts_on": [
+        "decode_reg",
+        "leaf_rdreg.cluster0",
+        "leaf_rdreg.cluster1",
+        "leaf_rdreg.cluster2",
+        "leaf_rdreg.cluster3",
+        "leaf_rdreg.sys"
+      ],
+      "delay_ns": 10.094,
+      "fmax_mhz": 99.07,
+      "segment": "apb_leaf.cluster1",
+      "target_mhz": 110
+    }
+  ],
+  "scale": 1.0,
+  "t0_ns": 8.654,
+  "tlvl_ns": 0.232
+}

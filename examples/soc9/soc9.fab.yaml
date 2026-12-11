@@ -1,0 +1,42 @@
+# Phase 9 example: real-SoC hierarchical splitters.
+#   top_split -> sub      (async 200 MHz clock + switchable power domain + partition timeout: ONE CDC, ONE isolator)
+#             -> tile_0..tile_3 (stamp-once: 4 instances of ONE shared splitter module soc9_split_tile)
+#             -> misc     (cfg + a secure-only block)
+# Composed with MM-2 security (AxPROT), ordering: strict and dft: true.
+chip: soc9
+fabric_clock: core
+clocks:
+  core: {freq: "1000 MHz"}
+  slow: {freq: "200 MHz", group: slow}
+power_domains:
+  psub: {switchable: true, isolation: {mode: error}}
+cdc: {sync_stages: 2}
+dft: true
+masters:
+  - name: cpu
+    bus: axi4-lite
+    ot_depth: 4
+    ordering: strict
+    security_prot: true
+    view: {access: {sub_ctrl: RW, sub_dma: RW, tile: RW, cfg: RW, sec: RW}}
+  - name: dbg
+    bus: apb4
+    view: {access: {cfg: RO, tile: RW}}
+blocks:
+  - {name: sub_ctrl, base: 0x00100000, regs: 4}
+  - {name: sub_dma,  base: 0x00100100, regs: 4}
+  - name: tile
+    base: 0x00200000
+    count: 4
+    stride: 0x1000
+    subblocks:
+      - {name: ctrl, offset: 0x000, regs: 4}
+      - {name: dma,  offset: 0x100, regs: 4}
+  - {name: cfg, base: 0x00300000, regs: 4}
+  - {name: sec, base: 0x00300100, regs: 2, require_secure: true}
+partitions:
+  name: top_split
+  children:
+    - {name: sub, clock: slow, power_domain: psub, timeout_cycles: 400, children: [sub_ctrl, sub_dma]}
+    - {name: tile, count: 4, children: [tile]}
+    - {name: misc, children: [cfg, sec]}

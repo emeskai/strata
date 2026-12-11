@@ -1,0 +1,34 @@
+{
+  "note": "Generic example floorplan for the ASIC profile, written for this spike (not from any real chip). Coordinates in um; hub = master-side decode point.",
+  "die_um": [
+    1200,
+    1200
+  ],
+  "hub": [
+    600,
+    100
+  ],
+  "groups": {
+    "cluster0": [
+      250,
+      400
+    ],
+    "cluster1": [
+      950,
+      400
+    ],
+    "cluster2": [
+      250,
+      950
+    ],
+    "cluster3": [
+      950,
+      950
+    ],
+    "sys": [
+      600,
+      250
+    ]
+  },
+  "fabric_area_budget_um2": 6000
+}

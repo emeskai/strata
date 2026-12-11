@@ -1,0 +1,38 @@
+# Phase 8 bus variant (same map, same chip name so tests/sim/tb_soc8.sv drives both): hier_b has an APB4 boundary,
+# hier_c an AXI4-Lite boundary and relative_addr (forwards child-relative addresses).
+# Phase 8 example: explicit physical hierarchy. A top decoder serves 6 blocks through 3 hierarchies:
+#   top_split -> hier_a {ctrl_a, dma_a}, hier_b {ctrl_b, dma_b}, hier_c -> hier_c_sub {ctrl_c, dma_c}
+# Every partition becomes a standalone splitter rtl/soc8_split_<name>.sv that decodes only its immediate children,
+# so each one can be placed inside a different physical block. 2-level paths: hier_a / hier_b; 3-level: hier_c_sub.
+chip: soc8
+fabric_clock: core
+clocks:
+  core: {freq: "1000 MHz"}
+masters:
+  - name: cpu
+    bus: axi4-lite
+    ot_depth: 4
+    view: {access: {ctrl_a: RW, dma_a: RW, ctrl_b: RW, dma_b: RW, ctrl_c: RW, dma_c: RW}}
+  - name: dbg
+    bus: apb4
+    ot_depth: 1
+    view: {access: {ctrl_a: RO, ctrl_c: RW}}
+blocks:
+  - {name: ctrl_a, base: 0x00100000, regs: 4}
+  - {name: dma_a,  base: 0x00100100, regs: 4}
+  - {name: ctrl_b, base: 0x00200000, regs: 4}
+  - {name: dma_b,  base: 0x00200100, regs: 4}
+  - {name: ctrl_c, base: 0x00300000, regs: 4}
+  - {name: dma_c,  base: 0x00300100, regs: 4}
+partitions:
+  name: top_split
+  children:
+    - {name: hier_a, children: [ctrl_a, dma_a]}
+    - {name: hier_b, base: 0x00200000, size: 0x1000, bus: apb4, children: [ctrl_b, dma_b]}
+    - name: hier_c
+      base: 0x00300000
+      size: 0x10000
+      bus: axi4lite
+      relative_addr: true
+      children:
+        - {name: hier_c_sub, children: [ctrl_c, dma_c]}

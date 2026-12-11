@@ -1,0 +1,79 @@
+{
+  "achieved_period_ps": 499.88,
+  "cell_area_um2": 4402.0,
+  "compile_cuts": {
+    "fanin": 5,
+    "link.cluster0": 0,
+    "link.cluster1": 0,
+    "link.cluster2": 0,
+    "link.cluster3": 0,
+    "link.sys": 0,
+    "tree_levels": 1
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 17,
+    "end": "u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D",
+    "report": "Startpoint: u_fabric/u_grp_cluster3/u_bridge/s_awaddr_INVx1_ASAP7_75t_R_A_25_Y_OA211x2_ASAP7_75t_R_A2_Y_INVx1_ASAP7_75t_R_A_Y_OA21x2_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D\n            (rising edge-triggered flip-flop clocked by clk)\nEndpoint: u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D\n          (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\nFanout   Delay    Time   Description\n---------------------------------------------------------------\n          0.00    0.00   clock clk (rise edge)\n        280.78  280.78   clock network delay (propagated)\n          0.00  280.78 ^ u_fabric/u_grp_cluster3/u_bridge/s_awaddr_INVx1_ASAP7_75t_R_A_25_Y_OA211x2_ASAP7_75t_R_A2_Y_INVx1_ASAP7_75t_R_A_Y_OA21x2_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/CLK (DFFHQx4_ASAP7_75t_R)\n         69.70  350.48 v u_fabric/u_grp_cluster3/u_bridge/s_awaddr_INVx1_ASAP7_75t_R_A_25_Y_OA211x2_ASAP7_75t_R_A2_Y_INVx1_ASAP7_75t_R_A_Y_OA21x2_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/Q (DFFHQx4_ASAP7_75t_R)\n     2                   u_fabric/u_grp_cluster3/paddr[28] (net)\n         39.69  390.18 v u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_OR4x1_ASAP7_75t_R_Y_C_OR4x1_ASAP7_75t_R_Y/Y (OR4x1_ASAP7_75t_R)\n     1                   u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_OR4x1_ASAP7_75t_R_Y_C (net)\n         63.47  453.64 v u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_OR4x1_ASAP7_75t_R_Y/Y (OR4x2_ASAP7_75t_R)\n     3                   u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A (net)\n         24.81  478.45 ^ u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_NOR2x1_ASAP7_75t_R_B/Y (NOR2x2_ASAP7_75t_R)\n     3                   u_fabric/u_grp_cluster3/u_tile12_psel_AND3x1_ASAP7_75t_R_Y_C (net)\n         28.77  507.23 ^ repeater185/Y (BUFx10_ASAP7_75t_R)\n    14                   net185 (net)\n         41.72  548.94 ^ u_fabric/u_grp_cluster3/u_tile12_psel_AND3x1_ASAP7_75t_R_Y_C_AND2x2_ASAP7_75t_R_B/Y (AND2x4_ASAP7_75t_R)\n     7                   u_fabric/u_grp_cluster3/rdy_0_AO21x1_ASAP7_75t_R_A1_A2 (net)\n         23.21  572.15 ^ repeater91/Y (BUFx6f_ASAP7_75t_R)\n    10                   net91 (net)\n         28.30  600.45 ^ repeater90/Y (BUFx10_ASAP7_75t_R)\n    15                   net90 (net)\n         24.01  624.46 ^ u_fabric/u_grp_cluster3/rdy_0_AO21x1_ASAP7_75t_R_A1/Y (AO21x1_ASAP7_75t_R)\n     1                   u_fabric/u_grp_cluster3/pready_OR2x2_ASAP7_75t_R_Y_A (net)\n         30.65  655.11 ^ u_fabric/u_grp_cluster3/pready_OR2x2_ASAP7_75t_R_Y/Y (OR2x6_ASAP7_75t_R)\n    12                   u_fabric/u_grp_cluster3/pready (net)\n         34.32  689.43 v u_fabric/u_grp_cluster3/u_bridge/s_bresp_AO21x1_ASAP7_75t_R_A1_A2_NAND2x1_ASAP7_75t_R_Y/Y (NAND2x2_ASAP7_75t_R)\n     9                   u_fabric/u_grp_cluster3/u_bridge/s_bresp_AO21x1_ASAP7_75t_R_A1_A2 (net)\n         35.41  724.84 v repeater2/Y (BUFx6f_ASAP7_75t_R)\n    15                   net2 (net)\n         27.14  751.98 v repeater1/Y (BUFx6f_ASAP7_75t_R)\n    12                   net1 (net)\n         26.96  778.94 v u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B/Y (AO21x1_ASAP7_75t_R)\n     1                   u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y (net)\n          0.05  778.99 v u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/D (DFFHQx4_ASAP7_75t_R)\n                778.99   data arrival time\n\n        500.00  500.00   clock clk (rise edge)\n        275.49  775.49   clock network delay (propagated)\n          0.00  775.49   clock reconvergence pessimism\n                775.49 ^ u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/CLK (DFFHQx4_ASAP7_75t_R)\n          3.62  779.11   library setup time\n                779.11   data required time\n---------------------------------------------------------------\n                779.11   data required time\n               -778.99   data arrival time\n---------------------------------------------------------------\n                  0.12   slack (MET)",
+    "start": "u_fabric/u_grp_cluster3/u_bridge/s_awaddr_INVx1_ASAP7_75t_R_A_25_Y_OA211x2_ASAP7_75t_R_A2_Y_INVx1_ASAP7_75t_R_A_Y_OA21x2_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D"
+  },
+  "detail_route": false,
+  "die_um": null,
+  "example": "acc16",
+  "fmax_mhz": 2000.5,
+  "keep_hier": true,
+  "latency_cycles": {
+    "fw -> cluster0": 10,
+    "fw -> cluster1": 10,
+    "fw -> cluster2": 10,
+    "fw -> cluster3": 10,
+    "fw -> sys": 10
+  },
+  "max_fanout": 16,
+  "max_read_cycles": 10,
+  "met": true,
+  "period_ps": 500,
+  "plan": {
+    "area_est_um2": 568.6,
+    "fanin": 5,
+    "hops": {
+      "cluster0": 0,
+      "cluster1": 0,
+      "cluster2": 0,
+      "cluster3": 0,
+      "sys": 0
+    },
+    "levels": 1
+  },
+  "pnr_s": 57.0,
+  "reg2reg": {
+    "achieved_period_ps": 499.88,
+    "end": "u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D",
+    "endpoints_listed": 0,
+    "fmax_mhz": 2000.5,
+    "met": true,
+    "note": "reg->reg only, same post-global-route parasitics as the all-paths numbers; TNS summed over endpoints listed (cap 20000)",
+    "report": "Startpoint: u_fabric/u_grp_cluster3/u_bridge/s_awaddr_INVx1_ASAP7_75t_R_A_25_Y_OA211x2_ASAP7_75t_R_A2_Y_INVx1_ASAP7_75t_R_A_Y_OA21x2_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D\n            (rising edge-triggered flip-flop clocked by clk)\nEndpoint: u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D\n          (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\nFanout   Delay    Time   Description\n---------------------------------------------------------------\n          0.00    0.00   clock clk (rise edge)\n        280.78  280.78   clock network delay (propagated)\n          0.00  280.78 ^ u_fabric/u_grp_cluster3/u_bridge/s_awaddr_INVx1_ASAP7_75t_R_A_25_Y_OA211x2_ASAP7_75t_R_A2_Y_INVx1_ASAP7_75t_R_A_Y_OA21x2_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/CLK (DFFHQx4_ASAP7_75t_R)\n         69.70  350.48 v u_fabric/u_grp_cluster3/u_bridge/s_awaddr_INVx1_ASAP7_75t_R_A_25_Y_OA211x2_ASAP7_75t_R_A2_Y_INVx1_ASAP7_75t_R_A_Y_OA21x2_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/Q (DFFHQx4_ASAP7_75t_R)\n     2                   u_fabric/u_grp_cluster3/paddr[28] (net)\n          0.10  350.58 v u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_OR4x1_ASAP7_75t_R_Y_C_OR4x1_ASAP7_75t_R_Y/D (OR4x1_ASAP7_75t_R)\n         39.59  390.18 v u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_OR4x1_ASAP7_75t_R_Y_C_OR4x1_ASAP7_75t_R_Y/Y (OR4x1_ASAP7_75t_R)\n     1                   u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_OR4x1_ASAP7_75t_R_Y_C (net)\n          0.14  390.31 v u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_OR4x1_ASAP7_75t_R_Y/C (OR4x2_ASAP7_75t_R)\n         63.33  453.64 v u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_OR4x1_ASAP7_75t_R_Y/Y (OR4x2_ASAP7_75t_R)\n     3                   u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A (net)\n          2.74  456.38 v u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_NOR2x1_ASAP7_75t_R_B/B (NOR2x2_ASAP7_75t_R)\n         22.07  478.45 ^ u_fabric/u_grp_cluster3/err_2_AO21x1_ASAP7_75t_R_A1_B_OR2x2_ASAP7_75t_R_Y_A_NOR2x1_ASAP7_75t_R_B/Y (NOR2x2_ASAP7_75t_R)\n     3                   u_fabric/u_grp_cluster3/u_tile12_psel_AND3x1_ASAP7_75t_R_Y_C (net)\n          0.11  478.57 ^ repeater185/A (BUFx10_ASAP7_75t_R)\n         28.66  507.23 ^ repeater185/Y (BUFx10_ASAP7_75t_R)\n    14                   net185 (net)\n         10.70  517.93 ^ u_fabric/u_grp_cluster3/u_tile12_psel_AND3x1_ASAP7_75t_R_Y_C_AND2x2_ASAP7_75t_R_B/B (AND2x4_ASAP7_75t_R)\n         31.02  548.94 ^ u_fabric/u_grp_cluster3/u_tile12_psel_AND3x1_ASAP7_75t_R_Y_C_AND2x2_ASAP7_75t_R_B/Y (AND2x4_ASAP7_75t_R)\n     7                   u_fabric/u_grp_cluster3/rdy_0_AO21x1_ASAP7_75t_R_A1_A2 (net)\n          0.22  549.16 ^ repeater91/A (BUFx6f_ASAP7_75t_R)\n         22.99  572.15 ^ repeater91/Y (BUFx6f_ASAP7_75t_R)\n    10                   net91 (net)\n          0.38  572.53 ^ repeater90/A (BUFx10_ASAP7_75t_R)\n         27.92  600.45 ^ repeater90/Y (BUFx10_ASAP7_75t_R)\n    15                   net90 (net)\n          0.55  601.00 ^ u_fabric/u_grp_cluster3/rdy_0_AO21x1_ASAP7_75t_R_A1/A2 (AO21x1_ASAP7_75t_R)\n         23.46  624.46 ^ u_fabric/u_grp_cluster3/rdy_0_AO21x1_ASAP7_75t_R_A1/Y (AO21x1_ASAP7_75t_R)\n     1                   u_fabric/u_grp_cluster3/pready_OR2x2_ASAP7_75t_R_Y_A (net)\n          0.03  624.49 ^ u_fabric/u_grp_cluster3/pready_OR2x2_ASAP7_75t_R_Y/A (OR2x6_ASAP7_75t_R)\n         30.62  655.11 ^ u_fabric/u_grp_cluster3/pready_OR2x2_ASAP7_75t_R_Y/Y (OR2x6_ASAP7_75t_R)\n    12                   u_fabric/u_grp_cluster3/pready (net)\n          7.01  662.13 ^ u_fabric/u_grp_cluster3/u_bridge/s_bresp_AO21x1_ASAP7_75t_R_A1_A2_NAND2x1_ASAP7_75t_R_Y/A (NAND2x2_ASAP7_75t_R)\n         27.31  689.43 v u_fabric/u_grp_cluster3/u_bridge/s_bresp_AO21x1_ASAP7_75t_R_A1_A2_NAND2x1_ASAP7_75t_R_Y/Y (NAND2x2_ASAP7_75t_R)\n     9                   u_fabric/u_grp_cluster3/u_bridge/s_bresp_AO21x1_ASAP7_75t_R_A1_A2 (net)\n          2.68  692.11 v repeater2/A (BUFx6f_ASAP7_75t_R)\n         32.73  724.84 v repeater2/Y (BUFx6f_ASAP7_75t_R)\n    15                   net2 (net)\n          1.60  726.44 v repeater1/A (BUFx6f_ASAP7_75t_R)\n         25.54  751.98 v repeater1/Y (BUFx6f_ASAP7_75t_R)\n    12                   net1 (net)\n          3.06  755.04 v u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B/A2 (AO21x1_ASAP7_75t_R)\n         23.89  778.94 v u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B/Y (AO21x1_ASAP7_75t_R)\n     1                   u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y (net)\n          0.05  778.99 v u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/D (DFFHQx4_ASAP7_75t_R)\n                778.99   data arrival time\n\n        500.00  500.00   clock clk (rise edge)\n        275.49  775.49   clock network delay (propagated)\n          0.00  775.49   clock reconvergence pessimism\n                775.49 ^ u_fabric/u_grp_cluster3/u_bridge/prdata_AND3x1_ASAP7_75t_R_B_2_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/CLK (DFFHQx4_ASAP7_75t_R)\n          3.62  779.11   library setup time\n                779.11   data required time\n---------------------------------------------------------------\n                779.11   data required time\n               -778.99   data arrival time\n---------------------------------------------------------------\n                  0.12   slack (MET)",
+    "start": "u_fabric/u_grp_cluster3/u_bridge/s_awaddr_INVx1_ASAP7_75t_R_A_25_Y_OA211x2_ASAP7_75t_R_A2_Y_INVx1_ASAP7_75t_R_A_Y_OA21x2_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D",
+    "tns_ps": null,
+    "violating_endpoints": null,
+    "wns_ps": 0.0,
+    "worst_slack_ps": 0.12
+  },
+  "rtl_hash": "480d4cf142dc5af8",
+  "synth_area_um2": 3996.3051,
+  "synth_cells": 24619,
+  "synth_s": 1.9,
+  "target_util": 0.5,
+  "tns_ps": 0.0,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc16_synth_top",
+  "utilization_pct": 55,
+  "variant": "asic2",
+  "wall_s": 58.9,
+  "wns_ps": 0.0,
+  "worst_slack_ps": 0.12
+}

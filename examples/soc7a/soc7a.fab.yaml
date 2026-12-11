@@ -1,0 +1,74 @@
+# Phase 7A example (written from scratch): widened master bundle (64-bit AXI address, AxPROT, AxID, AxUSER),
+# per-master on_deny (slverr / raz_wi / decerr), secure-only and privileged-only blocks checked live against AxPROT,
+# a runtime lock-until-reset firewall, per-leaf timeouts (synchronous APB leaf, asynchronous APB leaf, external
+# region, memory) with fault capture, a shadow-commit register bank, a 100-bit HW/SW memory with entry atomicity and a
+# starvation bound, and a composite pe[0..3] array (non-power-of-two stride) with a broadcast / multicast window.
+chip: soc7a
+fabric_clock: core
+arbitration: round_robin
+hierarchy: grouped
+leaf_bus: apb4
+clocks:
+  core: {freq: 1000MHz, reset: active_low, group: core}
+  slow: {freq: 250MHz, reset: active_low, group: slow}
+bundle: {addr_width: 64, id_width: 4, user_width: 2}
+firewall: {base: 0x7000}
+fault_capture: {base: 0x7100}
+boot: {master: cpu}
+masters:
+  - name: cpu
+    bus: axi4-lite
+    ot_depth: 4
+    security_prot: true
+    completion_timeout_cycles: 4000
+    view:
+      access: {ctrl: RW, keys: RW, priv: RW, fuse: RW, ext: RW, slowdev: RW, cfg: RW, wmem: RW, pe: RW, firewall: RW, fault: RW}
+  - name: dma
+    bus: axi4-lite
+    ot_depth: 2
+    security_prot: true
+    on_deny: raz_wi
+    view:
+      access: {ctrl: RW, keys: RW, fuse: RW, wmem: RW, pe: RW, ext: RW}
+  - name: dbg
+    bus: apb4
+    ot_depth: 1
+    secure: false
+    privileged: false
+    on_deny: decerr
+    view:
+      access:
+        ctrl: RW
+        keys: RO
+        fault: RO
+        pe: RO
+        cfg: {perm: RW, require_privileged: true}
+blocks:
+  - {name: ctrl,    base: 0x0000, regs: 8, timeout_cycles: 64}
+  - {name: keys,    base: 0x1000, regs: 4, require_secure: true, firewall: true}
+  - {name: priv,    base: 0x2000, regs: 4, require_privileged: true}
+  - {name: ext,     base: 0x3000, kind: external, size: 0x1000, timeout_cycles: 32}
+  - {name: slowdev, base: 0x5000, regs: 4, clock: slow, timeout_cycles: 16}
+  - {name: fuse,    base: 0x5100, regs: 4, firewall: true}
+  - name: cfg
+    base: 0x6000
+    shadow_commit: COMMIT.GO
+    registers:
+      - {name: GAIN,   offset: 0x0, shadow: true, reset: 0x10, fields: [{name: VALUE, lsb: 0, width: 16, sw: rw, hw: r}]}
+      - {name: OFFSET, offset: 0x4, shadow: true, reset: 0x20, fields: [{name: VALUE, lsb: 0, width: 16, sw: rw, hw: r}]}
+      - {name: MODE,   offset: 0x8, shadow: true, reset: 0x3,  fields: [{name: VALUE, lsb: 0, width: 4, sw: rw, hw: r}]}
+      - {name: COMMIT, offset: 0xC, fields: [{name: GO, lsb: 0, width: 1, sw: w}]}
+  - name: pe
+    base: 0x10000
+    count: 4
+    stride: 0x300
+    broadcast: {base: 0x20000}
+    subblocks:
+      - name: ctrl
+        offset: 0x0
+        registers:
+          - {name: CFG,  offset: 0x0, reset: 0x5}
+          - {name: TUNE, offset: 0x4, reset: 0x0}
+      - {name: stat, offset: 0x100, regs: 4}
+memories:
+  - {name: wmem, base: 0x8000, entries: 8, width_bits: 100, hw_port: true, hw_sw_priority: hw_priority, max_stall_cycles: 8, timeout_cycles: 256}

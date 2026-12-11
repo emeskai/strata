@@ -1,0 +1,60 @@
+# Held-out generic example for the strengthened spike. Written from scratch; never used to tune
+# the delay model. 64 tiles in 8 clusters of 8, 10-register tile block in a 4 KiB window.
+schema_version: "0.1"
+chip: acc64h
+params: { N_TILES: 64, TILES_PER_CLUSTER: 8 }
+bus: { master_protocol: axi4-lite, leaf_protocol: apb4, addr_width: 32, data_width: 32 }  # spike-only placeholder
+clocks:
+  core: { note: "single clock domain" }
+blocks:
+  tile_csr:
+    size: 0x1000
+    regs:
+      - { name: ID,      offset: 0x00, access: ro, reset: 0x7a640001 }
+      - { name: CTRL,    offset: 0x04, access: rw, reset: 0 }
+      - { name: MODE,    offset: 0x08, access: rw, reset: 0x3 }
+      - { name: STATUS,  offset: 0x0c, access: ro, hw: true }
+      - { name: THRESH,  offset: 0x10, access: rw, reset: 0x100 }
+      - { name: WIN_LO,  offset: 0x14, access: rw, reset: 0 }
+      - { name: WIN_HI,  offset: 0x18, access: rw, reset: 0 }
+      - { name: ERRCNT,  offset: 0x1c, access: ro, hw: true }
+      - { name: TAG,     offset: 0x20, access: rw, reset: 0 }
+      - { name: SPARE,   offset: 0x24, access: rw, reset: 0 }
+  dma_csr:
+    size: 0x1000
+    regs:
+      - { name: ID,   offset: 0x00, access: ro, reset: 0xd6400001 }
+      - { name: CTRL, offset: 0x04, access: rw, reset: 0 }
+      - { name: SRC,  offset: 0x08, access: rw, reset: 0 }
+      - { name: DST,  offset: 0x0c, access: rw, reset: 0 }
+      - { name: LEN,  offset: 0x10, access: rw, reset: 0 }
+  mgmt_csr:
+    size: 0x1000
+    regs:
+      - { name: ID,         offset: 0x00, access: ro, reset: 0x36400001 }
+      - { name: IRQ_STATUS, offset: 0x04, access: ro, hw: true }
+      - { name: IRQ_ENABLE, offset: 0x08, access: rw, reset: 0 }
+instances:
+  - { name: tile, count: N_TILES, block: tile_csr, group_by: { prefix: cluster, size: TILES_PER_CLUSTER } }
+  - { name: dma,  block: dma_csr,  group: sys }
+  - { name: mgmt, block: mgmt_csr, group: sys }
+masters:
+  fw: { protocol: axi4-lite, clock: core, security: secure }
+views:
+  fw:
+    map:
+      dma:  { base: 0x40000000 }
+      mgmt: { base: 0x40001000 }
+      tile: { base: 0x41000000, stride: 0x1000 }
+constraints:
+  freq: { core: 50MHz }
+  objective: [latency, area]
+  pins: {}
+traffic:
+  fw:
+    boot_config:
+      sequence:
+        - { write: "tile[*].MODE" }
+        - { write: "tile[*].CTRL" }
+budgets:
+  - { name: boot_all_tiles, profile: fw.boot_config, limit_us: 20.0 }

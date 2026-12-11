@@ -1,0 +1,62 @@
+{
+  "achieved_period_ps": 551.66,
+  "cell_area_um2": 4612.0,
+  "compile_cuts": {
+    "fanin": 4,
+    "link.cluster0": 1,
+    "link.cluster1": 1,
+    "link.cluster2": 2,
+    "link.cluster3": 2,
+    "link.sys": 0,
+    "tree_levels": 2
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 15,
+    "end": "_42282_",
+    "report": "Startpoint: _43065_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: _42282_ (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 286.31  286.31   clock network delay (propagated)\n   0.00  286.31 ^ _43065_/CLK (DFFHQx4_ASAP7_75t_R)\n  69.88  356.20 v _43065_/Q (DFFHQx4_ASAP7_75t_R)\n  38.31  394.51 v _31281_/Y (OR4x1_ASAP7_75t_R)\n  62.93  457.44 v _31292_/Y (OR5x2_ASAP7_75t_R)\n  67.79  525.23 v _31458_/Y (OR5x2_ASAP7_75t_R)\n  70.37  595.60 v _32747_/Y (OR3x4_ASAP7_75t_R)\n  39.22  634.82 v split392/Y (BUFx16f_ASAP7_75t_R)\n  26.39  661.21 v split389/Y (BUFx16f_ASAP7_75t_R)\n  55.59  716.80 v _34556_/Y (OR2x2_ASAP7_75t_R)\n  39.22  756.03 v _34557_/Y (OA211x2_ASAP7_75t_R)\n  39.03  795.06 v _34559_/Y (OA211x2_ASAP7_75t_R)\n  11.56  806.61 ^ _34560_/Y (INVx1_ASAP7_75t_R)\n  21.54  828.15 ^ _34561_/Y (OA21x2_ASAP7_75t_R)\n   0.01  828.16 ^ _42282_/D (DFFHQx4_ASAP7_75t_R)\n         828.16   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n 284.44  784.44   clock network delay (propagated)\n   0.00  784.44   clock reconvergence pessimism\n         784.44 ^ _42282_/CLK (DFFHQx4_ASAP7_75t_R)\n  -7.94  776.50   library setup time\n         776.50   data required time\n---------------------------------------------------------\n         776.50   data required time\n        -828.16   data arrival time\n---------------------------------------------------------\n         -51.66   slack (VIOLATED)",
+    "start": "_43065_"
+  },
+  "detail_route": false,
+  "example": "acc16",
+  "fmax_mhz": 1812.7,
+  "latency_cycles": {
+    "fw -> cluster0": 13,
+    "fw -> cluster1": 13,
+    "fw -> cluster2": 15,
+    "fw -> cluster3": 15,
+    "fw -> sys": 11
+  },
+  "max_read_cycles": 15,
+  "met": false,
+  "period_ps": 500,
+  "plan": {
+    "area_est_um2": 1840.3,
+    "fanin": 4,
+    "hops": {
+      "cluster0": 1,
+      "cluster1": 1,
+      "cluster2": 2,
+      "cluster3": 2,
+      "sys": 0
+    },
+    "levels": 2
+  },
+  "pnr_s": 50.1,
+  "rtl_hash": "5a05b5c662b19bb8",
+  "synth_area_um2": 4337.8416,
+  "synth_cells": 24959,
+  "synth_s": 8.8,
+  "target_util": 0.5,
+  "tns_ps": -13803.16,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc16_synth_top",
+  "utilization_pct": 53,
+  "variant": "asic-v2",
+  "wall_s": 59.0,
+  "wns_ps": -51.66,
+  "worst_slack_ps": -51.66
+}

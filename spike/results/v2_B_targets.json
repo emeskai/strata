@@ -1,0 +1,42 @@
+{
+  "rows": [
+    {
+      "seed": 1,
+      "fmax_mhz": 46.63,
+      "impl_s": 310.6,
+      "critical": "demux.ready_loop"
+    },
+    {
+      "seed": 2,
+      "fmax_mhz": 46.84,
+      "impl_s": 336.4,
+      "critical": "demux.ready_loop"
+    },
+    {
+      "seed": 3,
+      "fmax_mhz": 49.71,
+      "impl_s": 350.7,
+      "critical": "demux.ready_loop"
+    },
+    {
+      "seed": 4,
+      "fmax_mhz": 44.99,
+      "impl_s": 352.9,
+      "critical": "demux.ready_loop"
+    },
+    {
+      "seed": 5,
+      "fmax_mhz": 46.13,
+      "impl_s": 376.8,
+      "critical": "demux.ready_loop"
+    }
+  ],
+  "f0_mhz": 46.63,
+  "targets": [
+    40,
+    47,
+    51,
+    56,
+    63
+  ]
+}

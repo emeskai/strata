@@ -1,0 +1,106 @@
+{
+  "clear_win": false,
+  "rows": [
+    {
+      "change": "re-cluster 4x4 -> 2x8",
+      "example": "A",
+      "files": 6,
+      "minimal_lines": 136,
+      "ok": true,
+      "ratio_minimal": 136.0,
+      "raw_lines": 252,
+      "regen_s": 0.245,
+      "sim": "pass",
+      "spec_lines": 1
+    },
+    {
+      "change": "16 -> 4 tiles",
+      "example": "A",
+      "files": 5,
+      "minimal_lines": 122,
+      "ok": true,
+      "ratio_minimal": 122.0,
+      "raw_lines": 260,
+      "regen_s": 0.213,
+      "sim": "pass",
+      "spec_lines": 1
+    },
+    {
+      "change": "16 -> 32 tiles (DMA moved up)",
+      "example": "A",
+      "files": 7,
+      "minimal_lines": 126,
+      "ok": true,
+      "ratio_minimal": 63.0,
+      "raw_lines": 332,
+      "regen_s": 0.295,
+      "sim": "pass",
+      "spec_lines": 2
+    },
+    {
+      "change": "move DMA window",
+      "example": "A",
+      "files": 2,
+      "minimal_lines": 4,
+      "ok": true,
+      "ratio_minimal": 4.0,
+      "raw_lines": 4,
+      "regen_s": 0.241,
+      "sim": "pass",
+      "spec_lines": 1
+    },
+    {
+      "change": "re-cluster 8x8 -> 16x4",
+      "example": "B",
+      "files": 18,
+      "minimal_lines": 136,
+      "ok": true,
+      "ratio_minimal": 136.0,
+      "raw_lines": 888,
+      "regen_s": 0.427,
+      "sim": "pass",
+      "spec_lines": 1
+    },
+    {
+      "change": "64 -> 16 tiles",
+      "example": "B",
+      "files": 8,
+      "minimal_lines": 121,
+      "ok": true,
+      "ratio_minimal": 121.0,
+      "raw_lines": 536,
+      "regen_s": 0.245,
+      "sim": "pass",
+      "spec_lines": 1
+    },
+    {
+      "change": "64 -> 96 tiles",
+      "example": "B",
+      "findings": [
+        {
+          "code": "FC301",
+          "fix": "APB leaf access (setup+access+capture) dominates; the knob is the leaf protocol or allowing >1 outstanding transaction (OT depth), not pipelining. Both are open MVP decisions.",
+          "message": "budget boot_all_tiles violated: predicted 23.04 us >= limit 20.0 us (bottleneck: apb_bridge)",
+          "path": "/budgets/0/limit_us",
+          "severity": "error",
+          "source": ""
+        }
+      ],
+      "ok": false,
+      "regen_s": 0.541,
+      "spec_lines": 1
+    },
+    {
+      "change": "move mgmt window",
+      "example": "B",
+      "files": 2,
+      "minimal_lines": 4,
+      "ok": true,
+      "ratio_minimal": 4.0,
+      "raw_lines": 5,
+      "regen_s": 0.418,
+      "sim": "pass",
+      "spec_lines": 1
+    }
+  ]
+}

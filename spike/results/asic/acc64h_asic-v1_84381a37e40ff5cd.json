@@ -1,0 +1,74 @@
+{
+  "achieved_period_ps": 709.25,
+  "cell_area_um2": 19416.0,
+  "compile_cuts": {
+    "fanin": 4,
+    "link.cluster0": 3,
+    "link.cluster1": 2,
+    "link.cluster2": 2,
+    "link.cluster3": 3,
+    "link.cluster4": 7,
+    "link.cluster5": 5,
+    "link.cluster6": 5,
+    "link.cluster7": 7,
+    "link.sys": 0,
+    "tree_levels": 2
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 5,
+    "end": "s_wready",
+    "report": "Startpoint: _212714_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: s_wready (output port clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 510.10  510.10   clock network delay (propagated)\n   0.00  510.10 ^ _212714_/CLK (DFFASRHQNx1_ASAP7_75t_R)\n  66.95  577.05 v _212714_/QN (DFFASRHQNx1_ASAP7_75t_R)\n  31.62  608.68 v repeater746/Y (BUFx10_ASAP7_75t_R)\n  42.77  651.44 v repeater745/Y (BUFx12f_ASAP7_75t_R)\n  40.33  691.77 v repeater744/Y (BUFx12f_ASAP7_75t_R)\n  17.48  709.25 v s_wready (out)\n         709.25   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n   0.00  500.00   clock network delay (propagated)\n   0.00  500.00   clock reconvergence pessimism\n   0.00  500.00   output external delay\n         500.00   data required time\n---------------------------------------------------------\n         500.00   data required time\n        -709.25   data arrival time\n---------------------------------------------------------\n        -209.25   slack (VIOLATED)",
+    "start": "_212714_"
+  },
+  "detail_route": false,
+  "example": "acc64h",
+  "fmax_mhz": 1409.9,
+  "latency_cycles": {
+    "fw -> cluster0": 17,
+    "fw -> cluster1": 15,
+    "fw -> cluster2": 15,
+    "fw -> cluster3": 17,
+    "fw -> cluster4": 25,
+    "fw -> cluster5": 21,
+    "fw -> cluster6": 21,
+    "fw -> cluster7": 25,
+    "fw -> sys": 11
+  },
+  "max_read_cycles": 25,
+  "met": false,
+  "period_ps": 500,
+  "plan": {
+    "area_est_um2": 7211.5,
+    "fanin": 4,
+    "hops": {
+      "cluster0": 3,
+      "cluster1": 2,
+      "cluster2": 2,
+      "cluster3": 3,
+      "cluster4": 7,
+      "cluster5": 5,
+      "cluster6": 5,
+      "cluster7": 7,
+      "sys": 0
+    },
+    "levels": 2
+  },
+  "pnr_s": 448.9,
+  "rtl_hash": "84381a37e40ff5cd",
+  "synth_area_um2": 18279.86454,
+  "synth_cells": 113233,
+  "synth_s": 46.3,
+  "target_util": 0.5,
+  "tns_ps": -1132249.29,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc64h_synth_top",
+  "utilization_pct": 53,
+  "variant": "asic-v1",
+  "wall_s": 495.3,
+  "wns_ps": -209.25,
+  "worst_slack_ps": -209.25
+}

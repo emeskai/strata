@@ -1,0 +1,61 @@
+# Generic 16-tile accelerator, written from scratch for the Phase 0 spike.
+# Topology, master view, constraints, traffic and budgets. No bridge, slice or
+# pipeline stage appears here: those are compiler outputs.
+schema_version: "0.1"
+chip: acc16
+params: { N_TILES: 16, TILES_PER_CLUSTER: 4 }
+bus: { master_protocol: axi4-lite, leaf_protocol: apb4, addr_width: 32, data_width: 32 }  # spike-only placeholder, first bus is open
+clocks:
+  core: { note: "single clock domain in the spike; CDC is MVP work" }
+blocks:
+  tile_csr:
+    size: 0x10000
+    regs:
+      - { name: ID,       offset: 0x00, access: ro, reset: 0x71e00001 }
+      - { name: CTRL,     offset: 0x04, access: rw, reset: 0 }
+      - { name: CFG,      offset: 0x08, access: rw, reset: 0x10 }
+      - { name: STATUS,   offset: 0x0c, access: ro, hw: true }
+      - { name: SCRATCH0, offset: 0x10, access: rw, reset: 0 }
+      - { name: SCRATCH1, offset: 0x14, access: rw, reset: 0 }
+      - { name: SCRATCH2, offset: 0x18, access: rw, reset: 0 }
+      - { name: SCRATCH3, offset: 0x1c, access: rw, reset: 0 }
+  dma_csr:
+    size: 0x10000
+    regs:
+      - { name: ID,     offset: 0x00, access: ro, reset: 0xd3a00001 }
+      - { name: CTRL,   offset: 0x04, access: rw, reset: 0 }
+      - { name: SRC,    offset: 0x08, access: rw, reset: 0 }
+      - { name: DST,    offset: 0x0c, access: rw, reset: 0 }
+      - { name: LEN,    offset: 0x10, access: rw, reset: 0 }
+      - { name: STATUS, offset: 0x14, access: ro, hw: true }
+  mgmt_csr:
+    size: 0x10000
+    regs:
+      - { name: ID,         offset: 0x00, access: ro, reset: 0x3a900001 }
+      - { name: IRQ_STATUS, offset: 0x04, access: ro, hw: true }
+      - { name: IRQ_ENABLE, offset: 0x08, access: rw, reset: 0 }
+      - { name: SCRATCH,    offset: 0x0c, access: rw, reset: 0 }
+instances:
+  - { name: tile, count: N_TILES, block: tile_csr, group_by: { prefix: cluster, size: TILES_PER_CLUSTER } }
+  - { name: dma,  block: dma_csr,  group: sys }
+  - { name: mgmt, block: mgmt_csr, group: sys }
+masters:
+  fw: { protocol: axi4-lite, clock: core, security: secure }
+views:
+  fw:
+    map:
+      mgmt: { base: 0x40000000 }
+      tile: { base: 0x40100000, stride: 0x10000 }
+      dma:  { base: 0x40200000 }
+constraints:
+  freq: { core: 100MHz }        # the spike's one knob
+  objective: [latency, area]
+  pins: {}
+traffic:
+  fw:
+    boot_config:
+      sequence:
+        - { write: "tile[*].CFG" }
+        - { write: "tile[*].CTRL" }
+budgets:
+  - { name: boot_all_tiles, profile: fw.boot_config, limit_us: 4.0 }

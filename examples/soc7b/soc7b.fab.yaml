@@ -1,0 +1,29 @@
+# Phase 7B example: cross-target write ordering + fence, 3-FF CDC + data-path SDC, synchronous 4:1 ratio bridge,
+# DFT test_mode hooks, SRAM read_latency in the performance model.
+chip: soc7b
+fabric_clock: core
+clocks:
+  core: {freq: "1000 MHz"}
+  slow: {freq: "100 MHz", group: slow}          # asynchronous: Gray FIFO (cdc.sync_stages: 3)
+  div4: {freq: "250 MHz", group: core, ratio: 4} # same group, core / 4: fc_sync_ratio_bridge
+power_domains:
+  pg: {switchable: true, clock_gate: true}
+cdc: {sync_stages: 3}               # 3-FF on every async crossing (auto: 3-FF only >= 1500 MHz)
+dft: true
+fence: {base: 0x0000F000}
+masters:
+  - name: cpu
+    bus: axi4-lite
+    ot_depth: 4
+    ordering: strict
+    view: {access: {ctrl: RW, db: RW, rb: RW, gb: RW, wmem: RW}}
+  - name: dbg
+    bus: apb4
+    view: {access: {ctrl: RW, db: RW, rb: RW}}
+blocks:
+  - {name: ctrl, base: 0x00001000, regs: 4, clock: slow}
+  - {name: db, base: 0x00002000, regs: 2}
+  - {name: rb, base: 0x00003000, regs: 2, clock: div4}
+  - {name: gb, base: 0x00004000, regs: 2, power_domain: pg}
+memories:
+  - {name: wmem, base: 0x00010000, entries: 16, width_bits: 64, read_latency: 3}

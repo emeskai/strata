@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph masters["masters"]
+    m_cpu["cpu<br/>axi4-lite OT 8"]
+    m_dma["dma<br/>axi4-lite OT 4"]
+    m_mcu["mcu<br/>axi4-lite OT 2"]
+    m_debug["debug<br/>apb4 OT 1"]
+  end
+  fabric[["fabric core<br/>2000 MHz round_robin<br/>order FIFO 16"]]
+  subgraph pd_aon["aon always-on"]
+    b_sysctrl["sysctrl<br/>0x0<br/>clk core<br/>frozen"]
+    b_uart["uart<br/>0x1000<br/>clk periph"]
+    b_pmu["pmu<br/>0x2000<br/>clk aon"]
+  end
+  subgraph pd_pd_east["pd_east switchable iso=value"]
+    b_tilee["tilee[0..31]<br/>0x200000 stride 0x100<br/>clk core"]
+  end
+  subgraph pd_pd_west["pd_west switchable iso=error"]
+    b_tilew["tilew[0..31]<br/>0x100000 stride 0x100<br/>clk core"]
+  end
+  m_cpu --> fabric
+  m_dma --> fabric
+  m_mcu --> fabric
+  m_debug --> fabric
+  fabric --> b_sysctrl
+  fabric -->|1 stg CDC| b_uart
+  fabric -->|1 stg CDC| b_pmu
+  fabric -->|2 stg ISO error| b_tilew
+  fabric -->|5 stg ISO value| b_tilee
+  style pd_pd_east stroke-dasharray: 5 5
+  style pd_pd_west stroke-dasharray: 5 5

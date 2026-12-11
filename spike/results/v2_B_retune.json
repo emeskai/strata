@@ -1,0 +1,2941 @@
+{
+  "example": "B",
+  "flows": {
+    "hand_s1": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.129,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 321.8,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.446,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.026,
+                "routing_ns": 17.895,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_ar.out_data_TRELLIS_FF_Q_30"
+              },
+              "error": null,
+              "fmax_mhz": 46.63,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.282,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 306.7,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.446,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.026,
+                "routing_ns": 17.895,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_ar.out_data_TRELLIS_FF_Q_30"
+              },
+              "error": null,
+              "fmax_mhz": 46.63,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          },
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.129,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 306.2,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 17.706,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE_2",
+                "logic_ns": 2.944,
+                "routing_ns": 14.237,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 56.48,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.137,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 310.2,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 17.706,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE_2",
+                "logic_ns": 2.944,
+                "routing_ns": 14.237,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 56.48,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.132,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 309.5,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 17.706,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE_2",
+                "logic_ns": 2.944,
+                "routing_ns": 14.237,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 56.48,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.131,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 297.1,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 17.706,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE_2",
+                "logic_ns": 2.944,
+                "routing_ns": 14.237,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 56.48,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "stuck",
+        "target": 63
+      }
+    ],
+    "hand_s2": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.127,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 356.4,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.351,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.356,
+                "routing_ns": 17.47,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q_27"
+              },
+              "error": null,
+              "fmax_mhz": 46.84,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.13,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 337.6,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.351,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.356,
+                "routing_ns": 17.47,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q_27"
+              },
+              "error": null,
+              "fmax_mhz": 46.84,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          },
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.134,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 356.3,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.003,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI",
+                "logic_ns": 2.964,
+                "routing_ns": 12.514,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 62.49,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.132,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 376.4,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.003,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI",
+                "logic_ns": 2.964,
+                "routing_ns": 12.514,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 62.49,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.135,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 369.7,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.003,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI",
+                "logic_ns": 2.964,
+                "routing_ns": 12.514,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 62.49,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.131,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 361.4,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.003,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI",
+                "logic_ns": 2.964,
+                "routing_ns": 12.514,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 62.49,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "stuck",
+        "target": 63
+      }
+    ],
+    "hand_s3": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.185,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 355.2,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 20.117,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.571,
+                "routing_ns": 17.021,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_ar.out_data_TRELLIS_FF_Q_20"
+              },
+              "error": null,
+              "fmax_mhz": 49.71,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": true,
+            "codes": [],
+            "compile_s": 0.13,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 344.8,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 20.117,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.571,
+                "routing_ns": 17.021,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_ar.out_data_TRELLIS_FF_Q_20"
+              },
+              "error": null,
+              "fmax_mhz": 49.71,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.117,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 331.5,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 20.117,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.571,
+                "routing_ns": 17.021,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_ar.out_data_TRELLIS_FF_Q_20"
+              },
+              "error": null,
+              "fmax_mhz": 49.71,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          },
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.133,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 353.3,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 17.584,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI",
+                "logic_ns": 2.728,
+                "routing_ns": 14.331,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 56.87,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.136,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 348.3,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 17.584,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI",
+                "logic_ns": 2.728,
+                "routing_ns": 14.331,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 56.87,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.137,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 335.3,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 17.584,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI",
+                "logic_ns": 2.728,
+                "routing_ns": 14.331,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 56.87,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "stuck",
+        "target": 63
+      }
+    ],
+    "hand_s4": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.135,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 346.4,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 22.227,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.063,
+                "routing_ns": 18.639,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 44.99,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.252,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 357.9,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 22.227,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.063,
+                "routing_ns": 18.639,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 44.99,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          },
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.12,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 343.9,
+            "pnr": {
+              "critical": {
+                "cut": "leaf_rdreg.cluster6",
+                "delay_ns": 16.478,
+                "dst": "u_fabric.u_grp_cluster6.u_bridge.s_rdata_TRELLIS_FF_Q_6",
+                "logic_ns": 2.731,
+                "routing_ns": 13.222,
+                "segment": "apb.cluster6",
+                "src": "u_fabric.u_grp_cluster6.u_bridge.paddr_TRELLIS_FF_Q_8"
+              },
+              "error": null,
+              "fmax_mhz": 60.69,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.136,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 346.2,
+            "pnr": {
+              "critical": {
+                "cut": "leaf_rdreg.cluster6",
+                "delay_ns": 16.478,
+                "dst": "u_fabric.u_grp_cluster6.u_bridge.s_rdata_TRELLIS_FF_Q_6",
+                "logic_ns": 2.731,
+                "routing_ns": 13.222,
+                "segment": "apb.cluster6",
+                "src": "u_fabric.u_grp_cluster6.u_bridge.paddr_TRELLIS_FF_Q_8"
+              },
+              "error": null,
+              "fmax_mhz": 60.69,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.124,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 334.1,
+            "pnr": {
+              "critical": {
+                "cut": "leaf_rdreg.cluster6",
+                "delay_ns": 16.478,
+                "dst": "u_fabric.u_grp_cluster6.u_bridge.s_rdata_TRELLIS_FF_Q_6",
+                "logic_ns": 2.731,
+                "routing_ns": 13.222,
+                "segment": "apb.cluster6",
+                "src": "u_fabric.u_grp_cluster6.u_bridge.paddr_TRELLIS_FF_Q_8"
+              },
+              "error": null,
+              "fmax_mhz": 60.69,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.124,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 311.4,
+            "pnr": {
+              "critical": {
+                "cut": "leaf_rdreg.cluster6",
+                "delay_ns": 16.478,
+                "dst": "u_fabric.u_grp_cluster6.u_bridge.s_rdata_TRELLIS_FF_Q_6",
+                "logic_ns": 2.731,
+                "routing_ns": 13.222,
+                "segment": "apb.cluster6",
+                "src": "u_fabric.u_grp_cluster6.u_bridge.paddr_TRELLIS_FF_Q_8"
+              },
+              "error": null,
+              "fmax_mhz": 60.69,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          },
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.138,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 425.0,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 18.112,
+                "dst": "u_fabric.u_grp_cluster4.u_bridge.s_rdata_TRELLIS_FF_Q_19",
+                "logic_ns": 1.61,
+                "routing_ns": 15.977,
+                "segment": "apb_mux.cluster4",
+                "src": "u_fabric.u_grp_cluster4.u_bridge.paddr_TRELLIS_FF_Q_30"
+              },
+              "error": null,
+              "fmax_mhz": 55.21,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "stuck",
+        "target": 63
+      }
+    ],
+    "hand_s5": [
+      {
+        "attempts": [
+          {
+            "cached": true,
+            "codes": [],
+            "compile_s": 0.179,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 391.6,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.676,
+                "dst": "u_fabric.u_demux.s_awready_LUT4_D_Z_TRELLIS_FF_DI",
+                "logic_ns": 3.356,
+                "routing_ns": 17.795,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q_26"
+              },
+              "error": null,
+              "fmax_mhz": 46.13,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.119,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 382.6,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.676,
+                "dst": "u_fabric.u_demux.s_awready_LUT4_D_Z_TRELLIS_FF_DI",
+                "logic_ns": 3.356,
+                "routing_ns": 17.795,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q_26"
+              },
+              "error": null,
+              "fmax_mhz": 46.13,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          },
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.123,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 287.3,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.04,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_1",
+                "logic_ns": 2.329,
+                "routing_ns": 13.186,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 62.34,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.118,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 313.4,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.04,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_1",
+                "logic_ns": 2.329,
+                "routing_ns": 13.186,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 62.34,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.176,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 309.7,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.04,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_1",
+                "logic_ns": 2.329,
+                "routing_ns": 13.186,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 62.34,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.133,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 306.9,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.04,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_1",
+                "logic_ns": 2.329,
+                "routing_ns": 13.186,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI"
+              },
+              "error": null,
+              "fmax_mhz": 62.34,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50602,
+                "TRELLIS_FF": 15744
+              }
+            }
+          }
+        ],
+        "result": "stuck",
+        "target": 63
+      }
+    ],
+    "regen_s1": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.136,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 321.9,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.446,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.026,
+                "routing_ns": 17.895,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_ar.out_data_TRELLIS_FF_Q_30"
+              },
+              "error": null,
+              "fmax_mhz": 46.63,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.265,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 454.8,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.389,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE_Q_TRELLIS_FF_Q_1",
+                "logic_ns": 2.944,
+                "routing_ns": 12.92,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 61.02,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.12,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 455.3,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.389,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE_Q_TRELLIS_FF_Q_1",
+                "logic_ns": 2.944,
+                "routing_ns": 12.92,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 61.02,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.142,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 473.5,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.389,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE_Q_TRELLIS_FF_Q_1",
+                "logic_ns": 2.944,
+                "routing_ns": 12.92,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 61.02,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "codes": [
+              "FC201"
+            ],
+            "compile_s": 0.143,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            }
+          }
+        ],
+        "result": "refused",
+        "target": 63
+      }
+    ],
+    "regen_s2": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.189,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 334.7,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.351,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.356,
+                "routing_ns": 17.47,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q_27"
+              },
+              "error": null,
+              "fmax_mhz": 46.84,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.144,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 393.5,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.95,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.813,
+                "routing_ns": 13.612,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 59.0,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.136,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 388.9,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.95,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.813,
+                "routing_ns": 13.612,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 59.0,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.316,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 400.7,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 16.95,
+                "dst": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_LUT4_D_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.813,
+                "routing_ns": 13.612,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_demux.s_wvalid_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 59.0,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "codes": [
+              "FC201"
+            ],
+            "compile_s": 0.134,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            }
+          }
+        ],
+        "result": "refused",
+        "target": 63
+      }
+    ],
+    "regen_s3": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.129,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 361.8,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 20.117,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.571,
+                "routing_ns": 17.021,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_ar.out_data_TRELLIS_FF_Q_20"
+              },
+              "error": null,
+              "fmax_mhz": 49.71,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.236,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 344.8,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 20.117,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.571,
+                "routing_ns": 17.021,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_ar.out_data_TRELLIS_FF_Q_20"
+              },
+              "error": null,
+              "fmax_mhz": 49.71,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.151,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 431.0,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 19.024,
+                "dst": "u_fabric.u_grp_cluster1.u_tile14.pstrb_LUT4_D_3_Z_LUT4_C_3_Z_TRELLIS_FF_CE_Q_TRELLIS_FF_Q",
+                "logic_ns": 1.436,
+                "routing_ns": 17.063,
+                "segment": "apb_leaf.cluster1",
+                "src": "u_fabric.u_grp_cluster1.u_bridge.paddr_TRELLIS_FF_Q_22"
+              },
+              "error": null,
+              "fmax_mhz": 52.57,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [
+              "FC202",
+              "FC301"
+            ],
+            "compile_s": 0.146,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            },
+            "impl_s": 1052.7,
+            "pnr": {
+              "critical": null,
+              "error": "no report: [Errno 2] No such file or directory: '/workspace/fabric-compiler/spike/work2/B/regen/s3/56_1/pnr.json'",
+              "fmax_mhz": null,
+              "pass": null,
+              "timeout": null,
+              "util": null
+            }
+          },
+          {
+            "cached": false,
+            "codes": [
+              "FC202",
+              "FC301"
+            ],
+            "compile_s": 0.136,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            },
+            "impl_s": 1023.6,
+            "pnr": {
+              "critical": null,
+              "error": "no report: [Errno 2] No such file or directory: '/workspace/fabric-compiler/spike/work2/B/regen/s3/56_2/pnr.json'",
+              "fmax_mhz": null,
+              "pass": null,
+              "timeout": null,
+              "util": null
+            }
+          },
+          {
+            "cached": false,
+            "codes": [
+              "FC202",
+              "FC301"
+            ],
+            "compile_s": 0.133,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            },
+            "impl_s": 1038.8,
+            "pnr": {
+              "critical": null,
+              "error": "no report: [Errno 2] No such file or directory: '/workspace/fabric-compiler/spike/work2/B/regen/s3/56_3/pnr.json'",
+              "fmax_mhz": null,
+              "pass": null,
+              "timeout": null,
+              "util": null
+            }
+          },
+          {
+            "cached": false,
+            "codes": [
+              "FC202",
+              "FC301"
+            ],
+            "compile_s": 0.147,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            },
+            "impl_s": 1050.3,
+            "pnr": {
+              "critical": null,
+              "error": "no report: [Errno 2] No such file or directory: '/workspace/fabric-compiler/spike/work2/B/regen/s3/56_4/pnr.json'",
+              "fmax_mhz": null,
+              "pass": null,
+              "timeout": null,
+              "util": null
+            }
+          }
+        ],
+        "result": "gave_up",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "codes": [
+              "FC201"
+            ],
+            "compile_s": 0.135,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            }
+          }
+        ],
+        "result": "refused",
+        "target": 63
+      }
+    ],
+    "regen_s4": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.179,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 348.2,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 22.227,
+                "dst": "u_fabric.u_demux.s_bvalid_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 3.063,
+                "routing_ns": 18.639,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q"
+              },
+              "error": null,
+              "fmax_mhz": 44.99,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.126,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 433.2,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 18.112,
+                "dst": "u_fabric.u_grp_cluster4.u_bridge.s_rdata_TRELLIS_FF_Q_19",
+                "logic_ns": 1.61,
+                "routing_ns": 15.977,
+                "segment": "apb_mux.cluster4",
+                "src": "u_fabric.u_grp_cluster4.u_bridge.paddr_TRELLIS_FF_Q_30"
+              },
+              "error": null,
+              "fmax_mhz": 55.21,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.138,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 454.4,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 18.112,
+                "dst": "u_fabric.u_grp_cluster4.u_bridge.s_rdata_TRELLIS_FF_Q_19",
+                "logic_ns": 1.61,
+                "routing_ns": 15.977,
+                "segment": "apb_mux.cluster4",
+                "src": "u_fabric.u_grp_cluster4.u_bridge.paddr_TRELLIS_FF_Q_30"
+              },
+              "error": null,
+              "fmax_mhz": 55.21,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [
+              "FC202",
+              "FC301"
+            ],
+            "compile_s": 0.145,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 0
+            },
+            "impl_s": 454.4,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 14.138,
+                "dst": "u_fabric.u_grp_cluster0.u_tile7.prdata_TRELLIS_FF_Q_11_DI_LUT4_Z_D_L6MUX21_Z_1_SD_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_A_TRELLIS_FF_Q",
+                "logic_ns": 1.436,
+                "routing_ns": 12.177,
+                "segment": "apb_leaf.cluster0",
+                "src": "u_fabric.u_grp_cluster0.u_bridge.paddr_TRELLIS_FF_Q_24"
+              },
+              "error": null,
+              "fmax_mhz": 70.73,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54940,
+                "TRELLIS_FF": 19050
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "codes": [
+              "FC201"
+            ],
+            "compile_s": 0.14,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 0
+            }
+          }
+        ],
+        "result": "refused",
+        "target": 63
+      }
+    ],
+    "regen_s5": [
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.122,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.cluster4": 0,
+              "leaf_rdreg.cluster5": 0,
+              "leaf_rdreg.cluster6": 0,
+              "leaf_rdreg.cluster7": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 391.6,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 21.676,
+                "dst": "u_fabric.u_demux.s_awready_LUT4_D_Z_TRELLIS_FF_DI",
+                "logic_ns": 3.356,
+                "routing_ns": 17.795,
+                "segment": "demux.ready_loop",
+                "src": "u_bnd.g_reg.u_aw.out_data_TRELLIS_FF_Q_26"
+              },
+              "error": null,
+              "fmax_mhz": 46.13,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 50619,
+                "TRELLIS_FF": 15624
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 40
+      },
+      {
+        "attempts": [
+          {
+            "cached": false,
+            "codes": [],
+            "compile_s": 0.116,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.cluster4": 0,
+              "port_slice.cluster5": 0,
+              "port_slice.cluster6": 0,
+              "port_slice.cluster7": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 392.9,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 22.824,
+                "dst": "u_fabric.u_grp_cluster4.u_tile36.pstrb_LUT4_D_3_Z_LUT4_C_3_Z_TRELLIS_FF_CE_5_Q_LUT4_A_Z_TRELLIS_FF_Q",
+                "logic_ns": 1.442,
+                "routing_ns": 20.857,
+                "segment": "apb_leaf.cluster4",
+                "src": "u_fabric.u_grp_cluster4.u_bridge.paddr_TRELLIS_FF_Q_20"
+              },
+              "error": null,
+              "fmax_mhz": 43.81,
+              "pass": false,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54634,
+                "TRELLIS_FF": 17856
+              }
+            }
+          },
+          {
+            "cached": false,
+            "codes": [
+              "FC202",
+              "FC301"
+            ],
+            "compile_s": 0.132,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            },
+            "impl_s": 479.6,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 14.731,
+                "dst": "u_fabric.u_grp_cluster2.u_tile20.prdata_TRELLIS_FF_Q_27",
+                "logic_ns": 1.371,
+                "routing_ns": 12.835,
+                "segment": "apb_leaf.cluster2",
+                "src": "u_fabric.u_grp_cluster2.u_bridge.paddr_TRELLIS_FF_Q_13"
+              },
+              "error": null,
+              "fmax_mhz": 67.88,
+              "pass": true,
+              "timeout": null,
+              "util": {
+                "TRELLIS_COMB": 54977,
+                "TRELLIS_FF": 19071
+              }
+            }
+          }
+        ],
+        "result": "closed",
+        "target": 47
+      },
+      {
+        "attempts": [
+          {
+            "codes": [
+              "FC201",
+              "FC301"
+            ],
+            "compile_s": 0.136,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            }
+          }
+        ],
+        "result": "refused",
+        "target": 51
+      },
+      {
+        "attempts": [
+          {
+            "codes": [
+              "FC201"
+            ],
+            "compile_s": 0.136,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            }
+          }
+        ],
+        "result": "refused",
+        "target": 56
+      },
+      {
+        "attempts": [
+          {
+            "codes": [
+              "FC201"
+            ],
+            "compile_s": 0.133,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.cluster4": 1,
+              "leaf_rdreg.cluster5": 1,
+              "leaf_rdreg.cluster6": 1,
+              "leaf_rdreg.cluster7": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.cluster4": 1,
+              "port_slice.cluster5": 1,
+              "port_slice.cluster6": 1,
+              "port_slice.cluster7": 1,
+              "port_slice.sys": 1
+            }
+          }
+        ],
+        "result": "refused",
+        "target": 63
+      }
+    ]
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "targets": [
+    40,
+    47,
+    51,
+    56,
+    63
+  ]
+}

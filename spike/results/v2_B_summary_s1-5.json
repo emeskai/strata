@@ -1,0 +1,306 @@
+{
+  "criteria": {
+    "C1_median_time_ratio": {
+      "need": ">= 2.0",
+      "pass": false,
+      "value": 1.421
+    },
+    "C2_regen_faster_seeds": {
+      "need": ">= 4/5",
+      "pass": true,
+      "value": "4/5"
+    },
+    "C3_targets_closed": {
+      "need": "regen >= hand, no seed deficit >= 2",
+      "pass": false,
+      "value": "regen 17 vs hand 20; worst seed deficit 2"
+    },
+    "C4_first_try": {
+      "need": ">= 70%",
+      "pass": true,
+      "value": "16/17 = 94%"
+    },
+    "C5_false_refusals": {
+      "need": "<= 10%",
+      "pass": true,
+      "value": "2/25"
+    }
+  },
+  "example": "B",
+  "final_fmax": {
+    "hand@40": {
+      "closed": 5,
+      "max": 49.71,
+      "median": 46.63,
+      "min": 44.99,
+      "n": 5
+    },
+    "hand@47": {
+      "closed": 5,
+      "max": 62.49,
+      "median": 60.69,
+      "min": 49.71,
+      "n": 5
+    },
+    "hand@51": {
+      "closed": 5,
+      "max": 62.49,
+      "median": 60.69,
+      "min": 56.48,
+      "n": 5
+    },
+    "hand@56": {
+      "closed": 5,
+      "max": 62.49,
+      "median": 60.69,
+      "min": 56.48,
+      "n": 5
+    },
+    "hand@63": {
+      "closed": 0,
+      "max": 62.49,
+      "median": 56.87,
+      "min": 55.21,
+      "n": 5
+    },
+    "regen@40": {
+      "closed": 5,
+      "max": 49.71,
+      "median": 46.63,
+      "min": 44.99,
+      "n": 5
+    },
+    "regen@47": {
+      "closed": 5,
+      "max": 67.88,
+      "median": 59.0,
+      "min": 49.71,
+      "n": 5
+    },
+    "regen@51": {
+      "closed": 4,
+      "max": 61.02,
+      "median": 57.105000000000004,
+      "min": 52.57,
+      "n": 4
+    },
+    "regen@56": {
+      "closed": 3,
+      "max": 70.73,
+      "median": 61.02,
+      "min": 59.0,
+      "n": 3
+    }
+  },
+  "hand_runs_total": 31,
+  "hand_time_total_s": 10538.4,
+  "per_seed": [
+    {
+      "hand": {
+        "closed": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "first_try": [
+          40,
+          51,
+          56
+        ],
+        "impl_time_s": 1852.4,
+        "refused": [],
+        "runs": 6
+      },
+      "ratio": 1.086,
+      "regen": {
+        "closed": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "first_try": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "impl_time_s": 1706.3,
+        "refused": [
+          63
+        ],
+        "runs": 4
+      },
+      "seed": 1
+    },
+    {
+      "hand": {
+        "closed": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "first_try": [
+          40,
+          51,
+          56
+        ],
+        "impl_time_s": 2158.6,
+        "refused": [],
+        "runs": 6
+      },
+      "ratio": 1.421,
+      "regen": {
+        "closed": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "first_try": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "impl_time_s": 1518.7,
+        "refused": [
+          63
+        ],
+        "runs": 4
+      },
+      "seed": 2
+    },
+    {
+      "hand": {
+        "closed": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "first_try": [
+          40,
+          47,
+          56
+        ],
+        "impl_time_s": 2069.2,
+        "refused": [],
+        "runs": 6
+      },
+      "ratio": 0.39,
+      "regen": {
+        "closed": [
+          40,
+          47,
+          51
+        ],
+        "first_try": [
+          40,
+          47,
+          51
+        ],
+        "impl_time_s": 5304.2,
+        "refused": [
+          63
+        ],
+        "runs": 7
+      },
+      "seed": 3
+    },
+    {
+      "hand": {
+        "closed": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "first_try": [
+          40,
+          51,
+          56
+        ],
+        "impl_time_s": 2465.9,
+        "refused": [],
+        "runs": 7
+      },
+      "ratio": 1.458,
+      "regen": {
+        "closed": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "first_try": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "impl_time_s": 1690.9,
+        "refused": [
+          63
+        ],
+        "runs": 4
+      },
+      "seed": 4
+    },
+    {
+      "hand": {
+        "closed": [
+          40,
+          47,
+          51,
+          56
+        ],
+        "first_try": [
+          40,
+          51,
+          56
+        ],
+        "impl_time_s": 1992.3,
+        "refused": [],
+        "runs": 6
+      },
+      "ratio": 1.575,
+      "regen": {
+        "closed": [
+          40,
+          47
+        ],
+        "first_try": [
+          40
+        ],
+        "impl_time_s": 1264.9,
+        "refused": [
+          51,
+          56,
+          63
+        ],
+        "runs": 3
+      },
+      "seed": 5
+    }
+  ],
+  "regen_runs_total": 22,
+  "regen_time_total_s": 11485.0,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "targets": [
+    40,
+    47,
+    51,
+    56,
+    63
+  ],
+  "verdict": "FAIL"
+}

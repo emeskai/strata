@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+/gen/
+/spike/work/
+*.vvp
+synth.json
+spike/work_run.log
+spike/sweep_run.log
+spike/cache/
+spike/work2/
+spike/*.log
+spike/work_asic/
+route.guide
+spike/work_p5b_or/

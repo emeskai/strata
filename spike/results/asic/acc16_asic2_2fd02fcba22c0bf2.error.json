@@ -1,0 +1,51 @@
+{
+  "compile_cuts": {
+    "fanin": 5,
+    "link.cluster0": 0,
+    "link.cluster1": 0,
+    "link.cluster2": 0,
+    "link.cluster3": 0,
+    "link.sys": 0,
+    "tree_levels": 1
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "detail_route": false,
+  "die_um": null,
+  "error": "openroad: OpenROAD f12e2f474102bfb875eeee57fb610d7d7de17770 \nThis program is licensed under the BSD-3 license. See the LICENSE file for details.\nComponents of this program may be licensed under more restrictive licenses which must be honored.\n[INFO ODB-0222] Reading LEF file: /workspace/eda/openroad/orfs/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef\n[INFO ODB-0223]     Created 30 technology layers\n[INFO ODB-0224]     Created 9 technology vias\n[INFO ODB-0226] Finished LEF file:  /workspace/eda/openroad/orfs/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef\n[INFO ODB-0222] Reading LEF file: /workspace/eda/openroad/orfs/flow/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef\n[INFO ODB-0225]     Created 212 library cells\n[INFO ODB-0226] Finished LEF file:  /workspace/eda/openroad/orfs/flow/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef\n[WARNING IFP-0028] Core area lower left (5.000, 5.000) snapped to (5.022, 5.130).\n[INFO IFP-0001] Added 36 rows of 184 sites.\nFound 0 macro blocks.\nUsing 1u default distance from corners.\nUsing 2 tracks default min distance between IO pins.\n[INFO PPL-0007] Random pin placement.\n[INFO GPL-0002] DBU: 1000\n[INFO GPL-0003] SiteSize: 54 270\n[INFO GPL-0004] CoreAreaLxLy: 5022 5130\n[INFO GPL-0005] CoreAreaUxUy: 14958 14850\n[INFO GPL-0006] NumInstances: 20345\n[INFO GPL-0007] NumPlaceInstances: 20345\n[INFO GPL-0008] NumFixedInstances: 0\n[INFO GPL-0009] NumDummyInstances: 0\n[INFO GPL-0010] NumNets: 21596\n[INFO GPL-0011] NumPins: 79296\n[INFO GPL-0012] DieAreaLxLy: 0 0\n[INFO GPL-0013] DieAreaUxUy: 20000 20000\n[INFO GPL-0014] CoreAreaLxLy: 5022 5130\n[INFO GPL-0015] CoreAreaUxUy: 14958 14850\n[INFO GPL-0016] CoreArea: 96577920\n[INFO GPL-0017] NonPlaceInstsArea: 0\n[INFO GPL-0018] PlaceInstsArea: 3916290060\n[INFO GPL-0019] Util(%): 4055.06\n[INFO GPL-0020] StdInstsArea: 3916290060\n[INFO GPL-0021] MacroInstsArea: 0\n[ERROR GPL-0301] Utilization exceeds 100%.\nError: pnr.tcl, 20 GPL-0301\n",
+  "example": "acc16",
+  "keep_hier": true,
+  "latency_cycles": {
+    "fw -> cluster0": 9,
+    "fw -> cluster1": 9,
+    "fw -> cluster2": 9,
+    "fw -> cluster3": 9,
+    "fw -> sys": 9
+  },
+  "max_fanout": 16,
+  "max_read_cycles": 9,
+  "period_ps": 500,
+  "plan": {
+    "area_est_um2": 568.6,
+    "fanin": 5,
+    "hops": {
+      "cluster0": 0,
+      "cluster1": 0,
+      "cluster2": 0,
+      "cluster3": 0,
+      "sys": 0
+    },
+    "levels": 1
+  },
+  "pnr_s": 1.6,
+  "rtl_hash": "2fd02fcba22c0bf2",
+  "synth_area_um2": 0.0,
+  "synth_s": 1.2,
+  "target_util": 0.5,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc16_synth_top",
+  "variant": "asic2",
+  "wall_s": 2.9
+}

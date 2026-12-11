@@ -1,0 +1,125 @@
+{
+  "byte_identical_trees": true,
+  "deterministic_manifest": true,
+  "max_total_s": 2.197,
+  "runs": [
+    {
+      "blocks": 67,
+      "bytes": 1984728,
+      "files": 20,
+      "lint": {
+        "count": 0,
+        "exit": 0,
+        "messages": [],
+        "ran": true
+      },
+      "manifest_sha256": "a0319f7ada7071bdb90221df35cd9c0af613d792546b4c91ec47cfb28de639bf",
+      "masters": 4,
+      "ok": true,
+      "phases_s": {
+        "build_s": 0.145,
+        "lint_s": 1.887,
+        "write_s": 0.004
+      },
+      "registers": 401,
+      "rtl_lines": 3597,
+      "total_s": 2.036
+    },
+    {
+      "blocks": 67,
+      "bytes": 1984728,
+      "files": 20,
+      "lint": {
+        "count": 0,
+        "exit": 0,
+        "messages": [],
+        "ran": true
+      },
+      "manifest_sha256": "a0319f7ada7071bdb90221df35cd9c0af613d792546b4c91ec47cfb28de639bf",
+      "masters": 4,
+      "ok": true,
+      "phases_s": {
+        "build_s": 0.091,
+        "lint_s": 1.936,
+        "write_s": 0.004
+      },
+      "registers": 401,
+      "rtl_lines": 3597,
+      "total_s": 2.031
+    },
+    {
+      "blocks": 67,
+      "bytes": 1984728,
+      "files": 20,
+      "lint": {
+        "count": 0,
+        "exit": 0,
+        "messages": [],
+        "ran": true
+      },
+      "manifest_sha256": "a0319f7ada7071bdb90221df35cd9c0af613d792546b4c91ec47cfb28de639bf",
+      "masters": 4,
+      "ok": true,
+      "phases_s": {
+        "build_s": 0.071,
+        "lint_s": 2.028,
+        "write_s": 0.004
+      },
+      "registers": 401,
+      "rtl_lines": 3597,
+      "total_s": 2.104
+    },
+    {
+      "blocks": 67,
+      "bytes": 1984728,
+      "files": 20,
+      "lint": {
+        "count": 0,
+        "exit": 0,
+        "messages": [],
+        "ran": true
+      },
+      "manifest_sha256": "a0319f7ada7071bdb90221df35cd9c0af613d792546b4c91ec47cfb28de639bf",
+      "masters": 4,
+      "ok": true,
+      "phases_s": {
+        "build_s": 0.075,
+        "lint_s": 1.98,
+        "write_s": 0.007
+      },
+      "registers": 401,
+      "rtl_lines": 3597,
+      "total_s": 2.061
+    },
+    {
+      "blocks": 67,
+      "bytes": 1984728,
+      "files": 20,
+      "lint": {
+        "count": 0,
+        "exit": 0,
+        "messages": [],
+        "ran": true
+      },
+      "manifest_sha256": "a0319f7ada7071bdb90221df35cd9c0af613d792546b4c91ec47cfb28de639bf",
+      "masters": 4,
+      "ok": true,
+      "phases_s": {
+        "build_s": 0.072,
+        "lint_s": 2.121,
+        "write_s": 0.004
+      },
+      "registers": 401,
+      "rtl_lines": 3597,
+      "total_s": 2.197
+    }
+  ],
+  "spec": "examples/soc64/soc64.fab.yaml",
+  "total_s": [
+    2.036,
+    2.031,
+    2.104,
+    2.061,
+    2.197
+  ]
+}

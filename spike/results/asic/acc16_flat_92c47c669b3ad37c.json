@@ -1,0 +1,63 @@
+{
+  "achieved_period_ps": 507.88,
+  "cell_area_um2": 2758.0,
+  "compile_cuts": {
+    "decode_reg": 0,
+    "leaf_rdreg.cluster0": 0,
+    "leaf_rdreg.cluster1": 0,
+    "leaf_rdreg.cluster2": 0,
+    "leaf_rdreg.cluster3": 0,
+    "leaf_rdreg.sys": 0,
+    "port_slice.cluster0": 0,
+    "port_slice.cluster1": 0,
+    "port_slice.cluster2": 0,
+    "port_slice.cluster3": 0,
+    "port_slice.sys": 0
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 17,
+    "end": "_25696_",
+    "report": "Startpoint: _25787_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: _25696_ (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 221.64  221.64   clock network delay (propagated)\n   0.00  221.64 ^ _25787_/CLK (DFFHQx4_ASAP7_75t_R)\n  73.09  294.73 v _25787_/Q (DFFHQx4_ASAP7_75t_R)\n  39.79  334.51 v _17260_/Y (OR3x1_ASAP7_75t_R)\n  57.68  392.19 v _17272_/Y (OR3x4_ASAP7_75t_R)\n  31.92  424.11 v repeater60/Y (BUFx24_ASAP7_75t_R)\n  28.04  452.16 v repeater59/Y (BUFx24_ASAP7_75t_R)\n  31.71  483.86 v repeater58/Y (BUFx24_ASAP7_75t_R)\n  31.87  515.73 v repeater57/Y (BUFx24_ASAP7_75t_R)\n  23.32  539.05 v split193/Y (BUFx6f_ASAP7_75t_R)\n  40.28  579.33 v _17058_/Y (OA222x2_ASAP7_75t_R)\n  38.55  617.88 v _17059_/Y (OA211x2_ASAP7_75t_R)\n  19.84  637.72 v _17060_/Y (OA21x2_ASAP7_75t_R)\n  27.88  665.60 v _17074_/Y (OA222x2_ASAP7_75t_R)\n  41.57  707.16 v _17075_/Y (OA211x2_ASAP7_75t_R)\n  15.54  722.70 ^ _17076_/Y (AOI21x1_ASAP7_75t_R)\n   0.04  722.74 ^ _25696_/D (DFFHQx4_ASAP7_75t_R)\n         722.74   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n 224.02  724.02   clock network delay (propagated)\n   0.00  724.02   clock reconvergence pessimism\n         724.02 ^ _25696_/CLK (DFFHQx4_ASAP7_75t_R)\n  -9.16  714.86   library setup time\n         714.86   data required time\n---------------------------------------------------------\n         714.86   data required time\n        -722.74   data arrival time\n---------------------------------------------------------\n          -7.88   slack (VIOLATED)",
+    "start": "_25787_"
+  },
+  "detail_route": false,
+  "example": "acc16",
+  "fmax_mhz": 1969.0,
+  "latency_cycles": {
+    "fw -> cluster0": 6,
+    "fw -> cluster1": 6,
+    "fw -> cluster2": 6,
+    "fw -> cluster3": 6,
+    "fw -> sys": 6
+  },
+  "max_read_cycles": 6,
+  "met": false,
+  "period_ps": 500,
+  "pnr_s": 47.4,
+  "reg2reg": {
+    "achieved_period_ps": 507.88,
+    "fmax_mhz": 1969.0,
+    "met": false,
+    "note": "reg->reg only, re-timed from final.def with fresh global-route parasitics",
+    "report": "Startpoint: _25787_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: _25696_ (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 221.64  221.64   clock network delay (propagated)\n   0.00  221.64 ^ _25787_/CLK (DFFHQx4_ASAP7_75t_R)\n  73.09  294.73 v _25787_/Q (DFFHQx4_ASAP7_75t_R)\n  39.79  334.51 v _17260_/Y (OR3x1_ASAP7_75t_R)\n  57.68  392.19 v _17272_/Y (OR3x4_ASAP7_75t_R)\n  31.92  424.11 v repeater60/Y (BUFx24_ASAP7_75t_R)\n  28.04  452.16 v repeater59/Y (BUFx24_ASAP7_75t_R)\n  31.71  483.86 v repeater58/Y (BUFx24_ASAP7_75t_R)\n  31.87  515.73 v repeater57/Y (BUFx24_ASAP7_75t_R)\n  23.32  539.05 v split193/Y (BUFx6f_ASAP7_75t_R)\n  40.28  579.33 v _17058_/Y (OA222x2_ASAP7_75t_R)\n  38.55  617.88 v _17059_/Y (OA211x2_ASAP7_75t_R)\n  19.84  637.72 v _17060_/Y (OA21x2_ASAP7_75t_R)\n  27.88  665.60 v _17074_/Y (OA222x2_ASAP7_75t_R)\n  41.57  707.16 v _17075_/Y (OA211x2_ASAP7_75t_R)\n  15.54  722.70 ^ _17076_/Y (AOI21x1_ASAP7_75t_R)\n   0.04  722.74 ^ _25696_/D (DFFHQx4_ASAP7_75t_R)\n         722.74   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n 224.02  724.02   clock network delay (propagated)\n   0.00  724.02   clock reconvergence pessimism\n         724.02 ^ _25696_/CLK (DFFHQx4_ASAP7_75t_R)\n  -9.16  714.86   library setup time\n         714.86   data required time\n---------------------------------------------------------\n         714.86   data required time\n        -722.74   data arrival time\n---------------------------------------------------------\n          -7.88   slack (VIOLATED)",
+    "wns_ps": -7.88,
+    "worst_slack_ps": -7.88
+  },
+  "rtl_hash": "92c47c669b3ad37c",
+  "synth_area_um2": 2568.45654,
+  "synth_cells": 15051,
+  "synth_s": 6.6,
+  "target_util": 0.5,
+  "tns_ps": -81.94,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc16_synth_top",
+  "utilization_pct": 54,
+  "variant": "flat",
+  "wall_s": 54.0,
+  "wns_ps": -7.88,
+  "worst_slack_ps": -7.88
+}

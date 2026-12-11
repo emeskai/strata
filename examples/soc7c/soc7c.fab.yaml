@@ -1,0 +1,28 @@
+# Phase 7C example: per-block soft (warm) reset with drain-before-reset + REG-7 warm-sticky fields,
+# a SECDED memory with a 2-cycle macro and sleep pins (fc_mem_core + fc_sram_ecc), and 1RW / 1R1W / 2RW memories with a
+# hardware port (dual issue: SW and HW access the SRAM in the same cycle).
+chip: soc7c
+fabric_clock: core
+clocks:
+  core: {freq: "1000 MHz"}
+dft: true
+soft_reset_ctrl: {base: 0x0000E000}
+masters:
+  - name: cpu
+    bus: axi4-lite
+    ot_depth: 4
+    view: {access: {sr: RW, db: RW, soft_rst: RW, emem: RW, smem: RW, dmem: RW, qmem: RW}}
+blocks:
+  - name: sr
+    base: 0x00001000
+    soft_reset: true
+    registers:
+      - {name: CFG, offset: 0x0, reset: 0x3, fields: [{name: MODE, lsb: 0, width: 16, sw: rw, reset: 0x0003}, {name: KEEP, lsb: 16, width: 16, sw: rw, reset: 0, warm_sticky: true}]}
+      - {name: STICKY, offset: 0x4, warm_sticky: true, fields: [{name: VALUE, lsb: 0, width: 32, sw: rw, reset: 0}]}
+      - {name: EXT, offset: 0x8, external: true}
+  - {name: db, base: 0x00002000, regs: 2}
+memories:
+  - {name: emem, base: 0x00010000, entries: 16, width_bits: 64, read_latency: 2, ecc: secded, sleep_pins: true}
+  - {name: smem, base: 0x00020000, entries: 16, width_bits: 64, hw_port: true, max_stall_cycles: 8}   # 1RW baseline
+  - {name: dmem, base: 0x00030000, entries: 16, width_bits: 64, hw_port: true, max_stall_cycles: 8, port_type: 1r1w}
+  - {name: qmem, base: 0x00040000, entries: 16, width_bits: 64, hw_port: true, max_stall_cycles: 8, port_type: 2rw}

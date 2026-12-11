@@ -1,0 +1,45 @@
+flowchart LR
+  subgraph masters["masters"]
+    m_cpu["cpu<br/>axi4-lite OT 4"]
+    m_dbg["dbg<br/>apb4 OT 1"]
+  end
+  fabric[["fabric core<br/>1000 MHz round_robin<br/>order FIFO 8"]]
+  subgraph pd_aon["aon always-on"]
+    b_tile_ctrl["tile_ctrl[0..3]<br/>0x200000 stride 0x1000<br/>clk core"]
+    b_tile_dma["tile_dma[0..3]<br/>0x200100 stride 0x1000<br/>clk core"]
+    b_cfg["cfg<br/>0x300000<br/>clk core"]
+    b_sec["sec<br/>0x300100<br/>clk core"]
+  end
+  subgraph pd_psub["psub switchable iso=error"]
+    b_sub_ctrl["sub_ctrl<br/>0x100000<br/>clk slow"]
+    b_sub_dma["sub_dma<br/>0x100100<br/>clk slow"]
+  end
+  m_cpu --> fabric
+  m_dbg --> fabric
+  s_top_split[/"top_split<br/>[0x100000, 0x300200)<br/>fc pipe 1"\]
+  s_sub[/"sub<br/>[0x100000, 0x100200)<br/>fc pipe 1"\]
+  s_tile_0[/"tile_0<br/>[0x200000, 0x200200)<br/>fc pipe 1"\]
+  s_tile_1[/"tile_1<br/>[0x201000, 0x201200)<br/>fc pipe 1"\]
+  s_tile_2[/"tile_2<br/>[0x202000, 0x202200)<br/>fc pipe 1"\]
+  s_tile_3[/"tile_3<br/>[0x203000, 0x203200)<br/>fc pipe 1"\]
+  s_misc[/"misc<br/>[0x300000, 0x300200)<br/>fc pipe 1"\]
+  fabric --> s_top_split
+  s_top_split --> s_sub
+  s_top_split --> s_tile_0
+  s_top_split --> s_tile_1
+  s_top_split --> s_tile_2
+  s_top_split --> s_tile_3
+  s_top_split --> s_misc
+  s_sub --> b_sub_ctrl
+  s_sub --> b_sub_dma
+  s_tile_0 --> b_tile_ctrl
+  s_tile_0 --> b_tile_dma
+  s_tile_1 --> b_tile_ctrl
+  s_tile_1 --> b_tile_dma
+  s_tile_2 --> b_tile_ctrl
+  s_tile_2 --> b_tile_dma
+  s_tile_3 --> b_tile_ctrl
+  s_tile_3 --> b_tile_dma
+  s_misc --> b_cfg
+  s_misc --> b_sec
+  style pd_psub stroke-dasharray: 5 5

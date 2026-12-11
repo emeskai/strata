@@ -1,0 +1,60 @@
+# Generic Phase 5A example (written from scratch): external registers + external region, a 100-bit memory
+# window with 64-bit-aligned entries and write/read coalescing, REG-2..6 register features, a composite
+# pe[0..3] array (CSR + 72-bit memory sub-blocks) and a Discovery ID ROM.
+chip: soc5
+fabric_clock: core
+arbitration: round_robin
+# Flat core on purpose: the model puts flat decode ~5 ps over the 425 ps usable budget (FC403 warning), and the
+# grouped core (hierarchy: grouped) would add 2 decode + 2-per-level tree cycles to every access. See PHASE6_RESULTS.md.
+hierarchy: flat
+leaf_bus: apb4
+clocks:
+  core:   {freq: 2000MHz, reset: active_low, group: core}
+  periph: {freq: 500MHz,  reset: active_low, group: periph}
+power_domains:
+  pd_ext: {switchable: true, isolation: {mode: error}}
+masters:
+  - name: host
+    bus: axi4-lite
+    ot_depth: 4
+    view:
+      access: {regs: RW, xregs: RW, xreg_region: RW, wmem: RW, pe: RW}
+  - name: mcu
+    bus: apb4
+    ot_depth: 1
+    view:
+      access: {regs: RO, wmem: RW, pe: RW}
+blocks:
+  - name: regs
+    base: 0x0000
+    registers:
+      - {name: CTRL, offset: 0x0, fields: [{name: LOCK, lsb: 0, width: 1, sw: rw}, {name: MODE, lsb: 4, width: 2, sw: rw, lock_by: CTRL.LOCK,
+         enum: {idle: 0, run: 1, sleep: 2}}]}
+      - {name: KEY, offset: 0x4, fields: [{name: VALUE, lsb: 0, width: 16, sw: rw, write_once: true}]}
+      - {name: STATUS, offset: 0x8, fields: [{name: IRQ, lsb: 0, width: 4, sw: rw, onwrite: w1c, hw: w, hw_precedence: hw_wins}]}
+      - {name: EVT, offset: 0xc, fields: [{name: COUNT, lsb: 0, width: 8, sw: r, onread: rclr, hw: w}]}
+      - {name: CFG, offset: 0x10, fields: [{name: GAIN, lsb: 0, width: 8, sw: rw, hw: r, swmod: true}, {name: SET, lsb: 8, width: 4, sw: rw, onwrite: w1s, hw: r}]}
+      - {name: HWREG, offset: 0x14, fields: [{name: V, lsb: 0, width: 8, sw: rw, hw: rw, hw_precedence: sw_wins}]}
+      - {name: TS64, offset: 0x18, width: 64, hw: w, desc: 64-bit timestamp (atomic LO/HI)}
+      - {name: DB, offset: 0x20, doorbell: true, desc: doorbell}
+  - name: xregs
+    base: 0x1000
+    clock: periph
+    registers:
+      - {name: LOCAL, offset: 0x0, reset: 0x1234}
+      - {name: EXT0, offset: 0x4, external: true}
+      - {name: EXT1, offset: 0x8, external: true}
+  - {name: xreg_region, base: 0x2000, kind: external, size: 0x1000, power_domain: pd_ext}
+  - name: pe
+    base: 0x10000
+    count: 4
+    subblocks:
+      - name: ctrl
+        offset: 0x0
+        registers:
+          - {name: CFG, offset: 0x0, reset: 0x5}
+          - {name: GO, offset: 0x4, doorbell: true}
+      - {name: mem, offset: 0x100, kind: memory, memory: {entries: 8, width_bits: 72}}
+memories:
+  - {name: wmem, base: 0x4000, entries: 16, width_bits: 100}
+id_rom: {base: 0xF000, revision: 3, tile_family: pe}

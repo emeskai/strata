@@ -1,0 +1,50 @@
+{
+  "note": "Generic example floorplan for the ASIC profile, written for this spike (not from any real chip): 8 clusters spread over a 3.2 mm x 3.2 mm die in 2 rows x 4 columns, hub at the bottom edge centre. Coordinates in um.",
+  "die_um": [
+    3200,
+    3200
+  ],
+  "hub": [
+    1600,
+    100
+  ],
+  "groups": {
+    "cluster0": [
+      400,
+      900
+    ],
+    "cluster1": [
+      1200,
+      900
+    ],
+    "cluster2": [
+      2000,
+      900
+    ],
+    "cluster3": [
+      2800,
+      900
+    ],
+    "cluster4": [
+      400,
+      2600
+    ],
+    "cluster5": [
+      1200,
+      2600
+    ],
+    "cluster6": [
+      2000,
+      2600
+    ],
+    "cluster7": [
+      2800,
+      2600
+    ],
+    "sys": [
+      1600,
+      300
+    ]
+  },
+  "fabric_area_budget_um2": 30000
+}

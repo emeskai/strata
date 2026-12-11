@@ -1,0 +1,27 @@
+// Generic UART register block (written from scratch for fabric-compiler examples).
+addrmap uart {
+    name = "UART";
+    desc = "Generic 16550-style UART control block.";
+    default regwidth = 32;
+    reg {
+        desc = "Transmit data. Write pushes one byte.";
+        field { sw = w; hw = r; desc = "Byte to transmit."; } DATA[7:0] = 0;
+    } TXDATA @ 0x0;
+    reg {
+        desc = "Receive data.";
+        field { sw = r; hw = w; desc = "Last received byte."; } DATA[7:0] = 0;
+        field { sw = r; hw = w; desc = "Receive data valid."; } VALID[31:31] = 0;
+    } RXDATA @ 0x4;
+    reg {
+        desc = "Line control.";
+        field { sw = rw; hw = r; desc = "Enable."; } EN[0:0] = 0;
+        field { sw = rw; hw = r; desc = "Parity: 0 none, 1 even, 2 odd."; } PARITY[2:1] = 0;
+        field { sw = rw; hw = r; desc = "Stop bits minus one."; } STOP[3:3] = 0;
+        field { sw = rw; hw = r; desc = "Baud divisor."; } DIV[31:16] = 16'd27;
+    } CTRL @ 0x8;
+    reg {
+        desc = "Status (read only).";
+        field { sw = r; hw = w; desc = "TX FIFO empty."; } TXE[0:0] = 1;
+        field { sw = r; hw = w; desc = "RX FIFO full."; } RXF[1:1] = 0;
+    } STATUS @ 0xC;
+};

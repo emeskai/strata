@@ -1,0 +1,18 @@
+// Generic 2-channel DMA control block (written from scratch for fabric-compiler examples).
+addrmap dma {
+    desc = "Generic DMA engine with a channel regfile array.";
+    default regwidth = 32;
+    reg {
+        field { sw = rw; hw = r; desc = "Global enable."; } EN[0:0] = 0;
+        field { sw = r; hw = w; desc = "Version."; } VER[15:8] = 8'h3;
+    } CFG @ 0x0;
+    regfile chan_t {
+        reg { field { sw = rw; hw = r; } ADDR[31:0] = 0; } SRC @ 0x0;
+        reg { field { sw = rw; hw = r; } ADDR[31:0] = 0; } DST @ 0x4;
+        reg {
+            field { sw = rw; hw = r; desc = "Transfer length in words."; } LEN[15:0] = 0;
+            field { sw = rw; hw = r; desc = "Start (self-clearing in the block)."; } GO[31:31] = 0;
+        } CTL @ 0x8;
+    };
+    chan_t CH[2] @ 0x10 += 0x10;
+};

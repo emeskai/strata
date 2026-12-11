@@ -1,0 +1,952 @@
+{
+  "A_speed": {
+    "budgets": {
+      "full_s": 60,
+      "incremental_s": 5,
+      "whatif_s": 5
+    },
+    "deterministic": true,
+    "files": 17,
+    "full_regen_lint_perf_s": {
+      "max": 0.279,
+      "median": 0.263,
+      "runs": [
+        0.279,
+        0.246,
+        0.271,
+        0.263,
+        0.26
+      ]
+    },
+    "single_constraint_change": {
+      "rewritten": [
+        "explain.json",
+        "ir.json",
+        "report.md",
+        "rtl/acc16_fabric.sv"
+      ],
+      "wall_s": 0.224
+    },
+    "whatif_point_s": {
+      "max": 0.117,
+      "median": 0.112
+    }
+  },
+  "C_retune": {
+    "hand": [
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.231,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 415.1,
+            "pnr": {
+              "critical": {
+                "cut": "leaf_rdreg.cluster3",
+                "delay_ns": 10.559,
+                "dst": "u_fabric.u_slice_cluster3.m_rdata_TRELLIS_FF_Q_6",
+                "logic_ns": 1.587,
+                "routing_ns": 8.447,
+                "segment": "apb.cluster3",
+                "src": "u_fabric.u_grp_cluster3.u_bridge.paddr_TRELLIS_FF_Q_26"
+              },
+              "error": null,
+              "fmax_mhz": 94.71,
+              "pass": true,
+              "pnr_s": 406.8,
+              "synth_s": 8.3,
+              "util": {
+                "TRELLIS_COMB": 8400,
+                "TRELLIS_FF": 3956
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 7.9,
+              "levels": 7,
+              "path": "apb.cluster0"
+            }
+          }
+        ],
+        "edits": 0,
+        "impl_runs": 1,
+        "result": "closed",
+        "target_mhz": 80,
+        "wall_s": 415.4
+      },
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.251,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 450.8,
+            "pnr": {
+              "critical": {
+                "cut": "leaf_rdreg.cluster3",
+                "delay_ns": 10.559,
+                "dst": "u_fabric.u_slice_cluster3.m_rdata_TRELLIS_FF_Q_6",
+                "logic_ns": 1.587,
+                "routing_ns": 8.447,
+                "segment": "apb.cluster3",
+                "src": "u_fabric.u_grp_cluster3.u_bridge.paddr_TRELLIS_FF_Q_26"
+              },
+              "error": null,
+              "fmax_mhz": 94.71,
+              "pass": false,
+              "pnr_s": 442.2,
+              "synth_s": 8.6,
+              "util": {
+                "TRELLIS_COMB": 8400,
+                "TRELLIS_FF": 3956
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 7.9,
+              "levels": 7,
+              "path": "apb.cluster0"
+            }
+          },
+          {
+            "codes": [],
+            "compile_s": 0.265,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 56.0,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 9.494,
+                "dst": "s_bresp_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.509,
+                "routing_ns": 6.46,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_slice_cluster0.s_awaddr_TRELLIS_FF_Q_29"
+              },
+              "error": null,
+              "fmax_mhz": 105.33,
+              "pass": true,
+              "pnr_s": 48.8,
+              "synth_s": 7.2,
+              "util": {
+                "TRELLIS_COMB": 3760,
+                "TRELLIS_FF": 4484
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 7.0,
+              "levels": 6,
+              "path": "demux.ready_loop"
+            }
+          }
+        ],
+        "edits": 1,
+        "impl_runs": 2,
+        "result": "closed",
+        "rtl_diff_vs_previous": {
+          "files": [
+            "acc16_fabric.sv"
+          ],
+          "files_touched": 1,
+          "lines_added": 4,
+          "lines_removed": 4
+        },
+        "target_mhz": 100,
+        "wall_s": 507.3
+      },
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.25,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 53.8,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 9.494,
+                "dst": "s_bresp_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.509,
+                "routing_ns": 6.46,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_slice_cluster0.s_awaddr_TRELLIS_FF_Q_29"
+              },
+              "error": null,
+              "fmax_mhz": 105.33,
+              "pass": true,
+              "pnr_s": 46.8,
+              "synth_s": 7.0,
+              "util": {
+                "TRELLIS_COMB": 3760,
+                "TRELLIS_FF": 4484
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 7.0,
+              "levels": 6,
+              "path": "demux.ready_loop"
+            }
+          }
+        ],
+        "edits": 0,
+        "impl_runs": 1,
+        "result": "closed",
+        "rtl_diff_vs_previous": {
+          "files": [],
+          "files_touched": 0,
+          "lines_added": 0,
+          "lines_removed": 0
+        },
+        "target_mhz": 105,
+        "wall_s": 54.0
+      },
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.252,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 53.6,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 9.494,
+                "dst": "s_bresp_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.509,
+                "routing_ns": 6.46,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_slice_cluster0.s_awaddr_TRELLIS_FF_Q_29"
+              },
+              "error": null,
+              "fmax_mhz": 105.33,
+              "pass": false,
+              "pnr_s": 46.7,
+              "synth_s": 6.9,
+              "util": {
+                "TRELLIS_COMB": 3760,
+                "TRELLIS_FF": 4484
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 7.0,
+              "levels": 6,
+              "path": "demux.ready_loop"
+            }
+          },
+          {
+            "codes": [],
+            "compile_s": 0.272,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 120.5,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 10.383,
+                "dst": "u_fabric.u_grp_cluster2.u_tile11.g_rdreg.rd_q_TRELLIS_FF_Q_9",
+                "logic_ns": 1.22,
+                "routing_ns": 8.214,
+                "segment": "apb_leaf.cluster2",
+                "src": "u_fabric.u_grp_cluster2.u_bridge.paddr_TRELLIS_FF_Q_5"
+              },
+              "error": null,
+              "fmax_mhz": 96.31,
+              "pass": false,
+              "pnr_s": 112.2,
+              "synth_s": 8.3,
+              "util": {
+                "TRELLIS_COMB": 9524,
+                "TRELLIS_FF": 4596
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 7.0,
+              "levels": 6,
+              "path": "apb.sys"
+            }
+          }
+        ],
+        "edits": 1,
+        "impl_runs": 2,
+        "result": "stuck: critical path apb_leaf.cluster2 has no register stage left to add",
+        "target_mhz": 110,
+        "wall_s": 174.7
+      },
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.272,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 115.5,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 10.383,
+                "dst": "u_fabric.u_grp_cluster2.u_tile11.g_rdreg.rd_q_TRELLIS_FF_Q_9",
+                "logic_ns": 1.22,
+                "routing_ns": 8.214,
+                "segment": "apb_leaf.cluster2",
+                "src": "u_fabric.u_grp_cluster2.u_bridge.paddr_TRELLIS_FF_Q_5"
+              },
+              "error": null,
+              "fmax_mhz": 96.31,
+              "pass": false,
+              "pnr_s": 107.0,
+              "synth_s": 8.5,
+              "util": {
+                "TRELLIS_COMB": 9524,
+                "TRELLIS_FF": 4596
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 7.0,
+              "levels": 6,
+              "path": "apb.sys"
+            }
+          }
+        ],
+        "edits": 0,
+        "impl_runs": 1,
+        "result": "stuck: critical path apb_leaf.cluster2 has no register stage left to add",
+        "target_mhz": 120,
+        "wall_s": 115.7
+      }
+    ],
+    "regen": [
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.23,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 0,
+              "leaf_rdreg.cluster1": 0,
+              "leaf_rdreg.cluster2": 0,
+              "leaf_rdreg.cluster3": 0,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 409.0,
+            "pnr": {
+              "critical": {
+                "cut": "leaf_rdreg.cluster3",
+                "delay_ns": 10.559,
+                "dst": "u_fabric.u_slice_cluster3.m_rdata_TRELLIS_FF_Q_6",
+                "logic_ns": 1.587,
+                "routing_ns": 8.447,
+                "segment": "apb.cluster3",
+                "src": "u_fabric.u_grp_cluster3.u_bridge.paddr_TRELLIS_FF_Q_26"
+              },
+              "error": null,
+              "fmax_mhz": 94.71,
+              "pass": true,
+              "pnr_s": 400.6,
+              "synth_s": 8.4,
+              "util": {
+                "TRELLIS_COMB": 8400,
+                "TRELLIS_FF": 3956
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 7.9,
+              "levels": 7,
+              "path": "apb.cluster0"
+            }
+          }
+        ],
+        "closed_dir": "/workspace/fabric-compiler/spike/work/regen/80_1",
+        "impl_runs": 1,
+        "result": "closed",
+        "spec_lines_changed": 1,
+        "target_mhz": 80,
+        "wall_s": 409.3
+      },
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.286,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 56.3,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 9.494,
+                "dst": "s_bresp_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.509,
+                "routing_ns": 6.46,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_slice_cluster0.s_awaddr_TRELLIS_FF_Q_29"
+              },
+              "error": null,
+              "fmax_mhz": 105.33,
+              "pass": true,
+              "pnr_s": 49.0,
+              "synth_s": 7.3,
+              "util": {
+                "TRELLIS_COMB": 3760,
+                "TRELLIS_FF": 4484
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 9.359,
+              "levels": 6,
+              "path": "demux.ready_loop"
+            }
+          }
+        ],
+        "closed_dir": "/workspace/fabric-compiler/spike/work/regen/100_1",
+        "impl_runs": 1,
+        "result": "closed",
+        "rtl_diff_vs_previous": {
+          "files": [
+            "acc16_fabric.sv"
+          ],
+          "files_touched": 1,
+          "lines_added": 4,
+          "lines_removed": 4
+        },
+        "spec_lines_changed": 1,
+        "target_mhz": 100,
+        "wall_s": 56.6
+      },
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.292,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 0,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 58.3,
+            "pnr": {
+              "critical": {
+                "cut": "decode_reg",
+                "delay_ns": 9.494,
+                "dst": "s_bresp_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_D_Z_LUT4_C_Z_TRELLIS_FF_CE",
+                "logic_ns": 2.509,
+                "routing_ns": 6.46,
+                "segment": "demux.ready_loop",
+                "src": "u_fabric.u_slice_cluster0.s_awaddr_TRELLIS_FF_Q_29"
+              },
+              "error": null,
+              "fmax_mhz": 105.33,
+              "pass": true,
+              "pnr_s": 49.8,
+              "synth_s": 8.5,
+              "util": {
+                "TRELLIS_COMB": 3760,
+                "TRELLIS_FF": 4484
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 9.494,
+              "levels": 6,
+              "path": "demux.ready_loop"
+            }
+          }
+        ],
+        "closed_dir": "/workspace/fabric-compiler/spike/work/regen/105_1",
+        "impl_runs": 1,
+        "result": "closed",
+        "rtl_diff_vs_previous": {
+          "files": [],
+          "files_touched": 0,
+          "lines_added": 0,
+          "lines_removed": 0
+        },
+        "spec_lines_changed": 1,
+        "target_mhz": 105,
+        "wall_s": 58.6
+      },
+      {
+        "attempts": [
+          {
+            "codes": [],
+            "compile_s": 0.294,
+            "cuts": {
+              "decode_reg": 1,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 0,
+              "port_slice.cluster1": 0,
+              "port_slice.cluster2": 0,
+              "port_slice.cluster3": 0,
+              "port_slice.sys": 0
+            },
+            "impl_s": 63.6,
+            "pnr": {
+              "critical": {
+                "cut": null,
+                "delay_ns": 10.094,
+                "dst": "u_fabric.u_grp_cluster1.u_tile7.prdata_TRELLIS_FF_Q_19",
+                "logic_ns": 1.129,
+                "routing_ns": 8.016,
+                "segment": "apb_leaf.cluster1",
+                "src": "u_fabric.u_grp_cluster1.paddr_TRELLIS_FF_Q_28"
+              },
+              "error": null,
+              "fmax_mhz": 99.07,
+              "pass": false,
+              "pnr_s": 55.7,
+              "synth_s": 7.9,
+              "util": {
+                "TRELLIS_COMB": 9775,
+                "TRELLIS_FF": 4662
+              }
+            },
+            "worst_path_est": {
+              "est_ns": 8.429,
+              "levels": 5,
+              "path": "apb_leaf.sys"
+            }
+          },
+          {
+            "codes": [
+              "FC201"
+            ],
+            "compile_s": 0.309,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.sys": 1
+            },
+            "infeasible": "cannot meet 110.0 MHz: path apb_leaf.sys (paddr -> leaf read mux -> leaf read register (sys)) is ~10.09 ns even with every cut point enabled (period 9.09 ns)",
+            "worst_path_est": {
+              "est_ns": 10.094,
+              "levels": 5,
+              "path": "apb_leaf.sys"
+            }
+          }
+        ],
+        "impl_runs": 1,
+        "result": "refused before implementation (FC201)",
+        "spec_lines_changed": 1,
+        "target_mhz": 110,
+        "wall_s": 64.2
+      },
+      {
+        "attempts": [
+          {
+            "codes": [
+              "FC201"
+            ],
+            "compile_s": 0.253,
+            "cuts": {
+              "decode_reg": 0,
+              "leaf_rdreg.cluster0": 1,
+              "leaf_rdreg.cluster1": 1,
+              "leaf_rdreg.cluster2": 1,
+              "leaf_rdreg.cluster3": 1,
+              "leaf_rdreg.sys": 1,
+              "port_slice.cluster0": 1,
+              "port_slice.cluster1": 1,
+              "port_slice.cluster2": 1,
+              "port_slice.cluster3": 1,
+              "port_slice.sys": 1
+            },
+            "infeasible": "cannot meet 120.0 MHz: path apb_leaf.sys (paddr -> leaf read mux -> leaf read register (sys)) is ~10.09 ns even with every cut point enabled (period 8.33 ns)",
+            "worst_path_est": {
+              "est_ns": 10.094,
+              "levels": 5,
+              "path": "apb_leaf.sys"
+            }
+          }
+        ],
+        "impl_runs": 0,
+        "result": "refused before implementation (FC201)",
+        "spec_lines_changed": 1,
+        "target_mhz": 120,
+        "wall_s": 0.3
+      }
+    ],
+    "targets_mhz": [
+      80,
+      100,
+      105,
+      110,
+      120
+    ]
+  },
+  "D_noise": [
+    {
+      "config": "leaf_rdreg_only",
+      "critical": "apb_leaf.cluster2",
+      "delay_ns": 9.654,
+      "fmax_mhz": 103.58,
+      "seed": 1
+    },
+    {
+      "config": "leaf_rdreg_only",
+      "critical": "demux.resp_mux",
+      "delay_ns": 10.852,
+      "fmax_mhz": 92.15,
+      "seed": 2
+    },
+    {
+      "config": "leaf_rdreg_only",
+      "critical": "unclassified",
+      "delay_ns": 9.662,
+      "fmax_mhz": 103.5,
+      "seed": 3
+    },
+    {
+      "config": "all_cuts",
+      "critical": "apb_leaf.cluster0",
+      "delay_ns": 9.048,
+      "fmax_mhz": 110.52,
+      "seed": 1
+    },
+    {
+      "config": "all_cuts",
+      "critical": "apb_leaf.cluster1",
+      "delay_ns": 10.926,
+      "fmax_mhz": 91.52,
+      "seed": 2
+    },
+    {
+      "config": "all_cuts",
+      "critical": "apb_leaf.cluster0",
+      "delay_ns": 10.823,
+      "fmax_mhz": 92.4,
+      "seed": 3
+    }
+  ],
+  "E_topology": [
+    {
+      "abi_breaking": false,
+      "c_header_changed": false,
+      "change": "recluster 4x4 -> 2x8",
+      "ok": true,
+      "regen_s": 0.232,
+      "rtl_diff": {
+        "files": [
+          "acc16_fabric.sv",
+          "acc16_fw_demux.sv",
+          "acc16_grp_cluster0.sv",
+          "acc16_grp_cluster1.sv",
+          "acc16_grp_cluster2.sv",
+          "acc16_grp_cluster3.sv"
+        ],
+        "files_touched": 6,
+        "lines_added": 70,
+        "lines_removed": 182
+      },
+      "spec_lines_changed": 1
+    },
+    {
+      "abi_breaking": true,
+      "c_header_changed": true,
+      "change": "16 -> 4 tiles (lite variant)",
+      "ok": true,
+      "regen_s": 0.218,
+      "rtl_diff": {
+        "files": [
+          "acc16_fabric.sv",
+          "acc16_fw_demux.sv",
+          "acc16_grp_cluster1.sv",
+          "acc16_grp_cluster2.sv",
+          "acc16_grp_cluster3.sv"
+        ],
+        "files_touched": 5,
+        "lines_added": 28,
+        "lines_removed": 232
+      },
+      "spec_lines_changed": 1
+    },
+    {
+      "abi_breaking": true,
+      "c_header_changed": true,
+      "change": "16 -> 32 tiles (dma moved up)",
+      "ok": true,
+      "regen_s": 0.344,
+      "rtl_diff": {
+        "files": [
+          "acc16_fabric.sv",
+          "acc16_fw_demux.sv",
+          "acc16_grp_cluster4.sv",
+          "acc16_grp_cluster5.sv",
+          "acc16_grp_cluster6.sv",
+          "acc16_grp_cluster7.sv",
+          "acc16_grp_sys.sv"
+        ],
+        "files_touched": 7,
+        "lines_added": 302,
+        "lines_removed": 30
+      },
+      "spec_lines_changed": 2
+    },
+    {
+      "abi_breaking": true,
+      "c_header_changed": true,
+      "change": "move dma window",
+      "ok": true,
+      "regen_s": 0.266,
+      "rtl_diff": {
+        "files": [
+          "acc16_fw_demux.sv",
+          "acc16_grp_sys.sv"
+        ],
+        "files_touched": 2,
+        "lines_added": 2,
+        "lines_removed": 2
+      },
+      "spec_lines_changed": 1
+    }
+  ],
+  "F_faults": [
+    {
+      "caught": true,
+      "codes": [
+        "FC130"
+      ],
+      "fault": "overlapping windows",
+      "first": "dma at 0x40100000 overlaps tile0 [0x40100000, 0x40110000)",
+      "has_path_and_fix": true,
+      "s": 0.115
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC124"
+      ],
+      "fault": "misaligned base",
+      "first": "mgmt base 0x40000100 is not aligned to its size 0x10000",
+      "has_path_and_fix": true,
+      "s": 0.114
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC123",
+        "FC124",
+        "FC130"
+      ],
+      "fault": "stride smaller than block",
+      "first": "stride 0x8000 is smaller than block size 0x10000",
+      "has_path_and_fix": true,
+      "s": 0.125
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC110"
+      ],
+      "fault": "non-power-of-2 block",
+      "first": "block size 0x9000 is not a power of two",
+      "has_path_and_fix": true,
+      "s": 0.12
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC001"
+      ],
+      "fault": "unknown key (typo)",
+      "first": "Additional properties are not allowed ('frequency' was unexpected)",
+      "has_path_and_fix": true,
+      "s": 0.111
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC001"
+      ],
+      "fault": "bad frequency string",
+      "first": "'fast' does not match '^[0-9]+(\\\\.[0-9]+)?\\\\s*(Hz|kHz|MHz|GHz)$'",
+      "has_path_and_fix": true,
+      "s": 0.114
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC150"
+      ],
+      "fault": "traffic names a missing register",
+      "first": "bad target 'tile[*].CFGX': \"block 'tile_csr' has no register 'CFGX'\"",
+      "has_path_and_fix": true,
+      "s": 0.113
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC141"
+      ],
+      "fault": "unknown pinned cut point",
+      "first": "unknown cut point 'port_slice.nowhere'",
+      "has_path_and_fix": true,
+      "s": 0.112
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC201"
+      ],
+      "fault": "unreachable frequency",
+      "first": "cannot meet 400.0 MHz: path apb_leaf.sys (paddr -> leaf read mux -> leaf read register (sys)) is ~6.10 ns even with every cut point enabled (period 2.50 ns)",
+      "has_path_and_fix": true,
+      "s": 0.13
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC301"
+      ],
+      "fault": "budget too tight",
+      "first": "budget tight violated: predicted 1.92 us >= limit 0.5 us (bottleneck: apb_bridge)",
+      "has_path_and_fix": true,
+      "s": 0.113
+    }
+  ],
+  "finished": "2026-12-10 23:05:04 CST",
+  "flow": "Yosys synth_ecp5 + nextpnr-ecp5 (LFE5U-25F, CABGA381); Vivado is not installed here",
+  "host": {
+    "nproc": 8
+  },
+  "log": [
+    "22:38:05 A: iteration speed",
+    "22:38:07 E: topology retunes",
+    "22:38:09 F: fault injection",
+    "22:44:59 C regen 80MHz try 1: cuts_on=[] -> fmax 94.71 pass True crit apb.cluster3",
+    "22:45:06 C hand  80MHz try 1: cuts_on=[] -> fmax 94.71 pass True crit apb.cluster3",
+    "22:45:56 C regen 100MHz try 1: cuts_on=['leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3'] -> fmax 105.33 pass True crit demux.ready_loop",
+    "22:46:55 C regen 105MHz try 1: cuts_on=['leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3'] -> fmax 105.33 pass True crit demux.ready_loop",
+    "22:47:59 C regen 110MHz try 1: cuts_on=['decode_reg', 'leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3', 'leaf_rdreg.sys'] -> fmax 99.07 pass False crit apb_leaf.cluster1",
+    "22:47:59 C regen 110MHz try 2: cuts_on=['leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3', 'leaf_rdreg.sys', 'port_slice.cluster0', 'port_slice.cluster1', 'port_slice.cluster2', 'port_slice.cluster3', 'port_slice.sys'] -> cannot meet 110.0 MHz: path apb_leaf.sys (paddr -> leaf read mux -> leaf read register (sys)) is ~10.09 ns even with every cut point enabled (period 9.09 ns)",
+    "22:47:59 C regen 120MHz try 1: cuts_on=['leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3', 'leaf_rdreg.sys', 'port_slice.cluster0', 'port_slice.cluster1', 'port_slice.cluster2', 'port_slice.cluster3', 'port_slice.sys'] -> cannot meet 120.0 MHz: path apb_leaf.sys (paddr -> leaf read mux -> leaf read register (sys)) is ~10.09 ns even with every cut point enabled (period 8.33 ns)",
+    "22:52:37 C hand  100MHz try 1: cuts_on=[] -> fmax 94.71 pass False crit apb.cluster3",
+    "22:53:33 C hand  100MHz try 2: cuts_on=['leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3'] -> fmax 105.33 pass True crit demux.ready_loop",
+    "22:54:27 C hand  105MHz try 1: cuts_on=['leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3'] -> fmax 105.33 pass True crit demux.ready_loop",
+    "22:55:21 C hand  110MHz try 1: cuts_on=['leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3'] -> fmax 105.33 pass False crit demux.ready_loop",
+    "22:57:22 C hand  110MHz try 2: cuts_on=['decode_reg', 'leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3'] -> fmax 96.31 pass False crit apb_leaf.cluster2",
+    "22:59:17 C hand  120MHz try 1: cuts_on=['decode_reg', 'leaf_rdreg.cluster0', 'leaf_rdreg.cluster1', 'leaf_rdreg.cluster2', 'leaf_rdreg.cluster3'] -> fmax 96.31 pass False crit apb_leaf.cluster2",
+    "23:00:02 D noise leaf_rdreg_only seed 1: fmax 103.58 crit apb_leaf.cluster2",
+    "23:00:56 D noise leaf_rdreg_only seed 2: fmax 92.15 crit demux.resp_mux",
+    "23:01:43 D noise leaf_rdreg_only seed 3: fmax 103.5 crit unclassified",
+    "23:02:32 D noise all_cuts seed 1: fmax 110.52 crit apb_leaf.cluster0",
+    "23:04:05 D noise all_cuts seed 2: fmax 91.52 crit apb_leaf.cluster1",
+    "23:05:04 D noise all_cuts seed 3: fmax 92.4 crit apb_leaf.cluster0"
+  ],
+  "started": "2026-12-10 22:38:05 CST"
+}

@@ -1,0 +1,71 @@
+{
+  "achieved_period_ps": 499.84,
+  "cell_area_um2": 4640.0,
+  "compile_cuts": {
+    "fanin": 4,
+    "link.cluster0": 1,
+    "link.cluster1": 1,
+    "link.cluster2": 2,
+    "link.cluster3": 2,
+    "link.sys": 0,
+    "tree_levels": 2
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 11,
+    "end": "_44871_",
+    "report": "Startpoint: _40889_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: _44871_ (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 287.54  287.54   clock network delay (propagated)\n   0.00  287.54 ^ _40889_/CLK (DFFHQx4_ASAP7_75t_R)\n  73.97  361.51 ^ _40889_/Q (DFFHQx4_ASAP7_75t_R)\n  10.65  372.16 v _22649_/Y (INVx1_ASAP7_75t_R)\n  37.91  410.07 v _30524_/Y (OR4x1_ASAP7_75t_R)\n  59.50  469.57 v _30546_/Y (OR4x2_ASAP7_75t_R)\n 120.80  590.37 ^ _21772_/Y (NOR3x2_ASAP7_75t_R)\n 107.37  697.74 v _23616_/Y (NAND2x2_ASAP7_75t_R)\n  57.80  755.54 v split311/Y (BUFx16f_ASAP7_75t_R)\n  28.14  783.68 v _36564_/Y (AO21x1_ASAP7_75t_R)\n   0.07  783.74 v _44871_/D (DFFHQx4_ASAP7_75t_R)\n         783.74   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n 280.33  780.33   clock network delay (propagated)\n   0.00  780.33   clock reconvergence pessimism\n         780.33 ^ _44871_/CLK (DFFHQx4_ASAP7_75t_R)\n   3.57  783.90   library setup time\n         783.90   data required time\n---------------------------------------------------------\n         783.90   data required time\n        -783.74   data arrival time\n---------------------------------------------------------\n           0.16   slack (MET)",
+    "start": "_40889_"
+  },
+  "detail_route": false,
+  "example": "acc16",
+  "fmax_mhz": 2000.6,
+  "latency_cycles": {
+    "fw -> cluster0": 13,
+    "fw -> cluster1": 13,
+    "fw -> cluster2": 15,
+    "fw -> cluster3": 15,
+    "fw -> sys": 11
+  },
+  "max_read_cycles": 15,
+  "met": true,
+  "period_ps": 500,
+  "plan": {
+    "area_est_um2": 1840.3,
+    "fanin": 4,
+    "hops": {
+      "cluster0": 1,
+      "cluster1": 1,
+      "cluster2": 2,
+      "cluster3": 2,
+      "sys": 0
+    },
+    "levels": 2
+  },
+  "pnr_s": 51.5,
+  "reg2reg": {
+    "achieved_period_ps": 499.84,
+    "fmax_mhz": 2000.6,
+    "met": true,
+    "note": "reg->reg only, re-timed from final.def with fresh global-route parasitics",
+    "report": "Startpoint: _40889_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: _44871_ (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 287.54  287.54   clock network delay (propagated)\n   0.00  287.54 ^ _40889_/CLK (DFFHQx4_ASAP7_75t_R)\n  73.97  361.51 ^ _40889_/Q (DFFHQx4_ASAP7_75t_R)\n  10.65  372.16 v _22649_/Y (INVx1_ASAP7_75t_R)\n  37.91  410.07 v _30524_/Y (OR4x1_ASAP7_75t_R)\n  59.50  469.57 v _30546_/Y (OR4x2_ASAP7_75t_R)\n 120.80  590.37 ^ _21772_/Y (NOR3x2_ASAP7_75t_R)\n 107.37  697.74 v _23616_/Y (NAND2x2_ASAP7_75t_R)\n  57.80  755.54 v split311/Y (BUFx16f_ASAP7_75t_R)\n  28.14  783.68 v _36564_/Y (AO21x1_ASAP7_75t_R)\n   0.07  783.74 v _44871_/D (DFFHQx4_ASAP7_75t_R)\n         783.74   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n 280.33  780.33   clock network delay (propagated)\n   0.00  780.33   clock reconvergence pessimism\n         780.33 ^ _44871_/CLK (DFFHQx4_ASAP7_75t_R)\n   3.57  783.90   library setup time\n         783.90   data required time\n---------------------------------------------------------\n         783.90   data required time\n        -783.74   data arrival time\n---------------------------------------------------------\n           0.16   slack (MET)",
+    "wns_ps": 0.0,
+    "worst_slack_ps": 0.16
+  },
+  "rtl_hash": "890141dbd33e7f13",
+  "synth_area_um2": 4379.21964,
+  "synth_cells": 24955,
+  "synth_s": 7.1,
+  "target_util": 0.5,
+  "tns_ps": 0.0,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc16_synth_top",
+  "utilization_pct": 53,
+  "variant": "asic",
+  "wall_s": 58.6,
+  "wns_ps": 0.0,
+  "worst_slack_ps": 0.16
+}

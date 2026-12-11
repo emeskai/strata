@@ -1,0 +1,40 @@
+# Generic Phase 5B example (written from scratch): interrupts, PMU, fabric perf monitors, Q-channel, wake-latency check.
+chip: soc6
+fabric_clock: core
+arbitration: round_robin
+leaf_bus: apb4
+clocks:
+  core: {freq: 2000MHz, reset: active_low, group: core}
+power_domains:
+  pd_dsp: {switchable: true, isolation: {mode: error}, qchannel: true, wake_latency_ns: 800}
+masters:
+  - name: host
+    bus: axi4-lite
+    ot_depth: 4
+    max_wake_latency_ns: 1000
+    view:
+      access: {ctrl: RW, irqc: RW, pmu0: RW, perf: RW, dsp: RW}
+  - name: mcu
+    bus: axi4-lite
+    ot_depth: 2
+    view:
+      access: {ctrl: RW, irqc: RO, perf: RO, dsp: RW}
+blocks:
+  - {name: ctrl, base: 0x0000, regs: 8}
+  - {name: irqc, base: 0x1000, kind: irq}
+  - {name: pmu0, base: 0x2000, kind: pmu}
+  - {name: perf, base: 0x3000, kind: perfmon}
+  - {name: dsp,  base: 0x4000, regs: 4, power_domain: pd_dsp, block_ot: 2}
+interrupts:
+  block: irqc
+  outputs: [irq_cpu, irq_mcu]
+  sources:
+    - {name: dma_done, type: edge, group: dma, outputs: [irq_cpu]}
+    - {name: uart_rx, type: level, group: io, outputs: [irq_cpu, irq_mcu]}
+    - {name: wdog, type: level, polarity: low, group: io, outputs: [irq_mcu]}
+    - {name: gpio, type: edge, polarity: low, group: io, outputs: [irq_cpu]}
+pmu:
+  block: pmu0
+  counters: 2
+  events: [fabric.host.req, fabric.mcu.req, fabric.host.stall, ext_evt]
+perf_monitors: {block: perf}

@@ -1,0 +1,64 @@
+# Generic 64-tile multi-master SoC (written from scratch) for the Phase 3 full-chip benchmark.
+# 4 masters (3 AXI4-Lite incl. one with auto-sized OT, 1 APB debug), 3 clock groups (2 GHz fabric,
+# async 500 MHz and 100 MHz), 2 switchable tile power domains, SystemRDL register blocks,
+# floorplan distances for link pipelining, offered traffic, a boot sequence and perf budgets.
+chip: soc64
+fabric_clock: core
+arbitration: round_robin
+leaf_bus: apb4
+clocks:
+  core:   {freq: 2000MHz, reset: active_low, group: core}
+  periph: {freq: 500MHz,  reset: active_low, group: periph}
+  aon:    {freq: 100MHz,  reset: active_low, group: aon}
+power_domains:
+  pd_west: {switchable: true, isolation: {mode: error}, wake: [cpu]}
+  pd_east: {switchable: true, isolation: {mode: value, value: 0xDEADBEEF}, clock_gate: true, retention: [CTRL], wake: [cpu]}
+masters:
+  - name: cpu
+    bus: axi4-lite
+    ot_depth: 8
+    priority: 3
+    traffic: {rate_mops: 120, read_frac: 0.6, targets: {sysctrl: 1, uart: 1, tilew: 4, tilee: 4}}
+    view:
+      access:
+        sysctrl: {perm: RW, regions: [{offset: 0x0, size: 0x4, perm: RO}]}
+        uart: RW
+        pmu: RW
+        tilew: RW
+        tilee: RW
+  - name: dma
+    bus: axi4-lite
+    ot_depth: auto
+    priority: 2
+    traffic: {rate_mops: 300, read_frac: 0.5, targets: {tilew: 1, tilee: 1}}
+    view:
+      access: {tilew: RW, tilee: RW}
+  - name: mcu
+    bus: axi4-lite
+    ot_depth: 2
+    priority: 1
+    traffic: {rate_mops: 20, read_frac: 0.8, targets: {sysctrl: 3, uart: 1, pmu: 1}}
+    view:
+      base_offset: 0x10000000
+      access: {sysctrl: RW, uart: RW, pmu: RW, tilew: RO}
+  - name: debug
+    bus: apb4
+    ot_depth: 1
+    priority: 0
+    view:
+      access: {sysctrl: RW, uart: RW, pmu: RW, tilew: RW, tilee: RW}
+blocks:
+  - {name: sysctrl, base: 0x0000, rdl: regs/sysctrl.rdl, frozen: true}
+  - {name: uart,    base: 0x1000, rdl: regs/uart.rdl, clock: periph}
+  - {name: pmu,     base: 0x2000, regs: 8, clock: aon}
+  - {name: tilew,   base: 0x100000, rdl: regs/tile.rdl, count: 32, stride: 0x100, power_domain: pd_west}
+  - {name: tilee,   base: 0x200000, rdl: regs/tile.rdl, count: 32, stride: 0x100, power_domain: pd_east}
+physical:
+  area_budget_um2: 150000
+  distance_um: {sysctrl: 300, uart: 900, pmu: 600, tilew: 1200, tilee: 2400}
+boot: {master: cpu}
+perf_budgets: {boot_us: 2.0, p99_ns: {cpu: 80, dma: 80}}
+variants:
+  half:
+    description: east tile half removed (32 tiles)
+    disable: [tilee]

@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph masters["masters"]
+    m_cpu["cpu<br/>axi4-lite OT 4"]
+    m_dbg["dbg<br/>apb4 OT 1"]
+  end
+  fabric[["fabric core<br/>1000 MHz round_robin<br/>order FIFO 8"]]
+  subgraph pd_aon["aon always-on"]
+    b_ctrl_a["ctrl_a<br/>0x100000<br/>clk core"]
+    b_dma_a["dma_a<br/>0x100100<br/>clk core"]
+    b_ctrl_b["ctrl_b<br/>0x200000<br/>clk core"]
+    b_dma_b["dma_b<br/>0x200100<br/>clk core"]
+    b_ctrl_c["ctrl_c<br/>0x300000<br/>clk core"]
+    b_dma_c["dma_c<br/>0x300100<br/>clk core"]
+  end
+  m_cpu --> fabric
+  m_dbg --> fabric
+  s_top_split[/"top_split<br/>[0x100000, 0x310000)<br/>fc pipe 1"\]
+  s_hier_a[/"hier_a<br/>[0x100000, 0x100200)<br/>fc pipe 1"\]
+  s_hier_b[/"hier_b<br/>[0x200000, 0x201000)<br/>fc pipe 1"\]
+  s_hier_c[/"hier_c<br/>[0x300000, 0x310000)<br/>fc pipe 1"\]
+  s_hier_c_sub[/"hier_c_sub<br/>[0x300000, 0x300200)<br/>fc pipe 1"\]
+  fabric --> s_top_split
+  s_top_split --> s_hier_a
+  s_top_split --> s_hier_b
+  s_top_split --> s_hier_c
+  s_hier_a --> b_ctrl_a
+  s_hier_a --> b_dma_a
+  s_hier_b --> b_ctrl_b
+  s_hier_b --> b_dma_b
+  s_hier_c --> s_hier_c_sub
+  s_hier_c_sub --> b_ctrl_c
+  s_hier_c_sub --> b_dma_c

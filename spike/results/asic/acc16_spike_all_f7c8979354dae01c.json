@@ -1,0 +1,63 @@
+{
+  "achieved_period_ps": 498.97,
+  "cell_area_um2": 3531.0,
+  "compile_cuts": {
+    "decode_reg": 1,
+    "leaf_rdreg.cluster0": 1,
+    "leaf_rdreg.cluster1": 1,
+    "leaf_rdreg.cluster2": 1,
+    "leaf_rdreg.cluster3": 1,
+    "leaf_rdreg.sys": 1,
+    "port_slice.cluster0": 1,
+    "port_slice.cluster1": 1,
+    "port_slice.cluster2": 1,
+    "port_slice.cluster3": 1,
+    "port_slice.sys": 1
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 13,
+    "end": "_33308_",
+    "report": "Startpoint: _31928_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: _33308_ (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 269.85  269.85   clock network delay (propagated)\n   0.00  269.85 ^ _31928_/CLK (DFFASRHQNx1_ASAP7_75t_R)\n  77.59  347.44 v _31928_/QN (DFFASRHQNx1_ASAP7_75t_R)\n  24.73  372.16 ^ _17206_/Y (INVx1_ASAP7_75t_R)\n  35.93  408.10 ^ _25107_/Y (AND2x6_ASAP7_75t_R)\n  68.54  476.64 ^ _25173_/Y (AND3x4_ASAP7_75t_R)\n  97.50  574.14 v _25184_/Y (NAND2x2_ASAP7_75t_R)\n  43.86  618.00 v _25240_/Y (AND4x1_ASAP7_75t_R)\n  21.27  639.27 v _25251_/Y (AND3x1_ASAP7_75t_R)\n  57.01  696.28 v _25417_/Y (OR3x4_ASAP7_75t_R)\n  30.80  727.08 ^ _25440_/Y (NAND2x2_ASAP7_75t_R)\n  27.23  754.31 ^ _24114_/Y (AO21x1_ASAP7_75t_R)\n   0.03  754.33 ^ _33308_/D (DFFASRHQNx1_ASAP7_75t_R)\n         754.33   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n 268.39  768.39   clock network delay (propagated)\n   0.00  768.39   clock reconvergence pessimism\n         768.39 ^ _33308_/CLK (DFFASRHQNx1_ASAP7_75t_R)\n -13.04  755.36   library setup time\n         755.36   data required time\n---------------------------------------------------------\n         755.36   data required time\n        -754.33   data arrival time\n---------------------------------------------------------\n           1.03   slack (MET)",
+    "start": "_31928_"
+  },
+  "detail_route": false,
+  "example": "acc16",
+  "fmax_mhz": 2004.1,
+  "latency_cycles": {
+    "fw -> cluster0": 9,
+    "fw -> cluster1": 9,
+    "fw -> cluster2": 9,
+    "fw -> cluster3": 9,
+    "fw -> sys": 9
+  },
+  "max_read_cycles": 9,
+  "met": true,
+  "period_ps": 500,
+  "pnr_s": 49.4,
+  "reg2reg": {
+    "achieved_period_ps": 498.97,
+    "fmax_mhz": 2004.1,
+    "met": true,
+    "note": "reg->reg only, re-timed from final.def with fresh global-route parasitics",
+    "report": "Startpoint: _31928_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: _33308_ (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 269.85  269.85   clock network delay (propagated)\n   0.00  269.85 ^ _31928_/CLK (DFFASRHQNx1_ASAP7_75t_R)\n  77.59  347.44 v _31928_/QN (DFFASRHQNx1_ASAP7_75t_R)\n  24.73  372.16 ^ _17206_/Y (INVx1_ASAP7_75t_R)\n  35.93  408.10 ^ _25107_/Y (AND2x6_ASAP7_75t_R)\n  68.54  476.64 ^ _25173_/Y (AND3x4_ASAP7_75t_R)\n  97.50  574.14 v _25184_/Y (NAND2x2_ASAP7_75t_R)\n  43.86  618.00 v _25240_/Y (AND4x1_ASAP7_75t_R)\n  21.27  639.27 v _25251_/Y (AND3x1_ASAP7_75t_R)\n  57.01  696.28 v _25417_/Y (OR3x4_ASAP7_75t_R)\n  30.80  727.08 ^ _25440_/Y (NAND2x2_ASAP7_75t_R)\n  27.23  754.31 ^ _24114_/Y (AO21x1_ASAP7_75t_R)\n   0.03  754.33 ^ _33308_/D (DFFASRHQNx1_ASAP7_75t_R)\n         754.33   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n 268.39  768.39   clock network delay (propagated)\n   0.00  768.39   clock reconvergence pessimism\n         768.39 ^ _33308_/CLK (DFFASRHQNx1_ASAP7_75t_R)\n -13.04  755.36   library setup time\n         755.36   data required time\n---------------------------------------------------------\n         755.36   data required time\n        -754.33   data arrival time\n---------------------------------------------------------\n           1.03   slack (MET)",
+    "wns_ps": 0.0,
+    "worst_slack_ps": 1.03
+  },
+  "rtl_hash": "f7c8979354dae01c",
+  "synth_area_um2": 3324.0942,
+  "synth_cells": 19247,
+  "synth_s": 7.4,
+  "target_util": 0.5,
+  "tns_ps": 0.0,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc16_synth_top",
+  "utilization_pct": 53,
+  "variant": "spike_all",
+  "wall_s": 56.8,
+  "wns_ps": 0.0,
+  "worst_slack_ps": 1.03
+}

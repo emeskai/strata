@@ -1,0 +1,48 @@
+# Phase 6 grouped-hierarchy example (written from scratch): 17 fabric targets at 2 GHz in groups of <= 4 leaves,
+# a composite pe[0..3] array with a non-power-of-two stride (0x300 -> reciprocal-multiply PE index) whose PEs share
+# common ctrl + mem sub-blocks, a 100-bit memory window with a hardware port (HW/SW round-robin), and three
+# masters with different views and permissions. Single clock so OpenROAD can time the whole fabric.
+chip: soc16g
+fabric_clock: core
+arbitration: round_robin
+hierarchy: grouped
+leaf_bus: apb4
+rw_policy: write_first
+clocks:
+  core: {freq: 2000MHz, reset: active_low, group: core}
+masters:
+  - name: host
+    bus: axi4-lite
+    ot_depth: 4
+    view:
+      access: {ctrl: RW, dmac: RW, timer: RW, secure: RO, tile: RW, pe: RW, wmem: RW}
+  - name: dma
+    bus: axi4-lite
+    ot_depth: 4
+    rw_policy: read_first
+    view:
+      access: {wmem: RW, pe: RW, tile: RO}
+  - name: mcu
+    bus: apb4
+    ot_depth: 1
+    view:
+      access: {ctrl: RW, timer: RW, secure: RW, pe: RO}
+blocks:
+  - {name: ctrl,   base: 0x0000, regs: 16}
+  - {name: dmac,   base: 0x1000, regs: 8}
+  - {name: timer,  base: 0x2000, regs: 4}
+  - {name: secure, base: 0x3000, regs: 4}
+  - {name: tile,   base: 0x8000, regs: 4, count: 4, stride: 0x100}
+  - name: pe
+    base: 0x10000
+    count: 4
+    stride: 0x300
+    subblocks:
+      - name: ctrl
+        offset: 0x0
+        registers:
+          - {name: CFG, offset: 0x0, reset: 0x5}
+          - {name: STAT, offset: 0x4, reset: 0xA0}
+      - {name: mem, offset: 0x100, kind: memory, memory: {entries: 4, width_bits: 64}}
+memories:
+  - {name: wmem, base: 0x4000, entries: 16, width_bits: 100, hw_port: true, hw_sw_priority: round_robin}

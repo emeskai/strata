@@ -1,0 +1,232 @@
+{
+  "A_speed": {
+    "budgets": {
+      "full_s": 60,
+      "incremental_s": 5,
+      "whatif_s": 5
+    },
+    "deterministic": true,
+    "files": 17,
+    "full_regen_lint_perf_s": {
+      "max": 0.278,
+      "median": 0.249,
+      "runs": [
+        0.238,
+        0.249,
+        0.278,
+        0.233,
+        0.251
+      ]
+    },
+    "single_constraint_change": {
+      "rewritten": [
+        "explain.json",
+        "ir.json",
+        "report.md",
+        "rtl/acc16_fabric.sv"
+      ],
+      "wall_s": 0.242
+    },
+    "whatif_point_s": {
+      "max": 0.145,
+      "median": 0.12
+    }
+  },
+  "E_topology": [
+    {
+      "abi_breaking": false,
+      "c_header_changed": false,
+      "change": "recluster 4x4 -> 2x8",
+      "ok": true,
+      "regen_s": 0.235,
+      "rtl_diff": {
+        "files": [
+          "acc16_fabric.sv",
+          "acc16_fw_demux.sv",
+          "acc16_grp_cluster0.sv",
+          "acc16_grp_cluster1.sv",
+          "acc16_grp_cluster2.sv",
+          "acc16_grp_cluster3.sv"
+        ],
+        "files_touched": 6,
+        "lines_added": 70,
+        "lines_removed": 182
+      },
+      "spec_lines_changed": 1
+    },
+    {
+      "abi_breaking": true,
+      "c_header_changed": true,
+      "change": "16 -> 4 tiles (lite variant)",
+      "ok": true,
+      "regen_s": 0.192,
+      "rtl_diff": {
+        "files": [
+          "acc16_fabric.sv",
+          "acc16_fw_demux.sv",
+          "acc16_grp_cluster1.sv",
+          "acc16_grp_cluster2.sv",
+          "acc16_grp_cluster3.sv"
+        ],
+        "files_touched": 5,
+        "lines_added": 28,
+        "lines_removed": 232
+      },
+      "spec_lines_changed": 1
+    },
+    {
+      "abi_breaking": true,
+      "c_header_changed": true,
+      "change": "16 -> 32 tiles (dma moved up)",
+      "ok": true,
+      "regen_s": 0.314,
+      "rtl_diff": {
+        "files": [
+          "acc16_fabric.sv",
+          "acc16_fw_demux.sv",
+          "acc16_grp_cluster4.sv",
+          "acc16_grp_cluster5.sv",
+          "acc16_grp_cluster6.sv",
+          "acc16_grp_cluster7.sv",
+          "acc16_grp_sys.sv"
+        ],
+        "files_touched": 7,
+        "lines_added": 302,
+        "lines_removed": 30
+      },
+      "spec_lines_changed": 2
+    },
+    {
+      "abi_breaking": true,
+      "c_header_changed": true,
+      "change": "move dma window",
+      "ok": true,
+      "regen_s": 0.267,
+      "rtl_diff": {
+        "files": [
+          "acc16_fw_demux.sv",
+          "acc16_grp_sys.sv"
+        ],
+        "files_touched": 2,
+        "lines_added": 2,
+        "lines_removed": 2
+      },
+      "spec_lines_changed": 1
+    }
+  ],
+  "F_faults": [
+    {
+      "caught": true,
+      "codes": [
+        "FC130"
+      ],
+      "fault": "overlapping windows",
+      "first": "dma at 0x40100000 overlaps tile0 [0x40100000, 0x40110000)",
+      "has_path_and_fix": true,
+      "s": 0.163
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC124"
+      ],
+      "fault": "misaligned base",
+      "first": "mgmt base 0x40000100 is not aligned to its size 0x10000",
+      "has_path_and_fix": true,
+      "s": 0.136
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC123",
+        "FC124",
+        "FC130"
+      ],
+      "fault": "stride smaller than block",
+      "first": "stride 0x8000 is smaller than block size 0x10000",
+      "has_path_and_fix": true,
+      "s": 0.124
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC110"
+      ],
+      "fault": "non-power-of-2 block",
+      "first": "block size 0x9000 is not a power of two",
+      "has_path_and_fix": true,
+      "s": 0.121
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC001"
+      ],
+      "fault": "unknown key (typo)",
+      "first": "Additional properties are not allowed ('frequency' was unexpected)",
+      "has_path_and_fix": true,
+      "s": 0.165
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC001"
+      ],
+      "fault": "bad frequency string",
+      "first": "'fast' does not match '^[0-9]+(\\\\.[0-9]+)?\\\\s*(Hz|kHz|MHz|GHz)$'",
+      "has_path_and_fix": true,
+      "s": 0.12
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC150"
+      ],
+      "fault": "traffic names a missing register",
+      "first": "bad target 'tile[*].CFGX': \"block 'tile_csr' has no register 'CFGX'\"",
+      "has_path_and_fix": true,
+      "s": 0.123
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC141"
+      ],
+      "fault": "unknown pinned cut point",
+      "first": "unknown cut point 'port_slice.nowhere'",
+      "has_path_and_fix": true,
+      "s": 0.12
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC201"
+      ],
+      "fault": "unreachable frequency",
+      "first": "cannot meet 400.0 MHz: path apb_leaf.sys (paddr -> leaf read mux -> leaf read register (sys)) is ~6.10 ns even with every cut point enabled (period 2.50 ns)",
+      "has_path_and_fix": true,
+      "s": 0.121
+    },
+    {
+      "caught": true,
+      "codes": [
+        "FC301"
+      ],
+      "fault": "budget too tight",
+      "first": "budget tight violated: predicted 1.92 us >= limit 0.5 us (bottleneck: apb_bridge)",
+      "has_path_and_fix": true,
+      "s": 0.114
+    }
+  ],
+  "finished": "2026-12-10 22:26:24 CST",
+  "flow": "Yosys synth_ecp5 + nextpnr-ecp5 (LFE5U-25F, CABGA381); Vivado is not installed here",
+  "host": {
+    "nproc": 8
+  },
+  "log": [
+    "22:26:19 A: iteration speed",
+    "22:26:21 E: topology retunes",
+    "22:26:23 F: fault injection"
+  ],
+  "started": "2026-12-10 22:26:19 CST"
+}

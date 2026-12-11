@@ -1,0 +1,86 @@
+{
+  "achieved_period_ps": 498.15,
+  "cell_area_um2": 4385.0,
+  "compile_cuts": {
+    "fanin": 5,
+    "link.cluster0": 0,
+    "link.cluster1": 0,
+    "link.cluster2": 0,
+    "link.cluster3": 0,
+    "link.sys": 0,
+    "tree_levels": 1
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 16,
+    "end": "u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D",
+    "report": "Startpoint: u_fabric/u_hub/s_rready_AOI22x1_ASAP7_75t_R_B1_Y_DFFASRHQNx1_ASAP7_75t_R_D\n            (rising edge-triggered flip-flop clocked by clk)\nEndpoint: u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D\n          (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\nFanout   Delay    Time   Description\n---------------------------------------------------------------\n          0.00    0.00   clock clk (rise edge)\n        275.05  275.05   clock network delay (propagated)\n          0.00  275.05 ^ u_fabric/u_hub/s_rready_AOI22x1_ASAP7_75t_R_B1_Y_DFFASRHQNx1_ASAP7_75t_R_D/CLK (DFFASRHQNx1_ASAP7_75t_R)\n         62.64  337.69 ^ u_fabric/u_hub/s_rready_AOI22x1_ASAP7_75t_R_B1_Y_DFFASRHQNx1_ASAP7_75t_R_D/QN (DFFASRHQNx1_ASAP7_75t_R)\n     1                   b_arready (net)\n         25.68  363.37 ^ rebuffer1178/Y (BUFx6f_ASAP7_75t_R)\n    13                   net1178 (net)\n         39.57  402.93 ^ repeater724/Y (BUFx10_ASAP7_75t_R)\n    15                   net724 (net)\n         33.16  436.09 ^ repeater723/Y (BUFx12f_ASAP7_75t_R)\n    15                   net723 (net)\n         17.19  453.28 v u_fabric/u_hub/s_rready_AND3x1_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_Y/Y (INVx11_ASAP7_75t_R)\n    10                   u_fabric/u_hub/s_rready_AND3x1_ASAP7_75t_R_B_A (net)\n         29.34  482.62 v repeater481/Y (BUFx10_ASAP7_75t_R)\n    15                   net481 (net)\n         26.37  508.99 v repeater480/Y (BUFx12f_ASAP7_75t_R)\n    15                   net480 (net)\n         72.98  581.97 v u_fabric/u_hub/s_rvalid_OA211x2_ASAP7_75t_R_Y/Y (OA211x2_ASAP7_75t_R)\n     2                   b_rvalid (net)\n         28.55  610.52 v repeater258/Y (BUFx12f_ASAP7_75t_R)\n    13                   net258 (net)\n         25.03  635.55 ^ u_bnd/g_reg.u_r/in_valid_NAND2x1_ASAP7_75t_R_A/Y (NAND2x2_ASAP7_75t_R)\n     2                   u_bnd/g_reg.u_r/in_valid_NAND2x1_ASAP7_75t_R_A_Y (net)\n         27.38  662.93 ^ repeater212/Y (BUFx16f_ASAP7_75t_R)\n    13                   net212 (net)\n         24.03  686.96 ^ repeater210/Y (BUFx16f_ASAP7_75t_R)\n    15                   net210 (net)\n         78.34  765.30 ^ u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B/Y (AO21x1_ASAP7_75t_R)\n     1                   u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y (net)\n          0.01  765.31 ^ u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/D (DFFHQx4_ASAP7_75t_R)\n                765.31   data arrival time\n\n        500.00  500.00   clock clk (rise edge)\n        275.67  775.67   clock network delay (propagated)\n          0.00  775.67   clock reconvergence pessimism\n                775.67 ^ u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/CLK (DFFHQx4_ASAP7_75t_R)\n         -8.51  767.16   library setup time\n                767.16   data required time\n---------------------------------------------------------------\n                767.16   data required time\n               -765.31   data arrival time\n---------------------------------------------------------------\n                  1.85   slack (MET)",
+    "start": "u_fabric/u_hub/s_rready_AOI22x1_ASAP7_75t_R_B1_Y_DFFASRHQNx1_ASAP7_75t_R_D"
+  },
+  "detail_route": false,
+  "die_um": null,
+  "example": "acc16",
+  "fmax_mhz": 2007.4,
+  "keep_hier": true,
+  "latency_cycles": {
+    "fw -> cluster0": 10,
+    "fw -> cluster1": 10,
+    "fw -> cluster2": 10,
+    "fw -> cluster3": 10,
+    "fw -> sys": 10
+  },
+  "max_fanout": 16,
+  "max_read_cycles": 10,
+  "met": true,
+  "period_ps": 500,
+  "plan": {
+    "area_est_um2": 568.6,
+    "fanin": 5,
+    "hops": {
+      "cluster0": 0,
+      "cluster1": 0,
+      "cluster2": 0,
+      "cluster3": 0,
+      "sys": 0
+    },
+    "levels": 1
+  },
+  "pnr_s": 52.7,
+  "reg2reg": {
+    "achieved_period_ps": 498.15,
+    "end": "u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D",
+    "endpoints_listed": 0,
+    "fmax_mhz": 2007.4,
+    "met": true,
+    "note": "reg->reg only, same post-global-route parasitics as the all-paths numbers; TNS summed over endpoints listed (cap 20000)",
+    "report": "Startpoint: u_fabric/u_hub/s_rready_AOI22x1_ASAP7_75t_R_B1_Y_DFFASRHQNx1_ASAP7_75t_R_D\n            (rising edge-triggered flip-flop clocked by clk)\nEndpoint: u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D\n          (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\nFanout   Delay    Time   Description\n---------------------------------------------------------------\n          0.00    0.00   clock clk (rise edge)\n        275.05  275.05   clock network delay (propagated)\n          0.00  275.05 ^ u_fabric/u_hub/s_rready_AOI22x1_ASAP7_75t_R_B1_Y_DFFASRHQNx1_ASAP7_75t_R_D/CLK (DFFASRHQNx1_ASAP7_75t_R)\n         62.64  337.69 ^ u_fabric/u_hub/s_rready_AOI22x1_ASAP7_75t_R_B1_Y_DFFASRHQNx1_ASAP7_75t_R_D/QN (DFFASRHQNx1_ASAP7_75t_R)\n     1                   b_arready (net)\n          0.08  337.77 ^ rebuffer1178/A (BUFx6f_ASAP7_75t_R)\n         25.59  363.37 ^ rebuffer1178/Y (BUFx6f_ASAP7_75t_R)\n    13                   net1178 (net)\n          7.26  370.63 ^ repeater724/A (BUFx10_ASAP7_75t_R)\n         32.30  402.93 ^ repeater724/Y (BUFx10_ASAP7_75t_R)\n    15                   net724 (net)\n          6.94  409.87 ^ repeater723/A (BUFx12f_ASAP7_75t_R)\n         26.22  436.09 ^ repeater723/Y (BUFx12f_ASAP7_75t_R)\n    15                   net723 (net)\n          5.29  441.39 ^ u_fabric/u_hub/s_rready_AND3x1_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_Y/A (INVx11_ASAP7_75t_R)\n         11.89  453.28 v u_fabric/u_hub/s_rready_AND3x1_ASAP7_75t_R_B_A_INVx1_ASAP7_75t_R_Y/Y (INVx11_ASAP7_75t_R)\n    10                   u_fabric/u_hub/s_rready_AND3x1_ASAP7_75t_R_B_A (net)\n          0.54  453.82 v repeater481/A (BUFx10_ASAP7_75t_R)\n         28.80  482.62 v repeater481/Y (BUFx10_ASAP7_75t_R)\n    15                   net481 (net)\n          3.03  485.65 v repeater480/A (BUFx12f_ASAP7_75t_R)\n         23.34  508.99 v repeater480/Y (BUFx12f_ASAP7_75t_R)\n    15                   net480 (net)\n         13.20  522.19 v u_fabric/u_hub/s_rvalid_OA211x2_ASAP7_75t_R_Y/C (OA211x2_ASAP7_75t_R)\n         59.78  581.97 v u_fabric/u_hub/s_rvalid_OA211x2_ASAP7_75t_R_Y/Y (OA211x2_ASAP7_75t_R)\n     2                   b_rvalid (net)\n          0.04  582.00 v repeater258/A (BUFx12f_ASAP7_75t_R)\n         28.52  610.52 v repeater258/Y (BUFx12f_ASAP7_75t_R)\n    13                   net258 (net)\n          1.91  612.43 v u_bnd/g_reg.u_r/in_valid_NAND2x1_ASAP7_75t_R_A/A (NAND2x2_ASAP7_75t_R)\n         23.12  635.55 ^ u_bnd/g_reg.u_r/in_valid_NAND2x1_ASAP7_75t_R_A/Y (NAND2x2_ASAP7_75t_R)\n     2                   u_bnd/g_reg.u_r/in_valid_NAND2x1_ASAP7_75t_R_A_Y (net)\n          0.39  635.93 ^ repeater212/A (BUFx16f_ASAP7_75t_R)\n         26.99  662.93 ^ repeater212/Y (BUFx16f_ASAP7_75t_R)\n    13                   net212 (net)\n          1.58  664.51 ^ repeater210/A (BUFx16f_ASAP7_75t_R)\n         22.45  686.96 ^ repeater210/Y (BUFx16f_ASAP7_75t_R)\n    15                   net210 (net)\n         42.81  729.76 ^ u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B/A2 (AO21x1_ASAP7_75t_R)\n         35.54  765.30 ^ u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B/Y (AO21x1_ASAP7_75t_R)\n     1                   u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y (net)\n          0.01  765.31 ^ u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/D (DFFHQx4_ASAP7_75t_R)\n                765.31   data arrival time\n\n        500.00  500.00   clock clk (rise edge)\n        275.67  775.67   clock network delay (propagated)\n          0.00  775.67   clock reconvergence pessimism\n                775.67 ^ u_bnd/g_reg.u_r/in_data_AND3x1_ASAP7_75t_R_A_24_Y_AO21x1_ASAP7_75t_R_B_Y_DFFHQx4_ASAP7_75t_R_D/CLK (DFFHQx4_ASAP7_75t_R)\n         -8.51  767.16   library setup time\n                767.16   data required time\n---------------------------------------------------------------\n                767.16   data required time\n               -765.31   data arrival time\n---------------------------------------------------------------\n                  1.85   slack (MET)",
+    "start": "u_fabric/u_hub/s_rready_AOI22x1_ASAP7_75t_R_B1_Y_DFFASRHQNx1_ASAP7_75t_R_D",
+    "tns_ps": null,
+    "violating_endpoints": null,
+    "wns_ps": 0.0,
+    "worst_slack_ps": 1.85
+  },
+  "reg2reg_ideal_clock": {
+    "achieved_period_ps": 497.53,
+    "fmax_mhz": 2009.9,
+    "met": true,
+    "note": "same placement/parasitics, clock treated as ideal (no CTS skew/latency)",
+    "worst_slack_ps": 2.47
+  },
+  "rtl_hash": "3484ba58617997a6",
+  "synth_area_um2": 3991.11462,
+  "synth_cells": 24588,
+  "synth_s": 1.5,
+  "target_util": 0.5,
+  "tns_ps": 0.0,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc16_synth_top",
+  "utilization_pct": 55,
+  "variant": "asic2",
+  "wall_s": 54.3,
+  "wns_ps": 0.0,
+  "worst_slack_ps": 1.85
+}

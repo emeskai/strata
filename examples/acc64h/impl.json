@@ -1,0 +1,69 @@
+{
+  "device": "85k",
+  "package": "CABGA381",
+  "note": "Implementation-only floorplan: each cluster's bridge and leaves in its own die region (fractions of the grid), 2 rows x 4 columns. The frozen model does not see this. router2: the default router1 had not converged after 20 min on the smoke run (amendment 1). -noflatten: with flattening, cell names of 3 of 8 clusters did not carry their hierarchy, so the floorplan constrained only ~120 cells for them (amendment 2).",
+  "floorplan": {
+    "regions": {
+      "r_cluster0": [
+        0.02,
+        0.03,
+        0.22,
+        0.43
+      ],
+      "r_cluster1": [
+        0.27,
+        0.03,
+        0.47,
+        0.43
+      ],
+      "r_cluster2": [
+        0.53,
+        0.03,
+        0.73,
+        0.43
+      ],
+      "r_cluster3": [
+        0.78,
+        0.03,
+        0.98,
+        0.43
+      ],
+      "r_cluster4": [
+        0.02,
+        0.57,
+        0.22,
+        0.97
+      ],
+      "r_cluster5": [
+        0.27,
+        0.57,
+        0.47,
+        0.97
+      ],
+      "r_cluster6": [
+        0.53,
+        0.57,
+        0.73,
+        0.97
+      ],
+      "r_cluster7": [
+        0.78,
+        0.57,
+        0.98,
+        0.97
+      ]
+    },
+    "assign": {
+      "u_fabric.u_grp_cluster0.": "r_cluster0",
+      "u_fabric.u_grp_cluster1.": "r_cluster1",
+      "u_fabric.u_grp_cluster2.": "r_cluster2",
+      "u_fabric.u_grp_cluster3.": "r_cluster3",
+      "u_fabric.u_grp_cluster4.": "r_cluster4",
+      "u_fabric.u_grp_cluster5.": "r_cluster5",
+      "u_fabric.u_grp_cluster6.": "r_cluster6",
+      "u_fabric.u_grp_cluster7.": "r_cluster7"
+    }
+  },
+  "router": "router2",
+  "synth_flags": "-noflatten"
+}

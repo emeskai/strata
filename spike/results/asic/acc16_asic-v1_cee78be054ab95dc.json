@@ -1,0 +1,62 @@
+{
+  "achieved_period_ps": 569.3,
+  "cell_area_um2": 4854.0,
+  "compile_cuts": {
+    "fanin": 4,
+    "link.cluster0": 1,
+    "link.cluster1": 1,
+    "link.cluster2": 2,
+    "link.cluster3": 2,
+    "link.sys": 0,
+    "tree_levels": 2
+  },
+  "corner": "TT, RVT, NLDM (asap7sc7p5t, 0.7 V, 25 C)",
+  "critical_path": {
+    "cells": 19,
+    "end": "_49025_",
+    "report": "Startpoint: _45367_ (rising edge-triggered flip-flop clocked by clk)\nEndpoint: _49025_ (rising edge-triggered flip-flop clocked by clk)\nPath Group: clk\nPath Type: max\n\n  Delay    Time   Description\n---------------------------------------------------------\n   0.00    0.00   clock clk (rise edge)\n 280.96  280.96   clock network delay (propagated)\n   0.00  280.96 ^ _45367_/CLK (DFFHQx4_ASAP7_75t_R)\n  70.24  351.20 v _45367_/Q (DFFHQx4_ASAP7_75t_R)\n  39.42  390.62 v _36842_/Y (OR4x1_ASAP7_75t_R)\n  76.40  467.03 v _36843_/Y (OR5x2_ASAP7_75t_R)\n  27.58  494.60 ^ _36844_/Y (NOR2x2_ASAP7_75t_R)\n  15.60  510.20 v _36989_/Y (NAND2x2_ASAP7_75t_R)\n  58.74  568.94 v _37053_/Y (OR3x4_ASAP7_75t_R)\n  35.21  604.16 v repeater28/Y (BUFx24_ASAP7_75t_R)\n  30.60  634.75 v repeater27/Y (BUFx24_ASAP7_75t_R)\n  36.01  670.77 v repeater26/Y (BUFx24_ASAP7_75t_R)\n  21.12  691.88 v split382/Y (BUFx12f_ASAP7_75t_R)\n  21.43  713.31 v split355/Y (BUFx12f_ASAP7_75t_R)\n  19.75  733.07 v split387/Y (BUFx12f_ASAP7_75t_R)\n  34.60  767.67 v _27842_/Y (OA222x2_ASAP7_75t_R)\n  37.48  805.15 v _27843_/Y (OA211x2_ASAP7_75t_R)\n  10.01  815.16 ^ _27844_/Y (INVx1_ASAP7_75t_R)\n  21.42  836.59 ^ _27846_/Y (OA21x2_ASAP7_75t_R)\n   0.04  836.63 ^ _49025_/D (DFFHQx4_ASAP7_75t_R)\n         836.63   data arrival time\n\n 500.00  500.00   clock clk (rise edge)\n 276.23  776.23   clock network delay (propagated)\n   0.00  776.23   clock reconvergence pessimism\n         776.23 ^ _49025_/CLK (DFFHQx4_ASAP7_75t_R)\n  -8.91  767.32   library setup time\n         767.32   data required time\n---------------------------------------------------------\n         767.32   data required time\n        -836.63   data arrival time\n---------------------------------------------------------\n         -69.30   slack (VIOLATED)",
+    "start": "_45367_"
+  },
+  "detail_route": false,
+  "example": "acc16",
+  "fmax_mhz": 1756.5,
+  "latency_cycles": {
+    "fw -> cluster0": 13,
+    "fw -> cluster1": 13,
+    "fw -> cluster2": 15,
+    "fw -> cluster3": 15,
+    "fw -> sys": 11
+  },
+  "max_read_cycles": 15,
+  "met": false,
+  "period_ps": 500,
+  "plan": {
+    "area_est_um2": 1813.9,
+    "fanin": 4,
+    "hops": {
+      "cluster0": 1,
+      "cluster1": 1,
+      "cluster2": 2,
+      "cluster3": 2,
+      "sys": 0
+    },
+    "levels": 2
+  },
+  "pnr_s": 54.8,
+  "rtl_hash": "cee78be054ab95dc",
+  "synth_area_um2": 4574.4021,
+  "synth_cells": 28157,
+  "synth_s": 11.0,
+  "target_util": 0.5,
+  "tns_ps": -86221.43,
+  "tools": {
+    "openroad": "f12e2f474102bfb875eeee57fb610d7d7de17770",
+    "yosys": "Yosys 0.71+140 (git sha1 0aea618d4, Release, Clang /usr/bin/clang++ 21.1.8)"
+  },
+  "top": "acc16_synth_top",
+  "utilization_pct": 53,
+  "variant": "asic-v1",
+  "wall_s": 65.9,
+  "wns_ps": -69.3,
+  "worst_slack_ps": -69.3
+}

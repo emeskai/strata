@@ -1,0 +1,10 @@
+// Generic accelerator tile control block (written from scratch for fabric-compiler examples).
+addrmap tile {
+    desc = "Compute tile: control, status, and two work-descriptor registers.";
+    default regwidth = 32;
+    reg { field { sw = rw; hw = r; } EN[0:0] = 0; field { sw = rw; hw = r; } MODE[3:1] = 0; field { sw = rw; hw = r; } PRIO[7:4] = 4'h8; } CTRL @ 0x0;
+    reg { field { sw = r; hw = w; } BUSY[0:0] = 0; field { sw = r; hw = w; } ERR[1:1] = 0; field { sw = r; hw = w; } ID[15:8] = 0; } STATUS @ 0x4;
+    reg { field { sw = rw; hw = r; } PTR[31:0] = 0; } DESC[2] @ 0x8 += 0x4;
+    reg { field { sw = rw; hw = r; desc = "Interrupt enable."; } IE[3:0] = 0; } IRQ_EN @ 0x10;
+    reg { field { sw = rw; hw = r; desc = "Scratch."; } V[31:0] = 32'h5A5A_0000; } SCRATCH @ 0x14;
+};

@@ -1,0 +1,49 @@
+digraph soc9 {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=11];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#eef2ff"];
+  edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_masters { label="masters"; style=rounded;
+    m_cpu [label="cpu\naxi4-lite OT 4\nview base 0x0", fillcolor="#e0f2fe"];
+    m_dbg [label="dbg\napb4 OT 1\nview base 0x0", fillcolor="#e0f2fe"];
+  }
+  fabric [label="fabric core\n1000 MHz round_robin\norder FIFO 8", shape=box3d, fillcolor="#fef3c7"];
+  subgraph cluster_pd_aon { label="aon (always-on)"; style="rounded";
+    b_tile_ctrl [label="tile_ctrl[0..3]\n0x200000 stride 0x1000\nclk core", shape=box3d];
+    b_tile_dma [label="tile_dma[0..3]\n0x200100 stride 0x1000\nclk core", shape=box3d];
+    b_cfg [label="cfg\n0x300000\nclk core"];
+    b_sec [label="sec\n0x300100\nclk core"];
+  }
+  subgraph cluster_pd_psub { label="psub (switchable, iso=error)"; style="dashed";
+    b_sub_ctrl [label="sub_ctrl\n0x100000\nclk slow"];
+    b_sub_dma [label="sub_dma\n0x100100\nclk slow"];
+  }
+  m_cpu -> fabric;
+  m_dbg -> fabric;
+  s_top_split [label="top_split\nsplitter depth 1\n[0x100000, 0x300200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_sub [label="sub\nsplitter depth 2\n[0x100000, 0x100200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_tile_0 [label="tile_0\nsplitter depth 2\n[0x200000, 0x200200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_tile_1 [label="tile_1\nsplitter depth 2\n[0x201000, 0x201200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_tile_2 [label="tile_2\nsplitter depth 2\n[0x202000, 0x202200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_tile_3 [label="tile_3\nsplitter depth 2\n[0x203000, 0x203200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  s_misc [label="misc\nsplitter depth 2\n[0x300000, 0x300200)\nfc pipe 1", shape=trapezium, fillcolor="#dcfce7"];
+  fabric -> s_top_split;
+  s_top_split -> s_sub [label="0x100000"];
+  s_top_split -> s_tile_0 [label="0x200000"];
+  s_top_split -> s_tile_1 [label="0x201000"];
+  s_top_split -> s_tile_2 [label="0x202000"];
+  s_top_split -> s_tile_3 [label="0x203000"];
+  s_top_split -> s_misc [label="0x300000"];
+  s_sub -> b_sub_ctrl [label="0x100000"];
+  s_sub -> b_sub_dma [label="0x100100"];
+  s_tile_0 -> b_tile_ctrl [label="0x200000"];
+  s_tile_0 -> b_tile_dma [label="0x200100"];
+  s_tile_1 -> b_tile_ctrl [label="0x201000"];
+  s_tile_1 -> b_tile_dma [label="0x201100"];
+  s_tile_2 -> b_tile_ctrl [label="0x202000"];
+  s_tile_2 -> b_tile_dma [label="0x202100"];
+  s_tile_3 -> b_tile_ctrl [label="0x203000"];
+  s_tile_3 -> b_tile_dma [label="0x203100"];
+  s_misc -> b_cfg [label="0x300000"];
+  s_misc -> b_sec [label="0x300100"];
+}

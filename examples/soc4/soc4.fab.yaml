@@ -1,0 +1,57 @@
+# Generic Phase 2 example (written from scratch): 3 masters, 2 async clocks, 2 switchable power domains.
+chip: soc4
+fabric_clock: core
+arbitration: round_robin
+# Flat core on purpose: the model puts flat decode ~5 ps over the 425 ps usable budget (FC403 warning), and the
+# grouped core (hierarchy: grouped) would add 2 decode + 2-per-level tree cycles to every access. See PHASE6_RESULTS.md.
+hierarchy: flat
+leaf_bus: apb4
+clocks:
+  core:   {freq: 2000MHz, reset: active_low, group: core}
+  periph: {freq: 500MHz,  reset: active_low, group: periph}
+power_domains:
+  pd_dsp: {switchable: true, isolation: {mode: error}, retention: [], wake: [host], no_wake_shadow: true}
+  pd_aux: {switchable: true, isolation: {mode: value, value: 0xDEADBEEF}, clock_gate: true, retention: [cfg], wake: [mcu]}
+masters:
+  - name: host
+    bus: axi4-lite
+    ot_depth: 4
+    priority: 2
+    view:
+      access:
+        ctrl: {perm: RW, regions: [{offset: 0x20, size: 0x20, perm: RO}]}
+        dma: RW
+        uart: RW
+        dsp: RW
+        aux: RW
+        secure: RO
+        tile: RW
+  - name: mcu
+    bus: axi4-lite
+    ot_depth: 2
+    priority: 1
+    view:
+      base_offset: 0x10000
+      access: {ctrl: RW, dma: RW, uart: RW, dsp: WO, tile: RW}
+  - name: debug
+    bus: apb4
+    ot_depth: 1
+    priority: 3
+    view:
+      access: {ctrl: RW, dma: RW, uart: RW, dsp: RW, aux: RW, secure: RW, tile: RW}
+blocks:
+  - {name: ctrl,   base: 0x0000, regs: 16}
+  - {name: dma,    base: 0x1000, regs: 8}
+  - {name: uart,   base: 0x2000, regs: 4, clock: periph}
+  - {name: dsp,    base: 0x3000, regs: 8, clock: periph, power_domain: pd_dsp}
+  - {name: aux,    base: 0x4000, regs: 4, power_domain: pd_aux}
+  - {name: secure, base: 0x5000, regs: 4, frozen: true}
+  - {name: tile,   base: 0x8000, regs: 4, count: 4, stride: 0x100}
+variants:
+  lite:
+    description: no DSP, DMA moved, 2 tiles
+    disable: [dsp]
+    blocks: {dma: {base: 0x1800}, tile: {count: 2}}
+  bad_secure_move:
+    description: tries to move a frozen block (rejected without --allow-override)
+    blocks: {secure: {base: 0x6000}}
