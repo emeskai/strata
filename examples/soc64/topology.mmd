@@ -1,11 +1,11 @@
 flowchart LR
   subgraph masters["masters"]
     m_cpu["cpu<br/>axi4-lite OT 8"]
-    m_dma["dma<br/>axi4-lite OT 4"]
+    m_dma["dma<br/>axi4-lite OT 6"]
     m_mcu["mcu<br/>axi4-lite OT 2"]
     m_debug["debug<br/>apb4 OT 1"]
   end
-  fabric[["fabric core<br/>2000 MHz round_robin<br/>order FIFO 16"]]
+  fabric[["fabric core<br/>2000 MHz round_robin<br/>order FIFO 32"]]
   subgraph pd_aon["aon always-on"]
     b_sysctrl["sysctrl<br/>0x0<br/>clk core<br/>frozen"]
     b_uart["uart<br/>0x1000<br/>clk periph"]

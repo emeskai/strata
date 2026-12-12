@@ -23,12 +23,42 @@ Core capabilities:
 - **Offline HTML viewer.** One HTML file shows the topology, address maps, performance and power domains. It needs no network.
 - **CLI and MCP server.** Every command prints JSON. Agents can use the same commands through the Model Context Protocol (MCP).
 
+## Two Generators
+
+Strata has two generators. They use different specs. Their results are not the same.
+
+| | SoC multi-master generator | Phase 0 single-master generator |
+|---|---|---|
+| Command | `fabric soc compile` | `fabric compile` |
+| Role | The main generator. | An earlier generator for one master and one clock. |
+| Features | Multiple masters, CDC, power isolation, partitions, timeouts, security, firewall. | A pipelined register tree for a tile array. |
+| Examples | `soc4` to `soc9`, `soc16g`, `soc64`. | `acc16`, `acc64h`. |
+
+**SoC multi-master generator.**
+The grouped `soc16g` core reaches 1041 MHz on all paths and 1370 MHz register to register.
+These numbers come from OpenROAD on ASAP7 after global routing.
+`soc16g` does not meet 2 GHz.
+OpenROAD has not run on the Phase 7, 8 and 9 modules yet. These are security, CDC, isolation, partitions and timeouts.
+
+**Phase 0 single-master generator.**
+The 2 GHz results come from this generator only.
+The target is 2 GHz (500 ps) on the ASAP7 TT corner.
+The checks cover register-to-register paths only. They use global-route parasitics.
+Detailed routing failed in the OpenROAD build that we used.
+
+- `acc16` meets the target with +3.45 ps of slack.
+- `acc64h` misses the target by 11.35 ps (1955.6 MHz).
+
+See [docs/history/ASIC_2GHZ_RESULTS.md](docs/history/ASIC_2GHZ_RESULTS.md) for the conditions.
+
 ## Quick Start
 
-1. Install the Python dependencies.
+1. Create a virtual environment and install Strata.
 
-       python3 -m venv --system-site-packages .venv
-       .venv/bin/pip install jsonschema pytest pyyaml systemrdl-compiler
+       python3 -m venv .venv
+       .venv/bin/pip install -e ".[dev,rdl]"
+
+   The core needs only `pyyaml` and `jsonschema`. The `rdl` extra adds `systemrdl-compiler`. The `dev` extra adds `pytest`.
 
 2. Build a fabric and open the viewer.
 
@@ -38,11 +68,17 @@ Core capabilities:
 
 3. Run the test suite.
 
-       .venv/bin/python -m pytest -q
+       .venv/bin/python -m pytest -q -rs
 
-The `--lint` option and the simulation tests need the OSS CAD Suite (Verilator and Icarus Verilog).
-Set `FC_EDA_BIN` to its `bin` folder. The default is `/workspace/eda/oss-cad-suite/bin`.
+External tools are optional. Strata finds them in this order:
+
+1. An environment variable for the tool, for example `FC_YOSYS`.
+2. The folders in `FC_EDA_BIN`. Separate several folders with `:`.
+3. The `PATH`.
+
+Without Verilator, `--lint` reports `"skipped": true` and Strata still succeeds.
 The viewer and the MCP server need no third-party packages.
+The MCP server writes only below `FC_MCP_ROOT`. The default is the current folder.
 
 ## Offline Viewer Preview
 
@@ -108,15 +144,15 @@ The keys are in [docs/PHASE8_SPEC_KEYS.md](docs/PHASE8_SPEC_KEYS.md) and [docs/P
 | [soc4](examples/soc4) | A 4-block baseline SoC. It also shows SystemRDL import. |
 | [soc5](examples/soc5) | External registers, coalescing memory windows and a composite `pe[*]` array. |
 | [soc6](examples/soc6) | An ID ROM, an interrupt aggregator, a PMU, performance monitors and a Q-Channel. |
-| [soc16g](examples/soc16g) | A 16-block grouped hierarchy. It is the 2 GHz OpenROAD test case. |
+| [soc16g](examples/soc16g) | A 16-block grouped hierarchy. It reached 1041 MHz (1370 MHz register to register) in OpenROAD on ASAP7. |
 | [soc64](examples/soc64) | A 64-block full chip with SystemRDL blocks and a viewer preview. |
 | [soc7a](examples/soc7a) | Security and firewall, leaf timeouts, fault capture and broadcast windows. |
 | [soc7b](examples/soc7b) | Strict write ordering, a fence register, 3-FF CDC, a ratio bridge and DFT hooks. |
 | [soc7c](examples/soc7c) | Soft reset with drain, warm-sticky fields, SECDED memories and dual-port memories. |
 | [soc8](examples/soc8) | Six blocks behind three hierarchies, with one standalone splitter per partition. |
 | [soc9](examples/soc9) | Partition CDC, power isolation and timeout, stamp-once tiles, security and strict ordering. |
-| [acc16](examples/acc16) | A 16-tile accelerator spec with an ASAP7 floorplan. |
-| [acc64h](examples/acc64h) | A 64-tile accelerator spec with an ASAP7 floorplan. |
+| [acc16](examples/acc16) | A 16-tile accelerator spec for the Phase 0 generator, with an ASAP7 floorplan. It meets 2 GHz register to register. |
+| [acc64h](examples/acc64h) | A 64-tile accelerator spec for the Phase 0 generator, with an ASAP7 floorplan. It misses 2 GHz by 11.35 ps. |
 
 ## Architecture and Generated Outputs
 
@@ -144,28 +180,56 @@ To start the MCP server, run `bin/fabric mcp`. Agents can read [docs/AGENT_SKILL
 
 ## Verification and Status
 
-- **Tests.** The suite has 424 pytest tests. All of them pass.
+See [STATUS.md](STATUS.md) for the current state in one page.
+
+- **Tests.** The suite has 455 pytest tests. All of them pass when every tool is installed.
+- **Clean machine.** Tests skip when a tool is missing. A run with no EDA tools gives 304 passed and 151 skipped. It gives 0 failures.
 - **Lint.** Verilator `-Wall` gives 0 warnings on every example fabric. It also gives 0 warnings on each splitter module alone.
 - **Simulation.** Icarus Verilog runs a testbench for each example. The `soc9` testbench passes 47 of 47 checks.
 - **Compatibility.** A new phase must not change the output of older specs. Tests compare the SHA-256 hash of every generated file.
-- **ASIC timing.** OpenROAD runs on the ASAP7 7 nm library.
-  - `acc16` meets 2 GHz register-to-register timing with +3.45 ps of slack.
-  - `acc64h` does not meet 2 GHz yet. Its best result is -11.35 ps (1955.6 MHz).
-  - The grouped `soc16g` core reaches 1041 MHz on all paths after global routing (1370 MHz register to register). It does not meet 2 GHz.
-  - OpenROAD has not run on the Phase 7, 8 or 9 modules yet.
+- **CDC constraints.** A test synthesizes `soc4` with Yosys. OpenSTA then checks that every cell pattern in the generated SDC matches real flops.
+- **Continuous integration.** GitHub Actions runs the tests on Python 3.11 and 3.13. A second job runs Verilator and Icarus Verilog.
 
-Each phase has a results file. Most phases also have a spec-key file.
+Some tests need external tools. A test skips when its tool is missing.
 
-| Phase | Results | Spec keys |
+| Tool | What needs it |
+|---|---|
+| `verilator` | Lint tests and the `--lint` option. |
+| `iverilog` and `vvp` | All RTL simulation tests. |
+| `systemrdl-compiler` | SystemRDL import tests. Also the `soc4_rdl` and `soc64` examples. |
+| `yosys`, `sta` and the ASAP7 liberty files (`FC_ASAP7_LIB`) | The SDC cell-binding test. |
+| Headless Chrome | The viewer self-test. |
+| `gcc` | The C header test. |
+
+### Lint Waivers
+
+The tests run Verilator with `-Wall`. They turn off three warning classes for the whole run:
+
+- `DECLFILENAME`: the file name does not match the module name. The generated files hold several modules.
+- `UNUSEDSIGNAL`: a signal is not used. Some library ports are optional.
+- `UNUSEDPARAM`: a parameter is not used.
+
+The Phase 0 `--lint` option also turns off `PINCONNECTEMPTY`.
+The library has no file-wide waiver. The old `MULTIDRIVEN` waiver in `fc_soc_lib.sv` was not needed, so we removed it.
+Two narrow waivers remain in `fc_soc_lib.sv`: `LATCH` around the clock-gate latch in `fc_icg`, and `WIDTHTRUNC` around the round-robin index in the arbiter.
+
+### Phase Reports
+
+The old phase reports are lab notebooks. They are in [docs/history/](docs/history/).
+They name branches and commits from before the public release. Those names do not exist in this repository.
+The spec-key files are still current.
+
+| Phase | Report | Spec keys |
 |---|---|---|
-| 0 and 1 | [SPIKE_RESULTS.md](SPIKE_RESULTS.md), [SPIKE_RESULTS_v2.md](SPIKE_RESULTS_v2.md), [ASIC_2GHZ_RESULTS.md](ASIC_2GHZ_RESULTS.md) | |
-| 2 to 5B | [PHASE2](PHASE2_RESULTS.md), [PHASE3](PHASE3_RESULTS.md), [PHASE4](PHASE4_RESULTS.md), [PHASE5A](PHASE5A_RESULTS.md), [PHASE5B](PHASE5B_RESULTS.md) | |
-| 6 | [PHASE6_RESULTS.md](PHASE6_RESULTS.md) | [PHASE6_SPEC_KEYS.md](docs/PHASE6_SPEC_KEYS.md) |
-| 7A | [PHASE7A_RESULTS.md](PHASE7A_RESULTS.md) | [PHASE7A_SPEC_KEYS.md](docs/PHASE7A_SPEC_KEYS.md) |
-| 7B | [PHASE7B_RESULTS.md](PHASE7B_RESULTS.md) | [PHASE7B_SPEC_KEYS.md](docs/PHASE7B_SPEC_KEYS.md) |
-| 7C | [PHASE7C_RESULTS.md](PHASE7C_RESULTS.md) | [PHASE7C_SPEC_KEYS.md](docs/PHASE7C_SPEC_KEYS.md) |
-| 8 | [PHASE8_RESULTS.md](PHASE8_RESULTS.md) | [PHASE8_SPEC_KEYS.md](docs/PHASE8_SPEC_KEYS.md) |
-| 9 | [PHASE9_RESULTS.md](PHASE9_RESULTS.md) | [PHASE9_SPEC_KEYS.md](docs/PHASE9_SPEC_KEYS.md) |
+| 0 and 1 | [SPIKE_RESULTS.md](docs/history/SPIKE_RESULTS.md), [SPIKE_RESULTS_v2.md](docs/history/SPIKE_RESULTS_v2.md), [ASIC_2GHZ_RESULTS.md](docs/history/ASIC_2GHZ_RESULTS.md) | |
+| 2 to 5B | [PHASE2](docs/history/PHASE2_RESULTS.md), [PHASE3](docs/history/PHASE3_RESULTS.md), [PHASE4](docs/history/PHASE4_RESULTS.md), [PHASE5A](docs/history/PHASE5A_RESULTS.md), [PHASE5B](docs/history/PHASE5B_RESULTS.md) | |
+| 6 | [PHASE6_RESULTS.md](docs/history/PHASE6_RESULTS.md) | [PHASE6_SPEC_KEYS.md](docs/PHASE6_SPEC_KEYS.md) |
+| 7A | [PHASE7A_RESULTS.md](docs/history/PHASE7A_RESULTS.md) | [PHASE7A_SPEC_KEYS.md](docs/PHASE7A_SPEC_KEYS.md) |
+| 7B | [PHASE7B_RESULTS.md](docs/history/PHASE7B_RESULTS.md) | [PHASE7B_SPEC_KEYS.md](docs/PHASE7B_SPEC_KEYS.md) |
+| 7C | [PHASE7C_RESULTS.md](docs/history/PHASE7C_RESULTS.md) | [PHASE7C_SPEC_KEYS.md](docs/PHASE7C_SPEC_KEYS.md) |
+| 8 | [PHASE8_RESULTS.md](docs/history/PHASE8_RESULTS.md) | [PHASE8_SPEC_KEYS.md](docs/PHASE8_SPEC_KEYS.md) |
+| 9 | [PHASE9_RESULTS.md](docs/history/PHASE9_RESULTS.md) | [PHASE9_SPEC_KEYS.md](docs/PHASE9_SPEC_KEYS.md) |
+| Review fixes | [WAVE1](docs/WAVE1_REVIEW_FIXES.md), [WAVE2](docs/WAVE2_REVIEW_FIXES.md) | |
 
 Known limits:
 

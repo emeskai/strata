@@ -8,6 +8,8 @@ import time
 from pathlib import Path
 
 import pytest
+
+from fabric_compiler.cli import _eda
 import yaml
 
 from fabric_compiler import soc
@@ -17,16 +19,10 @@ from fabric_compiler.cli import main
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "fabric_compiler/rtl_lib"
 SIM = ROOT / "tests/sim"
-EDA = Path("/workspace/eda/oss-cad-suite/bin")
 COAL = [str(LIB / "fc_soc_lib.sv"), str(LIB / "fc_asic_lib.sv"), str(LIB / "fc_p5_lib.sv")]
 LINT = ["--lint-only", "-Wall", "-Wno-DECLFILENAME", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM"]
 SOC16G = ROOT / "examples/soc16g/soc16g.fab.yaml"
 SOC64 = ROOT / "examples/soc64/soc64.fab.yaml"
-
-
-def _eda(n):
-    p = EDA / n
-    return str(p) if p.exists() else None
 
 
 def _need(*tools):

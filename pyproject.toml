@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strata-fabric"
+version = "0.1.0"
+description = "Strata: constraint-driven compiler for the SoC register and control fabric"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["pyyaml", "jsonschema"]
+
+[project.optional-dependencies]
+rdl = ["systemrdl-compiler"]
+dev = ["pytest"]
+
+[project.scripts]
+fabric = "fabric_compiler.cli:main"
+
+[project.urls]
+Repository = "https://github.com/emeskai/strata"
+
+[tool.setuptools]
+packages = ["fabric_compiler", "fabric_compiler.backends"]
+
+[tool.setuptools.package-data]
+fabric_compiler = ["*.json", "*.html", "rtl_lib/*.sv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

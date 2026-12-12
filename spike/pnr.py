@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-EDA = os.environ.get("FC_EDA_BIN", "/workspace/eda/oss-cad-suite/bin")
+EDA = os.environ.get("FC_EDA_BIN", "")
 
 
 def side(c, cuts, groups):
@@ -102,7 +102,7 @@ def run(out, mhz, seed=1, impl=None, timeout_s=1800):
 
 
 def _run(out, mhz, seed, impl, timeout_s):
-    env = dict(os.environ, PATH=EDA + ":" + os.environ.get("PATH", ""))
+    env = dict(os.environ, PATH=(EDA + ":" if EDA else "") + os.environ.get("PATH", ""))
     rtl = sorted(str(p) for p in (out / "rtl").glob("*.sv"))
     rtl = [p for p in rtl if p.endswith("fc_lib.sv")] + [p for p in rtl if not p.endswith("fc_lib.sv")]
     top = next(p.stem for p in (out / "rtl").glob("*_synth_top.sv"))

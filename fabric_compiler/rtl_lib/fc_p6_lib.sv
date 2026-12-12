@@ -1,4 +1,4 @@
-// fabric-compiler Phase 6 library (hand-written, generic): grouped 2 GHz SoC core.
+// Strata Phase 6 library (hand-written, generic): grouped 2 GHz SoC core.
 // fc_tnode is one node of the <= 4-ary request/response tree that replaces the flat (T+1)-way target fan-out and
 // (T+1):1 response mux of the multi-master core. Every boundary is a flop-direct fc_skid (fc_asic_lib.sv), so no
 // valid, data or ready signal crosses a node combinationally. The request carries its route (PW bits, 2 per

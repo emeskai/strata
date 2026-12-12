@@ -6,6 +6,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
+
+from fabric_compiler.cli import _eda
 import yaml
 
 from fabric_compiler import VERSION
@@ -17,7 +19,6 @@ from fabric_compiler.sizing import DEFAULT_CAL, cut_names, size
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "examples/acc16/acc16.fab.yaml"
-EDA = Path(os.environ.get("FC_EDA_BIN", "/workspace/eda/oss-cad-suite/bin"))
 
 
 def spec_with(tmp_path, mutate):
@@ -167,15 +168,15 @@ def test_cli_json(capsys):
 def _sim(out):
     rtl = sorted((out / "rtl").glob("*.sv"))
     rtl = [p for p in rtl if p.name == "fc_lib.sv"] + [p for p in rtl if p.name != "fc_lib.sv"]
-    subprocess.run([str(EDA / "iverilog"), "-g2012", "-o", str(out / "sim.vvp")] + [str(p) for p in rtl] + [str(p) for p in (out / "tb").glob("*.sv")], check=True)
-    return subprocess.run([str(EDA / "vvp"), "-n", str(out / "sim.vvp")], capture_output=True, text=True, check=True).stdout
+    subprocess.run([_eda("iverilog"), "-g2012", "-o", str(out / "sim.vvp")] + [str(p) for p in rtl] + [str(p) for p in (out / "tb").glob("*.sv")], check=True)
+    return subprocess.run([_eda("vvp"), "-n", str(out / "sim.vvp")], capture_output=True, text=True, check=True).stdout
 
 
 ALL = "constraints.pins={" + ", ".join(f"{k}.{g}: true" for k in ("port_slice", "leaf_rdreg") for g in ("cluster0", "cluster1", "cluster2", "cluster3", "sys")) + ", decode_reg: true}"
 RD = "constraints.pins={" + ", ".join(f"leaf_rdreg.{g}: true" for g in ("cluster0", "cluster1", "cluster2", "cluster3", "sys")) + "}"
 
 
-@pytest.mark.skipif(not (EDA / "iverilog").exists(), reason="iverilog not installed")
+@pytest.mark.skipif(not _eda("iverilog"), reason="iverilog not installed")
 @pytest.mark.parametrize("sets", [[], [ALL], [RD], ["constraints.pins={decode_reg: true, port_slice.cluster1: true, leaf_rdreg.sys: true}"], ["params.N_TILES=4"],
                                   ["params.TILES_PER_CLUSTER=8"]])
 def test_rtl_simulation_matches_model(tmp_path, sets):

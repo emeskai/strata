@@ -1,7 +1,7 @@
 # Phase 7A results: bundle + security, timeouts, atomicity + shadow commit, broadcast + starvation bounds
 
-Branch `feat/phase7a-safety-bundle-broadcast` (off `main` @ `70b7e35`), merged --no-ff into local `main`. Nothing pushed, no
-license file, nothing taken from any private repository. Spec keys: [docs/PHASE7A_SPEC_KEYS.md](docs/PHASE7A_SPEC_KEYS.md).
+Branch `feat/phase7a-safety-bundle-broadcast`, merged --no-ff into local `main`. Nothing pushed, no
+license file, nothing taken from any private repository. Spec keys: [docs/PHASE7A_SPEC_KEYS.md](../PHASE7A_SPEC_KEYS.md).
 Example: `examples/soc7a/soc7a.fab.yaml` (3 masters: AXI cpu with 64-bit address, AxPROT, ID and USER; AXI dma with
 raz_wi; APB dbg, non-secure and unprivileged; 11 blocks + a pe[0..3] composite array + a 100-bit HW/SW memory).
 

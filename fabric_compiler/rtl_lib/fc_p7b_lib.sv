@@ -1,4 +1,4 @@
-// fabric-compiler Phase 7B library (hand-written, generic; no project-specific content).
+// Strata Phase 7B library (hand-written, generic; no project-specific content).
 // fc_wr_order          per-master strict cross-target write ordering gate
 // fc_sync_ratio_bridge synchronous integer-ratio clock bridge (edge-aligned fast/slow clocks, no synchronizers)
 // fc_rst_sync_t        reset synchronizer with a DFT test_mode bypass

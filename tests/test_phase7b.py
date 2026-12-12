@@ -7,6 +7,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
+
+from fabric_compiler.cli import _eda
 import yaml
 
 from fabric_compiler import soc, socperf
@@ -14,15 +16,9 @@ from fabric_compiler import soc, socperf
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "fabric_compiler/rtl_lib"
 SIM = ROOT / "tests/sim"
-EDA = Path("/workspace/eda/oss-cad-suite/bin")
 LINT = ["--lint-only", "-Wall", "-Wno-DECLFILENAME", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM"]
 SOC7B = ROOT / "examples/soc7b/soc7b.fab.yaml"
 PT = ["masters.cpu.ordering=per_target"]
-
-
-def _eda(n):
-    p = EDA / n
-    return str(p) if p.exists() else None
 
 
 def _need(*tools):

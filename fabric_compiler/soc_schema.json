@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "fabric-compiler SoC fabric spec (Phase 3: multi-master, OT, CDC, power, variants, RDL registers, physical sizing, traffic)",
+  "title": "Strata SoC fabric spec (Phase 3: multi-master, OT, CDC, power, variants, RDL registers, physical sizing, traffic)",
   "type": "object",
   "additionalProperties": false,
   "required": [

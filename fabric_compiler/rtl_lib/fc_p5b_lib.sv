@@ -1,4 +1,4 @@
-// fabric-compiler Phase 5B library (hand-written, generic): interrupt aggregation (IRQ-1..4), PMU counters
+// Strata Phase 5B library (hand-written, generic): interrupt aggregation (IRQ-1..4), PMU counters
 // (PMU-1/2), fabric performance monitors (PERF-9) and the ARM Q-channel quiescence controller (PWR-5).
 // The CSR-bearing modules use one simple register port (one request at a time, response one cycle later):
 // rq_* comes from fc_ext_region inside the generated fabric, so permissions, OT, CDC and isolation still apply.

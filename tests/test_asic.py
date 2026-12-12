@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from fabric_compiler.cli import _eda
+
 from fabric_compiler import asic
 from fabric_compiler.cli import build, main
 from fabric_compiler.model import elaborate
@@ -15,23 +17,22 @@ from fabric_compiler.sizing import DEFAULT_CAL, calibrate, cut_names
 ROOT = Path(__file__).resolve().parents[1]
 EX = {n: ROOT / f"examples/{n}/{n}.fab.yaml" for n in ("acc16", "acc64h")}
 FP = {n: ROOT / f"examples/{n}/asic_floorplan.json" for n in ("acc16", "acc64h")}
-EDA = Path(os.environ.get("FC_EDA_BIN", "/workspace/eda/oss-cad-suite/bin"))
 LIB = ROOT / "fabric_compiler/rtl_lib/fc_asic_lib.sv"
 F2G = "constraints.freq.core=2000MHz"
-need_sim = pytest.mark.skipif(not (EDA / "iverilog").exists(), reason="iverilog not installed")
+need_sim = pytest.mark.skipif(not _eda("iverilog"), reason="iverilog not installed")
 
 
 def _sim_dir(out):
     rtl = sorted((out / "rtl").glob("*.sv"))
-    subprocess.run([str(EDA / "iverilog"), "-g2012", "-o", str(out / "sim.vvp")] + [str(p) for p in rtl] + [str(p) for p in (out / "tb").glob("*.sv")], check=True)
-    return subprocess.run([str(EDA / "vvp"), "-n", str(out / "sim.vvp")], capture_output=True, text=True, check=True).stdout
+    subprocess.run([_eda("iverilog"), "-g2012", "-o", str(out / "sim.vvp")] + [str(p) for p in rtl] + [str(p) for p in (out / "tb").glob("*.sv")], check=True)
+    return subprocess.run([_eda("vvp"), "-n", str(out / "sim.vvp")], capture_output=True, text=True, check=True).stdout
 
 
 def _sim_src(tmp_path, src, files=(LIB,)):
     tb = tmp_path / "tb.sv"
     tb.write_text(src)
-    subprocess.run([str(EDA / "iverilog"), "-g2012", "-o", str(tmp_path / "a.vvp")] + [str(f) for f in files] + [str(tb)], check=True)
-    return subprocess.run([str(EDA / "vvp"), "-n", str(tmp_path / "a.vvp")], capture_output=True, text=True, check=True).stdout
+    subprocess.run([_eda("iverilog"), "-g2012", "-o", str(tmp_path / "a.vvp")] + [str(f) for f in files] + [str(tb)], check=True)
+    return subprocess.run([_eda("vvp"), "-n", str(tmp_path / "a.vvp")], capture_output=True, text=True, check=True).stdout
 
 
 @need_sim

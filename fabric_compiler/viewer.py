@@ -188,7 +188,7 @@ def bundle(r, label, compares=(), sweep=None):
         regs[f["name"]] = _regs(b)
     perf = {k: v for k, v in r["perf"].items() if k != "findings"}
     sizing = {k: v for k, v in r["sizing"].items() if k not in ("explain", "findings")}
-    return {"tool": {"name": "fabric-compiler", "version": VERSION}, "label": label, "ir": _slim_ir(M), "families": fams, "registers": regs,
+    return {"tool": {"name": "strata", "version": VERSION}, "label": label, "ir": _slim_ir(M), "families": fams, "registers": regs,
             "reach": reach(M), "perf": perf, "sizing": sizing, "explain": r["explain"],
             "findings": [f.to_dict() for f in r["findings"]], "compares": list(compares), "sweep": sweep}
 

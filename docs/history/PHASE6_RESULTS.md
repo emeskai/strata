@@ -1,6 +1,6 @@
 # Phase 6 results: memory read/write conflict resolution, HW port, grouped 2 GHz SoC core
 
-Branch `feat/phase6-2ghz-soc-and-mem-rw` (off `main` @ `4291666`), merged into local `main`. Nothing pushed. Working name `fabric-compiler`, no license file.
+Branch `feat/phase6-2ghz-soc-and-mem-rw`, merged into local `main`. Nothing pushed. Working name `fabric-compiler`, no license file.
 
 Scope: memory read/write conflict resolution, plus HW/SW memory collisions, priority, and backpressure on either interface. The subsequent constraint audit and Phase 7 packages are **not** part of Phase 6.
 
@@ -43,7 +43,7 @@ The SRAM port (`mem_wr_en`, `mem_rd_en`, addr, wdata, wmask) is registered, and 
 - Not covered (Phase 7 list): entry atomicity for partially written SW entries beyond flush-before-HW, starvation
   bounds (`max_stall_cycles`), SRAM `read_latency` > 1.
 
-Spec keys and semantics: [docs/PHASE6_SPEC_KEYS.md](docs/PHASE6_SPEC_KEYS.md).
+Spec keys and semantics: [docs/PHASE6_SPEC_KEYS.md](../PHASE6_SPEC_KEYS.md).
 
 ## 2. Icarus simulation (exact counts, re-run at wrap-up)
 

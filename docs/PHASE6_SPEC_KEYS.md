@@ -29,7 +29,7 @@ How the SoC core between the master front-ends and the leaf bridges is built.
   head-of-line blocking inside a node (a throughput cost, not a correctness one).
 - **auto**: grouped if the flat core misses the fabric clock in the pre-RTL delay model, otherwise flat.
   soc64 and soc16g come out grouped. soc4 and soc5 also come out grouped by ~5 ps of model margin, so their
-  specs pin `hierarchy: flat` to keep the 7-cycle access latency (see PHASE6_RESULTS.md).
+  specs pin `hierarchy: flat` to keep the 7-cycle access latency (see history/PHASE6_RESULTS.md).
 
 `soc explain` reports the choice and its stages: `hierarchy.mode`, `hierarchy.tree`, `hierarchy.group.<i>`,
 `array.<name>` (index method), `decode.<master>.l1` and `decode.<master>.l2`. FC403 is computed on the grouped

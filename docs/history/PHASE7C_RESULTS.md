@@ -1,7 +1,7 @@
 # Phase 7C results: soft reset + warm-sticky fields, ECC wiring, 1R1W/2RW dual issue, SRAM sleep pins
 
-Branch `feat/phase7c-softreset-sram-wiring` (off `main` @ `60f515a`), merged into local `main` with `--no-ff`. Nothing pushed, no
-remote, no license file, nothing taken from any private repository. Spec keys: [docs/PHASE7C_SPEC_KEYS.md](docs/PHASE7C_SPEC_KEYS.md).
+Branch `feat/phase7c-softreset-sram-wiring`, merged into local `main` with `--no-ff`. Nothing pushed, no
+remote, no license file, nothing taken from any private repository. Spec keys: [docs/PHASE7C_SPEC_KEYS.md](../PHASE7C_SPEC_KEYS.md).
 Example: `examples/soc7c/soc7c.fab.yaml`, a 1 GHz fabric with:
 - an AXI cpu (OT 4) and `dft: true`
 - a `soft_reset` CSR block `sr` (normal fields, a warm-sticky field, a warm-sticky register, an external register) plus `soft_reset_ctrl`

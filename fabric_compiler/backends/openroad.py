@@ -6,10 +6,11 @@ cell area, utilization, critical path). Nothing here estimates: every number
 in the returned dict is parsed from a tool report, and the raw reports are
 kept in the work directory.
 
-Tool locations (env overrides):
-  FC_YOSYS     yosys binary   (default /workspace/eda/oss-cad-suite/bin/yosys)
-  FC_OPENROAD  openroad       (default /workspace/eda/openroad/env/bin/openroad)
-  FC_ASAP7     ORFS asap7 platform dir
+Tool locations (nothing is hard-coded; a missing tool makes available() false):
+  FC_YOSYS     yosys binary    (else FC_EDA_BIN folders, else PATH)
+  FC_OPENROAD  openroad binary (else FC_EDA_BIN folders, else PATH)
+  FC_STA       OpenSTA binary  (else FC_EDA_BIN folders, else PATH)
+  FC_ASAP7     ORFS asap7 platform dir (LEF and tech files)
   FC_ASAP7_LIB directory of uncompressed TT RVT NLDM liberty files
 """
 import json
@@ -19,10 +20,13 @@ import subprocess
 import time
 from pathlib import Path
 
-YOSYS = os.environ.get("FC_YOSYS", "/workspace/eda/oss-cad-suite/bin/yosys")
-OPENROAD = os.environ.get("FC_OPENROAD", "/workspace/eda/openroad/env/bin/openroad")
-ASAP7 = Path(os.environ.get("FC_ASAP7", "/workspace/eda/openroad/orfs/flow/platforms/asap7"))
-LIBDIR = Path(os.environ.get("FC_ASAP7_LIB", "/workspace/eda/openroad/asap7_tt"))
+from .. import tools
+
+YOSYS = tools.find("yosys") or "yosys"
+OPENROAD = tools.find("openroad") or "openroad"
+STA = tools.find("sta")
+ASAP7 = Path(os.environ.get("FC_ASAP7", "asap7-platform-not-set"))
+LIBDIR = Path(os.environ.get("FC_ASAP7_LIB", "asap7-lib-not-set"))
 
 PIN_H = os.environ.get("FC_PIN_H", "M4")
 PIN_V = os.environ.get("FC_PIN_V", "M5")
@@ -31,7 +35,8 @@ DONT_USE = ["*x1p*_ASAP7*", "*xp*_ASAP7*", "SDF*", "ICG*"]
 
 
 def libs():
-    return sorted(str(p) for p in LIBDIR.glob("*.lib"))
+    d = Path(os.environ["FC_ASAP7_LIB"]) if os.environ.get("FC_ASAP7_LIB") else LIBDIR
+    return sorted(str(p) for p in d.glob("*.lib"))
 
 
 def tool_versions():
@@ -49,7 +54,8 @@ def tool_versions():
 
 
 def available():
-    return Path(OPENROAD).exists() and Path(YOSYS).exists() and bool(libs())
+    plat = Path(os.environ["FC_ASAP7"]) if os.environ.get("FC_ASAP7") else ASAP7
+    return bool(tools.find("openroad") and tools.find("yosys") and plat.is_dir() and libs())
 
 
 def yosys_script(rtl, top, netlist, period_ps, keep_hier=True):
@@ -61,6 +67,10 @@ def yosys_script(rtl, top, netlist, period_ps, keep_hier=True):
     lib_args = " ".join(f"-liberty {l}" for l in libs())
     seq = [l for l in libs() if "SEQ" in l][0]
     du = " ".join(f"-dont_use {d}" for d in DONT_USE)
+    # rename -wire: name each flop after the public net it drives BEFORE dfflibmap, so the synthesized
+    # netlist keeps RTL names (u_cdcq_uart.mem[0][3]$..., wg_r1[1]$...) that the generated SDC patterns bind to.
+    # Without it, autoname derives flop names from neighbouring cells and the CDC constraints match nothing.
+    L += ["rename -wire"]
     L += [f"dfflibmap -liberty {seq} {du}", "opt",
           f"abc -D {period_ps} {lib_args} {du}",
           "opt_clean -purge", "autoname",

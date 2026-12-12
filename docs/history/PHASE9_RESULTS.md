@@ -7,7 +7,7 @@ Phase 9 adds four features to `partitions:`:
 3. Stamp-once tile partitions: one shared splitter module, N instances.
 4. `partitions:` now works with Phase 7A security, `ordering: strict` and `dft: true`.
 
-The keys are in [docs/PHASE9_SPEC_KEYS.md](docs/PHASE9_SPEC_KEYS.md).
+The keys are in [docs/PHASE9_SPEC_KEYS.md](../PHASE9_SPEC_KEYS.md).
 
 ## Example: examples/soc9
 

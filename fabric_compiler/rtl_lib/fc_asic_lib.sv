@@ -1,4 +1,4 @@
-// fabric-compiler ASIC library (static, not generated): skid buffer and
+// Strata ASIC library (static, not generated): skid buffer and
 // multi-hop link. Written from scratch; generic, no project-specific content.
 
 // Full-throughput two-entry elastic buffer (behaves exactly like a skid buffer:

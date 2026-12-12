@@ -6,6 +6,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
+
+from edatools import eda as _eda
 import yaml
 
 from fabric_compiler import soc
@@ -13,13 +15,6 @@ from fabric_compiler import soc
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "fabric_compiler/rtl_lib"
 SIM = ROOT / "tests/sim"
-
-
-def _eda(n):
-    for p in (shutil.which(n), f"/workspace/eda/oss-cad-suite/bin/{n}"):
-        if p and Path(p).exists():
-            return p
-    return None
 
 
 def test_sim_wave1_crossing_resets_power_and_timeout_flush(tmp_path):

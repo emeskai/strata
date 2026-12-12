@@ -7,6 +7,7 @@ agent gets exactly the JSON the CLI prints: same keys, same finding codes, same 
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import traceback
@@ -15,7 +16,7 @@ from pathlib import Path
 from . import VERSION
 
 PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
-SERVER_INFO = {"name": "fabric-compiler", "title": "fabric-compiler (working name)", "version": VERSION}
+SERVER_INFO = {"name": "strata", "title": "Strata", "version": VERSION}
 
 _S = {"type": "string"}
 _SETS = {"type": "array", "items": {"type": "string"}, "description": "spec overrides KEY=VALUE, e.g. masters.cpu.ot_depth=4 (same as --set)"}
@@ -108,9 +109,38 @@ def _ir_path(p, variant, tmp):
     return str(q)
 
 
+def _roots():
+    """Folders the server may write into: FC_MCP_ROOT (os.pathsep-separated), else the current directory."""
+    raw = os.environ.get("FC_MCP_ROOT")
+    parts = [p for p in raw.split(os.pathsep) if p] if raw else [os.getcwd()]
+    return [Path(p).expanduser().resolve() for p in parts]
+
+
+def check_out_path(value, what="out"):
+    """Return value when it resolves inside an allowed root, else raise ToolError (path traversal guard)."""
+    if not isinstance(value, str) or not value or "\x00" in value:
+        raise ToolError(f"'{what}' must be a non-empty path string")
+    p = Path(value).expanduser()
+    if ".." in p.parts:
+        raise ToolError(f"'{what}' path {value!r} contains '..': path traversal is not allowed")
+    r = p.resolve()
+    roots = _roots()
+    if not any(r.is_relative_to(root) for root in roots):
+        raise ToolError(f"'{what}' path {value!r} is outside the allowed folder(s) {[str(x) for x in roots]}; "
+                        "set FC_MCP_ROOT to allow another folder")
+    return value
+
+
+_OUT_KEYS = ("out", "dot", "mermaid")   # arguments that name files or folders the server writes
+
+
 def call_tool(name, a):
     """Run one tool; returns (payload, rc). payload is exactly what 'fabric ... --json' prints."""
     a = a or {}
+    if name in ("fabric_compile", "fabric_export_viewer"):
+        for k in _OUT_KEYS:
+            if a.get(k):
+                check_out_path(a[k], k)
     if name == "fabric_validate":
         _need(a, "spec")
         return _cli(_common(a, ["soc", "validate", a["spec"], "--json"]) if _is_soc(a["spec"]) else ["validate", a["spec"], "--json"] + sum((["--set", s] for s in a.get("set") or []), []))

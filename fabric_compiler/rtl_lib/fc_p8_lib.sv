@@ -1,4 +1,4 @@
-// fabric-compiler Phase 8 library (hand-written, generic): helpers for the standalone per-partition splitters.
+// Strata Phase 8 library (hand-written, generic): helpers for the standalone per-partition splitters.
 // Internal bundles as in fc_soc_lib.sv: request {we, addr[31:0], wdata[31:0], strb[3:0]}, response {we, code[1:0], rdata[31:0]}.
 
 // Internal request bundle -> AXI4-Lite master (partition boundary with bus: axi4lite). Up to 2**OAW transactions in

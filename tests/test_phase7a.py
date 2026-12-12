@@ -8,6 +8,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
+
+from fabric_compiler.cli import _eda
 import yaml
 
 from fabric_compiler import soc
@@ -16,16 +18,10 @@ from fabric_compiler.emit import write_all
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "fabric_compiler/rtl_lib"
 SIM = ROOT / "tests/sim"
-EDA = Path("/workspace/eda/oss-cad-suite/bin")
 LIBS = [str(LIB / f) for f in ("fc_soc_lib.sv", "fc_asic_lib.sv", "fc_p5_lib.sv", "fc_p7a_lib.sv")]
 LINT = ["--lint-only", "-Wall", "-Wno-DECLFILENAME", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM"]
 SOC7A = ROOT / "examples/soc7a/soc7a.fab.yaml"
 PE64 = ["blocks.pe.count=64"]
-
-
-def _eda(n):
-    p = EDA / n
-    return str(p) if p.exists() else None
 
 
 def _need(*tools):

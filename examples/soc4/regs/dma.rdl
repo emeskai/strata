@@ -1,4 +1,4 @@
-// Generic 2-channel DMA control block (written from scratch for fabric-compiler examples).
+// Generic 2-channel DMA control block (written from scratch for Strata examples).
 addrmap dma {
     desc = "Generic DMA engine with a channel regfile array.";
     default regwidth = 32;

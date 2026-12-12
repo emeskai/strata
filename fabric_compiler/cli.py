@@ -77,23 +77,28 @@ def _build_asic(res, model, findings, t, cal_path, floorplan, fanin, rtl):
 
 
 def _eda(tool):
-    for d in [os.environ.get("FC_EDA_BIN", ""), "/workspace/eda/oss-cad-suite/bin"]:
-        if d and Path(d, tool).exists():
-            return str(Path(d, tool))
-    return shutil.which(tool)
+    """Path of an external EDA tool (FC_<TOOL>, then FC_EDA_BIN folders, then PATH), or None."""
+    from . import tools
+    return tools.find(tool)
+
+
+def _lint_skipped(tool="verilator"):
+    """Well-formed lint result for a machine without the tool: nothing ran, nothing failed."""
+    msg = f"{tool} not found: lint skipped (set FC_EDA_BIN or put {tool} on PATH)"
+    return {"ran": False, "skipped": True, "ok": False, "exit": None, "reason": f"{tool} not found", "messages": [msg], "count": 0}
 
 
 def lint(outdir, top):
     v = _eda("verilator")
     if not v:
-        return {"ran": False, "reason": "verilator not found"}
+        return _lint_skipped()
     rtl = sorted(str(p) for p in Path(outdir, "rtl").glob("*.sv"))
     lib = [p for p in rtl if p.endswith("fc_lib.sv")]
     rest = [p for p in rtl if not p.endswith("fc_lib.sv")]
     p = subprocess.run([v, "--lint-only", "-Wall", "-Wno-DECLFILENAME", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM", "-Wno-PINCONNECTEMPTY",
                         "--top-module", top] + lib + rest, capture_output=True, text=True)
     warns = [l for l in p.stderr.splitlines() if l.startswith("%Warning") or l.startswith("%Error")]
-    return {"ran": True, "exit": p.returncode, "messages": warns[:50], "count": len(warns)}
+    return {"ran": True, "skipped": False, "ok": p.returncode == 0 and not warns, "exit": p.returncode, "messages": warns[:50], "count": len(warns)}
 
 
 def _emit(args, payload, human):
@@ -108,7 +113,7 @@ def _fd(fs):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="fabric", description="fabric-compiler (working name): register/control fabric compiler")
+    ap = argparse.ArgumentParser(prog="fabric", description="Strata: register and control fabric compiler")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("validate", "compile", "explain", "perf"):
         p = sub.add_parser(name)
@@ -262,12 +267,12 @@ def main(argv=None):
 def soc_lint(outdir, top):
     v = _eda("verilator")
     if not v:
-        return {"ran": False, "reason": "verilator not found"}
+        return _lint_skipped()
     files = sorted(str(p) for p in Path(outdir, "rtl").glob("*.sv")) + sorted(str(p) for p in Path(outdir, "sva").glob("*.sv"))
     p = subprocess.run([v, "--lint-only", "-Wall", "-Wno-DECLFILENAME", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM", "--top-module", top] + files,
                        capture_output=True, text=True)
     warns = [l for l in p.stderr.splitlines() if l.startswith("%Warning") or l.startswith("%Error")]
-    return {"ran": True, "exit": p.returncode, "messages": warns[:50], "count": len(warns)}
+    return {"ran": True, "skipped": False, "ok": p.returncode == 0 and not warns, "exit": p.returncode, "messages": warns[:50], "count": len(warns)}
 
 
 def soc_main(args):

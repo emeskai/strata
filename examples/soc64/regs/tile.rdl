@@ -1,4 +1,4 @@
-// Generic accelerator tile control block (written from scratch for fabric-compiler examples).
+// Generic accelerator tile control block (written from scratch for Strata examples).
 addrmap tile {
     desc = "Compute tile: control, status, and two work-descriptor registers.";
     default regwidth = 32;

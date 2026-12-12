@@ -12,7 +12,8 @@ import pytest
 import yaml
 
 from fabric_compiler import soc
-from fabric_compiler.cli import _eda, main, soc_lint
+from edatools import eda as _eda, soc_lint
+from fabric_compiler.cli import main
 from fabric_compiler.emit import write_all
 from fabric_compiler.rdl import import_rdl, sw_masks
 
@@ -392,6 +393,8 @@ def test_fullchip_benchmark_under_a_minute_and_deterministic(tmp_path):
     from spike.bench_phase3 import run_once
     a = run_once(SOC64, tmp_path / "a")
     b = run_once(SOC64, tmp_path / "b")
+    if a["lint"].get("skipped"):
+        pytest.skip(a["lint"]["reason"])
     assert a["ok"] and a["lint"]["exit"] == 0 and a["lint"]["count"] == 0
     assert a["total_s"] < 60.0
     assert a["manifest_sha256"] == b["manifest_sha256"] and a["files"] == b["files"] >= 20

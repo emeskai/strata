@@ -1,7 +1,6 @@
-// fabric-compiler Phase 2 SoC fabric library (hand-written, generic; no project-specific content).
+// Strata Phase 2 SoC fabric library (hand-written, generic; no project-specific content).
 // Internal request bundle: {we, addr[31:0], wdata[31:0], strb[3:0]} (69 bits).
 // Internal response bundle: {we, code[1:0], rdata[31:0]} (35 bits); code 00 OKAY, 10 SLVERR, 11 DECERR.
-/* verilator lint_off MULTIDRIVEN */
 
 // Synchronous valid/ready FIFO, 2**AW entries, flop-driven outputs.
 module fc_fifo #(parameter int W = 8, parameter int AW = 1) (
@@ -307,4 +306,3 @@ module fc_iso #(parameter int AW = 2, parameter bit MODE = 1'b0, parameter logic
     end
   end
 endmodule
-/* verilator lint_on MULTIDRIVEN */

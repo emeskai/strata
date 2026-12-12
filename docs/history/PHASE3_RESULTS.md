@@ -1,6 +1,6 @@
 # Phase 3 results: RDL import, unified SoC sizing/explain, performance model, CLI, full-chip benchmark
 
-Branch `feat/phase3-rdl-perf-cli` (off main `b7406ad`), merged into local main. Nothing pushed. Times are America/Chicago (CST).
+Branch `feat/phase3-rdl-perf-cli`, merged into local main. Nothing pushed. Times are America/Chicago (CST).
 Everything here is generic and written from scratch (examples/soc4, examples/soc64).
 
 ## Tests

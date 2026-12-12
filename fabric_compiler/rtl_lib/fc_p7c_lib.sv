@@ -1,4 +1,4 @@
-// fabric-compiler Phase 7C library (hand-written, generic; no project-specific content).
+// Strata Phase 7C library (hand-written, generic; no project-specific content).
 // fc_soft_rst_ctrl  per-block soft (warm) reset with drain-before-reset (fabric clock domain)
 // fc_mem_core       fc_mem_coalesce + SECDED error handling / ECC CSRs + SRAM sleep control
 

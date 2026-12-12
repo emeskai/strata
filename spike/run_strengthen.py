@@ -296,13 +296,14 @@ def hier():
 
 
 def sim_ok(d):
-    eda = "/workspace/eda/oss-cad-suite/bin"
+    from fabric_compiler import tools
+    iverilog, vvp = tools.find("iverilog") or "iverilog", tools.find("vvp") or "vvp"
     rtl = sorted(Path(d, "rtl").glob("*.sv"))
     rtl = [str(p) for p in rtl if p.name == "fc_lib.sv"] + [str(p) for p in rtl if p.name != "fc_lib.sv"]
-    p = subprocess.run([f"{eda}/iverilog", "-g2012", "-o", f"{d}/sim.vvp"] + rtl + [str(p) for p in Path(d, "tb").glob("*.sv")], capture_output=True, text=True)
+    p = subprocess.run([iverilog, "-g2012", "-o", f"{d}/sim.vvp"] + rtl + [str(p) for p in Path(d, "tb").glob("*.sv")], capture_output=True, text=True)
     if p.returncode:
         return "compile error"
-    o = subprocess.run([f"{eda}/vvp", "-n", f"{d}/sim.vvp"], capture_output=True, text=True).stdout
+    o = subprocess.run([vvp, "-n", f"{d}/sim.vvp"], capture_output=True, text=True).stdout
     return "pass" if "TB_DONE errors=0" in o else "FAIL"
 
 

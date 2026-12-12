@@ -10,21 +10,17 @@ from pathlib import Path
 
 import pytest
 
+from fabric_compiler.cli import _eda
+
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "fabric_compiler/rtl_lib"
 TB = ROOT / "tests/sim/tb_timeout_fixes.sv"
-EDA = Path("/workspace/eda/oss-cad-suite/bin")
 LINT = ["--lint-only", "-Wall", "-Wno-DECLFILENAME", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM"]
 DUTS = {
     "fc_leaf_timeout": ([], [LIB / f for f in ("fc_soc_lib.sv", "fc_asic_lib.sv", "fc_p5_lib.sv", "fc_p7a_lib.sv")]),
     "fc_p9_part_timeout": (["-DPART"], [LIB / f for f in ("fc_soc_lib.sv", "fc_p9_lib.sv")]),
 }
 CHECKS = {"fc_leaf_timeout": 37, "fc_p9_part_timeout": 39}
-
-
-def _eda(n):
-    p = EDA / n
-    return str(p) if p.exists() else None
 
 
 def _need(*tools):

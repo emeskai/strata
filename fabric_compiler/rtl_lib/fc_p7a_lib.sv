@@ -1,4 +1,4 @@
-// fabric-compiler Phase 7A library (hand-written, generic; no project-specific content).
+// Strata Phase 7A library (hand-written, generic; no project-specific content).
 // Security / widened master bundle (MM-2), per-leaf timeout + fault capture (FAB-7), runtime firewall,
 // composite-array broadcast expander. All modules speak the internal bundles of fc_soc_lib.sv:
 //   request  [68:0] {we, addr[31:0], wdata[31:0], strb[3:0]}  (+ master-side sideband above bit 68, see below)

@@ -12,7 +12,7 @@ import pytest
 import yaml
 
 from fabric_compiler import soc
-from fabric_compiler.cli import _eda, soc_lint
+from edatools import eda as _eda, soc_lint
 from fabric_compiler.emit import write_all
 from fabric_compiler.rdl import import_rdl
 

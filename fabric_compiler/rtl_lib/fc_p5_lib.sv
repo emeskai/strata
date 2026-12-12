@@ -1,4 +1,4 @@
-// fabric-compiler Phase 5A library (hand-written, generic): external regions + coalescing memory windows.
+// Strata Phase 5A library (hand-written, generic): external regions + coalescing memory windows.
 // Both attach to the internal request/response streams (see fc_soc_lib.sv) after the block queue / CDC FIFO,
 // so OT depth, CDC, permissions and power isolation apply unchanged.
 

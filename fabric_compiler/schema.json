@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "fabric-compiler/spec/0.1",
-  "title": "fabric-compiler spec (spike subset, schema_version 0.1)",
+  "$id": "strata/spec/0.1",
+  "title": "Strata single-master spec (Phase 0 generator, schema_version 0.1)",
   "description": "Topology, master view, constraints, traffic and budgets for one chip. Spike subset: one master, one clock domain, inline register lists standing in for RDL import.",
   "type": "object",
   "additionalProperties": false,

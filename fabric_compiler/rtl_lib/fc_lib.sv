@@ -1,4 +1,4 @@
-// fabric-compiler spike library (static, not generated): pipe register,
+// Strata spike library (static, not generated): pipe register,
 // AXI4-Lite register slice and AXI4-Lite to APB4 bridge.
 // Written from scratch for the spike; generic, no project-specific content.
 

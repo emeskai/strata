@@ -1,4 +1,5 @@
 """Phase 4: MCP server (AGT-5), offline HTML viewer (VIS-1..10), DOT/Mermaid (VIS-8), semantic review (AGT-10/VIS-7)."""
+import importlib.util
 import json
 import re
 import shutil
@@ -18,8 +19,18 @@ SOC64 = str(ROOT / "examples/soc64/soc64.fab.yaml")
 from fabric_compiler import viewer  # noqa: E402
 from fabric_compiler.soc import build  # noqa: E402
 
+NO_RDL = importlib.util.find_spec("systemrdl") is None
+
+
+def _guard(obj):
+    """Skip when a command needs SystemRDL (soc64, *_rdl specs, .rdl files) and systemrdl-compiler is missing.
+    The CLI and MCP server run in a subprocess here, so the in-process patch in conftest.py does not reach them."""
+    if NO_RDL and re.search(r"soc64|_rdl|\.rdl", json.dumps(obj)):
+        pytest.skip("systemrdl-compiler is not installed")
+
 
 def cli_json(*args):
+    _guard(args)
     p = subprocess.run([FAB, *args, "--json"], capture_output=True, text=True, cwd=ROOT)
     return p.returncode, json.loads(p.stdout)
 
@@ -35,6 +46,7 @@ class MCP:
         return json.loads(self.p.stdout.readline())
 
     def send(self, method, params=None, note=False):
+        _guard(params)
         msg = {"jsonrpc": "2.0", "method": method}
         if params is not None:
             msg["params"] = params
@@ -65,7 +77,7 @@ def mcp():
     r = m.send("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "pytest", "version": "0"}})
     assert r["result"]["protocolVersion"] == "2025-06-18"
     assert r["result"]["capabilities"]["tools"] == {"listChanged": False}
-    assert r["result"]["serverInfo"]["name"] == "fabric-compiler"
+    assert r["result"]["serverInfo"]["name"] == "strata"
     m.send("notifications/initialized", note=True)
     yield m
     assert m.close() == 0

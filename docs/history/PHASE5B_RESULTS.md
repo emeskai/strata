@@ -1,6 +1,6 @@
 # Phase 5B results: closing the missing P0s
 
-Branch `feat/phase5b-close-all-p0` (off `main` @ `1c6c9c0`), merged into local `main`. Nothing pushed. Working name `fabric-compiler`, no license file.
+Branch `feat/phase5b-close-all-p0`, merged into local `main`. Nothing pushed. Working name `fabric-compiler`, no license file.
 
 ## Summary
 

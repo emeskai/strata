@@ -2,7 +2,16 @@
 import subprocess, time, re, pathlib, sys
 from fabric_compiler import soc
 from fabric_compiler.emit import write_all
-E = "/workspace/eda/oss-cad-suite/bin/"
+from fabric_compiler import tools
+
+
+class _E(str):
+    """E + "tool" -> path of the tool (FC_<TOOL>, FC_EDA_BIN, PATH)."""
+    def __add__(self, name):
+        return tools.find(name) or name
+
+
+E = _E()
 CASES = [("soc4", "tb_soc4.sv"), ("soc5", "tb_soc5.sv"), ("soc6", "tb_soc6.sv")]
 modes = sys.argv[1:] or ["flat", "grouped"]
 for ex, tb in CASES:

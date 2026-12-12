@@ -5,11 +5,11 @@ digraph soc64 {
   edge [fontname="Helvetica", fontsize=9];
   subgraph cluster_masters { label="masters"; style=rounded;
     m_cpu [label="cpu\naxi4-lite OT 8\nview base 0x0", fillcolor="#e0f2fe"];
-    m_dma [label="dma\naxi4-lite OT 4\nview base 0x0", fillcolor="#e0f2fe"];
+    m_dma [label="dma\naxi4-lite OT 6\nview base 0x0", fillcolor="#e0f2fe"];
     m_mcu [label="mcu\naxi4-lite OT 2\nview base 0x10000000", fillcolor="#e0f2fe"];
     m_debug [label="debug\napb4 OT 1\nview base 0x0", fillcolor="#e0f2fe"];
   }
-  fabric [label="fabric core\n2000 MHz round_robin\norder FIFO 16", shape=box3d, fillcolor="#fef3c7"];
+  fabric [label="fabric core\n2000 MHz round_robin\norder FIFO 32", shape=box3d, fillcolor="#fef3c7"];
   subgraph cluster_pd_aon { label="aon (always-on)"; style="rounded";
     b_sysctrl [label="sysctrl\n0x0\nclk core\nfrozen"];
     b_uart [label="uart\n0x1000\nclk periph"];

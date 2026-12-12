@@ -1,4 +1,4 @@
-# fabric-compiler: agent skill (AGT-8)
+# Strata: agent skill (AGT-8)
 
 How an AI agent should drive this tool. Everything here works offline on the local machine.
 
@@ -32,7 +32,7 @@ Exit code: 0 when `ok` is true, 1 when the spec has errors, 2 on usage errors.
 
 ## 3. MCP (AGT-5)
 
-Register the server as a stdio command: `/path/to/fabric-compiler/bin/fabric mcp` (JSON-RPC 2.0, newline-delimited, protocol 2025-06-18; it also accepts 2025-03-26 and 2024-11-05).
+Register the server as a stdio command: `/path/to/strata/bin/fabric mcp` (JSON-RPC 2.0, newline-delimited, protocol 2025-06-18; it also accepts 2025-03-26 and 2024-11-05).
 
 Tools: `fabric_validate`, `fabric_compile`, `fabric_query`, `fabric_perf`, `fabric_diff`, `fabric_explain`, `fabric_rdl_import`, `fabric_schema`, `fabric_variants`, `fabric_export_viewer`.
 Each tool runs the CLI code path, so `structuredContent` equals what `--json` prints (tests check this). `isError: true` means a tool-level problem, such as a missing argument or a nonexistent file. A spec with errors still returns `isError: false` with `ok: false` and findings. Check `ok`.

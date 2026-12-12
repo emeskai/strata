@@ -13,3 +13,5 @@ spike/*.log
 spike/work_asic/
 route.guide
 spike/work_p5b_or/
+build/
+*.egg-info/

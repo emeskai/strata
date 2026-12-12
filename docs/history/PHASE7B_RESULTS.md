@@ -1,7 +1,7 @@
 # Phase 7B results: write ordering + fence, CDC hardening, DFT hooks, SRAM macro adapter (partial phase)
 
-Branch `feat/phase7b-ordering-reset-cdc-sram` (off `main` @ `fdbed1a`). Nothing pushed, no license file, nothing taken
-from any private repository. Spec keys: [docs/PHASE7B_SPEC_KEYS.md](docs/PHASE7B_SPEC_KEYS.md). Example:
+Branch `feat/phase7b-ordering-reset-cdc-sram`. Nothing pushed, no license file, nothing taken
+from any private repository. Spec keys: [docs/PHASE7B_SPEC_KEYS.md](../PHASE7B_SPEC_KEYS.md). Example:
 `examples/soc7b/soc7b.fab.yaml`:
 - 1 GHz fabric, a 100 MHz async leaf (3-FF), a 250 MHz `ratio: 4` leaf on the sync bridge and a clock-gated switchable domain
 - `dft: true`, a fence CSR, an AXI cpu (OT 4, `ordering: strict`) and an APB dbg

@@ -1,8 +1,10 @@
-# 2 GHz (500 ps) ASIC results on ASAP7 — branch asic/2ghz-pipelining
+# 2 GHz (500 ps) ASIC results on ASAP7 (Phase 0 single-master generator)
+
+Scope: these results come from the Phase 0 single-master generator (`fabric compile --target asic-asap7`). They do not describe the SoC multi-master generator (`fabric soc compile`). Conditions: ASAP7 TT corner, register-to-register paths only, global-route parasitics, detailed routing failed in this OpenROAD build.
 
 ## Phase 1 update (2026-12-11, 08:45-09:25 CST): ASIC profile v2
 
-Branch history: commits 43807d3 .. (see git log). Every number is parsed from OpenROAD/OpenSTA by
+Every number is parsed from OpenROAD/OpenSTA by
 fabric_compiler/backends/openroad.py and cached in spike/results/asic/ (acc*_asic2_<rtlhash>.json,
 link_bench_*.json); spike/asic_report_v2.py regenerates the tables. Same tools, TT corner, 500 ps clock,
 50% target utilization and post-global-route parasitics as the original section below.
@@ -90,9 +92,9 @@ wirelength and legalized. (Nesterov global placement diverged, GPL-0305, on thes
 
 - acc16 closes 2 GHz reg->reg with +3.45 ps of slack (Fmax 2013.9 MHz), 10-cycle reads, 4408 um2. The margin
   is still thin and from one placement.
-- acc64h does NOT close yet. Best reg->reg is -11.35 ps (Fmax 1955.6 MHz, RTL 9556d6b0, commit 8c53651). The worst path
+- acc64h does NOT close yet. Best reg->reg is -11.35 ps (Fmax 1955.6 MHz, RTL 9556d6b0). The worst path
   was in u_grp_cluster4_p0: bridge paddr flop -> u_tile34 psel -> group pready OR -> bridge capture enable. Tying pready
-  (commit 4131395) moved the worst path, but the run came out at -31.7 ps (Fmax 1880.8 MHz), which is within
+  moved the worst path, but the run came out at -31.7 ps (Fmax 1880.8 MHz), which is within
   placement noise of one run. The new path is u_port_ar_cluster1_p1 out_ready -> u_port_wq_cluster1_p1 out_ready
   (bridge accept state into both port-buffer pointers). Next tweak: register the bridge's s_arready/s_awready
   (or a one-cycle accept), then a seed sweep. Before Phase 1 the best reg->reg was -142.03 ps (spike_all) / -211.49 ps (asic).
@@ -126,10 +128,9 @@ then `.venv/bin/python spike/asic_reg2reg.py`.
 
 ## Setup (what was actually run)
 
-- Tools: Yosys 0.71+140 (oss-cad-suite, `/workspace/eda/oss-cad-suite`), OpenROAD f12e2f474 (conda litex-hub
-  build openroad-2.0_3175, 2022-03-17, OpenSTA built in) at `/workspace/eda/openroad/env`, ASAP7 platform from
-  OpenROAD-flow-scripts 122fe36e (sparse checkout `/workspace/eda/openroad/orfs/flow/platforms/asap7`).
-  Total footprint under `/workspace/eda/openroad`: 1.3 GB.
+- Tools: Yosys 0.71+140 (OSS CAD Suite), OpenROAD f12e2f474 (conda litex-hub
+  build openroad-2.0_3175, 2022-03-17, OpenSTA built in), ASAP7 platform from
+  OpenROAD-flow-scripts 122fe36e (sparse checkout of the asap7 platform folder, set with FC_ASAP7).
 - Library: asap7sc7p5t RVT, **TT NLDM** (AO, OA, INVBUF, SIMPLE, SEQ). ORFS's ASAP7 default is the FF corner,
   which is faster; TT was chosen deliberately.
 - Flow: yosys synth -flatten, dfflibmap, abc -D 500 -> floorplan (square core sized from the synthesized area at

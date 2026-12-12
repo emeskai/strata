@@ -18,7 +18,7 @@ from . import p7a, p7b, p7c
 
 HERE = Path(__file__).parent
 SCHEMA = json.loads((HERE / "soc_schema.json").read_text())
-VER = "fabric-compiler phase3"  # kept stable so pre-5A outputs stay byte-identical
+VER = "Strata"  # tool name in every generated banner; changing it changes every generated file
 OKAY, SLVERR, DECERR = 0, 2, 3
 
 # ---- pluggable bus layer -------------------------------------------------------------------
@@ -1097,6 +1097,7 @@ def emit_sdc(M):
     if gx:
         L += ["# Async CDC FIFO clock pairs are NOT declared with set_clock_groups: it would override the set_max_delay bounds below.",
               "# Max-delay option: -ignore_clock_latency (OpenSTA, PrimeTime, Genus; default) or -datapath_only (Vivado: set FC_SDC_TOOL=vivado).",
+              "# Cell patterns need netlist flop names that keep the RTL register names (mem, *_w1, *_r1, q1). Yosys: run 'rename -wire' before dfflibmap.",
               "if {[info exists ::env(FC_SDC_TOOL)] && $::env(FC_SDC_TOOL) eq \"vivado\"} { set fc_cdc_opt -datapath_only } else { set fc_cdc_opt -ignore_clock_latency }"]
     for x in M["crossings"]:
         if x["kind"] != "async_gray_fifo":   # Phase 7B sync-ratio bridge: see p7b.sdc_lines
