@@ -40,6 +40,16 @@ def transactions(spec, seed):
     other = blocks["sub_dma"]["base"]
     yield 0, other, 0, 1, 0, words[other]
 
+    # Ops 3..18 encode the four AXI byte enables. Complementing the current
+    # word makes a faulty update visible on every selected or preserved lane.
+    addr = blocks["tile"]["base"]
+    for strobe in range(16):
+        data = words[addr] ^ 0xffffffff
+        byte_mask = sum(0xff << (8 * lane) for lane in range(4) if strobe & (1 << lane))
+        words[addr] = (words[addr] & ~byte_mask) | (data & byte_mask)
+        yield 3 + strobe, addr, data, 1, 0, 0
+        yield 0, addr, 0, 1, 0, words[addr]
+
 
 def recovery_expectations(spec, vectors):
     # The switched bank was initialized during the serial phase. On power-up
@@ -61,7 +71,7 @@ def compare(trace, vectors, channel="TX"):
         expected = [f"{status:x}", f"{data:08x}"]
         actual = rows[i] if i < len(rows) else []
         if actual != expected:
-            return {"index": i, "address": f"0x{addr:08x}", "operation": ["read", "write", "timeout read"][op],
+            return {"index": i, "address": f"0x{addr:08x}", "operation": ("masked write" if op >= 3 else ["read", "write", "timeout read"][op]),
                     "expected": expected, "observed": actual}
     if len(rows) != len(vectors) or "DONE" not in trace.splitlines():
         return {"error": "unexpected completion or incomplete simulation", "observed_count": len(rows)}
