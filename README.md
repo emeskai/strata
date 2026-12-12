@@ -252,5 +252,10 @@ the input YAML. It checks full-word writes and reads, response backpressure,
 secure access denial, and a stopped-clock read followed by a read of another
 leaf after recovery. A mismatch reports the seed, transaction index, address,
 and expected and observed status/data in hexadecimal. Verification errors exit
-nonzero. This first profile accepts the shipped soc9 specification and exercises
-one CPU transaction at a time.
+nonzero. The profile accepts the shipped soc9 specification. Its recovery sequence
+fills all four CPU read slots, powers down the slow partition, and completes a
+debug APB read through a different splitter while CPU responses are stalled.
+A second debug read contends for the CPU's splitter as CPU backpressure lifts.
+The checker compares each master's responses in order, then checks the slow
+register reset value after power-up. Shared-splitter forward progress under
+indefinite backpressure is outside this scenario.
