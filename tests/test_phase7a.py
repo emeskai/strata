@@ -137,8 +137,8 @@ def test_sim_soc7a_all_features(mode, tmp_path):
     src = sorted(str(p) for p in (tmp_path / "rtl").glob("*.sv"))
     _lint(src, "soc7a_fabric")
     out = _sim(src + [str(SIM / "tb_soc7a.sv")], [], tmp_path)
-    assert "PASS: 225 checks" in out and "FAIL" not in out, out[-3000:]
-    for grp, n in (("SEC", 148), ("TO", 27), ("ATOM", 15), ("BC", 35)):
+    assert "PASS: 242 checks" in out and "FAIL" not in out, out[-3000:]
+    for grp, n in (("SEC", 161), ("TO", 31), ("ATOM", 15), ("BC", 35)):
         assert f"SOC7A {grp} checks={n} errors=0" in out
 
 

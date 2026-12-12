@@ -144,17 +144,10 @@ def sva_lines(M):
 
 def sdc_lines(M):
     L = []
-    for x in M["crossings"]:
-        f, t = M["clocks"][x["from"]], M["clocks"][x["to"]]
+    for x in M["crossings"]:   # async Gray FIFOs (any sync_stages) are constrained in soc.emit_sdc
         if x.get("kind") == "sync_ratio_bridge":
             L += [f"# {x['block']}: synchronous {x['ratio']}:1 bridge ({x['from']} -> {x['to']}); generate {x['to']} from {x['from']} in the clock tree:",
                   f"#   create_generated_clock -name {x['to']} -divide_by {x['ratio']} -source [get_ports clk_{x['from']}] [get_ports clk_{x['to']}]"]
-        elif x.get("sync_stages", 2) != 2 or M.get("cdc_sdc"):
-            per = min(f["period_ps"], t["period_ps"]) / 1000
-            L += [f"# {x['block']}: {x.get('sync_stages', 2)}-FF Gray FIFO; data path: FIFO storage -> read side bounded to one destination period",
-                  f"set_max_delay -datapath_only {t['period_ps'] / 1000:.4f} -from [get_cells -hier *u_cdcq_{x['block']}*mem*] -to [get_clocks {x['to']}]",
-                  f"set_max_delay -datapath_only {f['period_ps'] / 1000:.4f} -from [get_cells -hier *u_cdcs_{x['block']}*mem*] -to [get_clocks {x['from']}]",
-                  f"set_max_delay -datapath_only {per:.4f} -to [get_cells -hier *u_cdc*_{x['block']}*_w1*]"]
     return L
 
 

@@ -63,6 +63,14 @@ def elaborate(raw, M, fs):
         fwb["firewall"] = {"blocks": [B[t]["name"] for t in lockable],
                            "registers": [{"name": n, "offset": o, "access": a} for n, o, a in FW_REGS]}
         M["firewall"] = {"block": fwb["name"], "bits": {B[t]["name"]: k for k, t in enumerate(lockable)}}
+    # ---- fail-closed control CSRs: the firewall locks and the fault-capture record (faulting addresses of secure
+    # blocks) are always secure + privileged only, whatever the spec says (Wave 1). A non-secure or unprivileged
+    # access gets SLVERR (or the master's on_deny code), so untrusted software can neither lock out secure firmware
+    # nor read where a secure access faulted.
+    for b in B:
+        if b.get("kind") in ("firewall", "faultcap"):
+            b["require_secure"] = True
+            b["require_privileged"] = True
     # ---- masters: on_deny, AxPROT, static attributes
     any_req = False
     for i, m in enumerate(masters):
@@ -79,9 +87,10 @@ def elaborate(raw, M, fs):
                          "Drop security_prot and give the master static secure / privileged attributes."))
             pp = False
         if (sec_t or priv_t) and not pp and "secure" not in r and "privileged" not in r:
-            fs.append(_f("FC804", f"/masters/{m['name']}", f"master '{m['name']}' reaches secure / privileged blocks without AxPROT; it is trusted "
-                         "as a static secure + privileged master", "Set secure: / privileged: on the master (or enable security_prot).", "warning"))
-        sec = {"on_deny": od, "prot_ports": bool(pp), "secure": bool(r.get("secure", True)), "privileged": bool(r.get("privileged", True)),
+            fs.append(_f("FC804", f"/masters/{m['name']}", f"master '{m['name']}' reaches secure / privileged blocks without AxPROT; it defaults "
+                         "to non-secure + unprivileged and is denied there (fail closed)",
+                         "Set secure: true / privileged: true on the master if it really is trusted (or enable security_prot).", "warning"))
+        sec = {"on_deny": od, "prot_ports": bool(pp), "secure": bool(r.get("secure", False)), "privileged": bool(r.get("privileged", False)),
                "firewall_exempt": bool(r.get("firewall_exempt", False)), "secure_targets": sec_t, "privileged_targets": priv_t,
                "addr_hi": r.get("addr_hi", 0)}
         if od != "slverr" or pp or sec_t or priv_t or fwb is not None or "secure" in r or "privileged" in r or raw.get("bundle"):
@@ -225,7 +234,7 @@ def _static_sb(M, m):
     """Sideband of a master without AxPROT ports: prot = {data, !secure, privileged}, size = 4 bytes, id / user 0."""
     bd = M["bundle"]
     sec = m.get("security") or {}
-    prot = (0 if sec.get("secure", True) else 2) | (1 if sec.get("privileged", True) else 0)
+    prot = (0 if sec.get("secure", False) else 2) | (1 if sec.get("privileged", False) else 0)
     lay = bd["layout"]
     v = (prot << (lay["prot"][0] - 69)) | (2 << (lay["size"][0] - 69))
     if lay["addr_hi"]:
@@ -250,7 +259,7 @@ def master_lines(M, i, m, grouped, rwp):
           f" .resp_valid({e}_sv[0]), .resp_ready({e}_sr[0]), .resp_data({e}_sd[0])")
     if bd and m["bus"] == "axi4-lite":
         sec = m.get("security") or {}
-        prot = (0 if sec.get("secure", True) else 2) | (1 if sec.get("privileged", True) else 0)
+        prot = (0 if sec.get("secure", False) else 2) | (1 if sec.get("privileged", False) else 0)
         idw, uw = bd["id_width"], bd["user_width"]
         c = []
         for ch in ("aw", "ar"):
@@ -339,7 +348,7 @@ def tail_lines(M, grouped):
                 pl = lay["prot"][0]
                 ns, pv = f"m_req_data[{i}][{pl + 1}]", f"m_req_data[{i}][{pl}]"
             else:
-                ns, pv = ("1'b0" if s.get("secure", True) else "1'b1"), ("1'b1" if s.get("privileged", True) else "1'b0")
+                ns, pv = ("1'b0" if s.get("secure", False) else "1'b1"), ("1'b1" if s.get("privileged", False) else "1'b0")
             for key, nm, cond in (("secure_targets", "SEC", ns), ("privileged_targets", "PRIV", f"!{pv}" if not pv.startswith("1'b") else ("1'b0" if pv == "1'b1" else "1'b1"))):
                 ts = s.get(key) or []
                 if ts and cond != "1'b0":
@@ -411,7 +420,7 @@ def wrap_timeout(L, at, b, qa):
     body = [re.sub(rf"\b{nm}_(lv|lr|ld|bv|br|bd)\b", lambda x: f"{nm}_t{x.group(1)}", s) for s in L[at:]]
     W = [f"  // FAB-7 leaf timeout: {to} {b['clock']} cycles -> SLVERR (+ fault capture); late responses are drained",
          f"  logic {nm}_tlv, {nm}_tlr, {nm}_tbv, {nm}_tbr; logic [68:0] {nm}_tld; logic [34:0] {nm}_tbd;",
-         f"  fc_leaf_timeout #(.TO({to}), .AW({max(2, qa)}), .BASE(32'h{b['base']:08x})) u_to_{nm} (.clk({nm}_clk), .rst_n({nm}_trst_n),",
+         f"  fc_leaf_timeout #(.TO({to}), .AW({max(2, qa)}), .BASE(32'h{b['base']:08x})) u_to_{nm} (.clk({nm}_clk), .rst_n({nm}_trst_n), .dom_rst_n(1'b1),",
          f"    .u_req_valid({nm}_lv), .u_req_ready({nm}_lr), .u_req_data({nm}_ld), .u_resp_valid({nm}_bv), .u_resp_ready({nm}_br), .u_resp_data({nm}_bd),",
          f"    .d_req_valid({nm}_tlv), .d_req_ready({nm}_tlr), .d_req_data({nm}_tld), .d_resp_valid({nm}_tbv), .d_resp_ready({nm}_tbr), .d_resp_data({nm}_tbd));"]
     return L[:at] + W + body

@@ -29,8 +29,11 @@ the L1/L2 decode skids of a master carry the extra bits (113 bits in soc7a).
   AxPROT[0] = 1.
 - On a view entry: `access: {cfg: {perm: RW, require_privileged: true}}` applies the requirement to that master only.
 - Masters without AxPROT ports (APB, or `security_prot: false`) carry static `secure: true|false` and
-  `privileged: true|false`. A master that reaches a secure or privileged block with neither ports nor static attributes
-  is trusted and gets warning FC805.
+  `privileged: true|false` (default `false`, fail closed). A master that reaches a secure or privileged block with
+  neither ports nor static attributes is treated as non-secure and unprivileged: it is denied there and gets warning
+  FC804. Set `secure: true` / `privileged: true` explicitly for a trusted master.
+- The firewall and fault-capture CSR blocks always require secure + privileged access (Wave 1), whatever the spec
+  says. Untrusted software can neither set lock bits nor read a faulting address.
 - `on_deny` (top level default, per master override) sets the answer the error leaf gives that master for every
   fabric-generated denial (hole, permission, security, firewall, aperture):
   - `slverr` (default): keep the decode's code: DECERR for holes and the aperture, SLVERR for permission, security and

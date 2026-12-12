@@ -25,13 +25,13 @@ module tb_timeout_fixes;
   logic d_resp_valid = 1'b0, d_resp_ready; logic [34:0] d_resp_data = '0;
   logic to_irq;
 `ifdef PART
-  fc_p9_part_timeout #(.TO(TO), .AW(AW)) dut (.clk(clk), .rst_n(rst_n),
+  fc_p9_part_timeout #(.TO(TO), .AW(AW)) dut (.clk(clk), .rst_n(rst_n), .dom_rst_n(1'b1),
     .u_req_valid(u_req_valid), .u_req_ready(u_req_ready), .u_req_data(u_req_data),
     .u_resp_valid(u_resp_valid), .u_resp_ready(u_resp_ready), .u_resp_data(u_resp_data),
     .d_req_valid(d_req_valid), .d_req_ready(d_req_ready), .d_req_data(d_req_data),
     .d_resp_valid(d_resp_valid), .d_resp_ready(d_resp_ready), .d_resp_data(d_resp_data), .to_irq(to_irq));
 `else
-  fc_leaf_timeout #(.TO(TO), .AW(AW), .BASE(BASE)) dut (.clk(clk), .rst_n(rst_n),
+  fc_leaf_timeout #(.TO(TO), .AW(AW), .BASE(BASE)) dut (.clk(clk), .rst_n(rst_n), .dom_rst_n(1'b1),
     .u_req_valid(u_req_valid), .u_req_ready(u_req_ready), .u_req_data(u_req_data),
     .u_resp_valid(u_resp_valid), .u_resp_ready(u_resp_ready), .u_resp_data(u_resp_data),
     .d_req_valid(d_req_valid), .d_req_ready(d_req_ready), .d_req_data(d_req_data),

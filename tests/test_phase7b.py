@@ -143,7 +143,8 @@ def test_cdc_sdc_sync3_bridge_dft(tmp_path):
     assert "input  logic test_mode" in f and ".test_en(test_mode)" in f and ".test_en(1'b0)" not in f
     assert "fc_rst_sync_t u_trst_ctrl (.test_mode(test_mode)" in f and re.search(r"\bfc_rst_sync u_", f) is None
     sdc = (d / "constraints/soc7b.sdc").read_text()
-    assert "-group {core div4} -group {slow}" in sdc
+    assert "set_clock_groups -asynchronous" not in sdc   # Wave 1: async FIFO clock pairs are bounded by set_max_delay
+    assert "set_max_delay $fc_cdc_opt" in sdc and "-to [get_cells -hier *u_cdc*_ctrl*_r1*]" in sdc
     assert "-from [get_cells -hier *u_cdcq_ctrl*mem*] -to [get_clocks slow]" in sdc
     assert "-divide_by 4" in sdc and "u_cdc*_rb" not in sdc
     xs = {x["block"]: x for x in r["model"]["crossings"]}

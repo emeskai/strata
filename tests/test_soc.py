@@ -102,7 +102,8 @@ def test_cdc_and_sdc(gen):
     rtl = (d / "rtl/soc4_fabric.sv").read_text()
     assert "fc_cdc_fifo" in rtl and "u_cdcq_uart" in rtl and "u_cdcs_dsp" in rtl
     sdc = (d / "constraints/soc4.sdc").read_text()
-    assert "set_clock_groups -asynchronous -group {core} -group {periph}" in sdc
+    assert "set_clock_groups -asynchronous" not in sdc   # Wave 1: would override the CDC max-delay bounds
+    assert "-to [get_cells -hier *u_cdc*_uart*_w1*]" in sdc and "-to [get_cells -hier *u_cdc*_uart*_r1*]" in sdc
     assert "create_clock -name core -period 0.5000" in sdc and "-period 2.0000" in sdc
 
 

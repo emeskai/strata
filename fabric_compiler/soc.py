@@ -710,15 +710,28 @@ def emit_fabric(M):
               f"  logic {nm}_crst_n, {nm}_trst_n, {nm}_clk;"]
         QA = b.get("queue_aw", AW)
         QC = max(2, QA)
-        if pd["switchable"] and not b.get("p9_iso"):   # Phase 9: isolated once at the partition boundary instead
+        guard = pd["switchable"] or (b["async"] and not (b.get("soft_reset") and M.get("soft_reset")))
+        if guard and not b.get("p9_iso"):   # Phase 9: isolated once at the partition boundary instead
+            # Wave 1: an async crossing and/or a switchable domain sits behind fc_iso, driven by a ready level that needs
+            # the synchronized pwr_on AND both crossing sides out of reset; both reset synchronizers see every reset.
+            pn = pd["name"]
+            ar = " && ".join([f"rn_{fc}"] + ([f"rn_{tc}"] if tc != fc else []) + ([f"pwr_on_{pn}"] if pd["switchable"] else []))
+            L.append(f"  logic {nm}_tok, {nm}_tbk, {nm}_rdy;" + (f" logic {nm}_pws;" if pd["switchable"] else ""))
             iso_at = len(L)
-            L += [f"  fc_iso #(.AW({AW}), .MODE(1'b{1 if pd['iso_mode'] == 'value' else 0}), .SAFE(32'h{pd['iso_value']:08x})) u_iso_{nm} (.clk(clk_{fc}), .rst_n(rn_{fc}), .pwr_on(pwr_on_{pd['name']}),",
+            L += [f"  fc_iso #(.AW({AW}), .MODE(1'b{1 if pd.get("iso_mode") == "value" and pd["switchable"] else 0}), .SAFE(32'h{pd.get("iso_value", 0) if pd["switchable"] else 0:08x})) u_iso_{nm} (.clk(clk_{fc}), .rst_n(rn_{fc}), .pwr_on({nm}_rdy),",
                   f"    .u_req_valid(t_in_valid[{t}]), .u_req_ready(t_in_ready[{t}]), .u_req_data(t_in_data),",
                   f"    .u_resp_valid(t_resp_valid[{t}]), .u_resp_ready(t_resp_ready[{t}]), .u_resp_data(t_resp_data[{t}]),",
                   f"    .d_req_valid({nm}_dv), .d_req_ready({nm}_dr), .d_req_data({nm}_dd), .d_resp_valid({nm}_rv), .d_resp_ready({nm}_rr), .d_resp_data({nm}_rd));",
-                  f"  fc_rst_sync u_crst_{nm} (.clk(clk_{fc}), .arst_n(rn_{fc} && pwr_on_{pd['name']}), .rst_n({nm}_crst_n));",
-                  f"  fc_rst_sync u_trst_{nm} (.clk(clk_{tc}), .arst_n(rn_{tc} && pwr_on_{pd['name']}), .rst_n({nm}_trst_n));"]
-            if pd.get("qchannel") and not grouped:   # PWR-5 (grouped core: held at the arbiter instead): hold new requests while the domain is quiesced (Q_STOPPED)
+                  f"  fc_rst_sync u_crst_{nm} (.clk(clk_{fc}), .arst_n({ar}), .rst_n({nm}_crst_n));",
+                  f"  fc_rst_sync u_trst_{nm} (.clk(clk_{tc}), .arst_n({ar}), .rst_n({nm}_trst_n));",
+                  f"  fc_sync_2ff u_tok_{nm} (.clk(clk_{tc}), .rst_n({nm}_trst_n), .d(1'b1), .q({nm}_tok));   // far side out of reset",
+                  f"  fc_sync_2ff u_tbk_{nm} (.clk(clk_{fc}), .rst_n({nm}_crst_n), .d({nm}_tok), .q({nm}_tbk));"]
+            if pd["switchable"]:
+                L += [f"  fc_sync_2ff u_pws_{nm} (.clk(clk_{fc}), .rst_n(rn_{fc}), .d(pwr_on_{pn}), .q({nm}_pws));",
+                      f"  assign {nm}_rdy = {nm}_pws && {nm}_tbk;"]
+            else:
+                L.append(f"  assign {nm}_rdy = {nm}_tbk;")
+            if pd["switchable"] and pd.get("qchannel") and not grouped:   # PWR-5 (grouped core: held at the arbiter instead): hold new requests while the domain is quiesced (Q_STOPPED)
                 pn = pd["name"]
                 L[iso_at + 1] = L[iso_at + 1].replace(f".u_req_valid(t_in_valid[{t}])", f".u_req_valid(t_in_valid[{t}] && !q_hold_{pn})").replace(
                     f".u_req_ready(t_in_ready[{t}])", f".u_req_ready({nm}_ur)")
@@ -1046,26 +1059,65 @@ def header_p5(M, m, g):
     return L
 
 
+def sdc_cdc_lines(qi, si, tag, f, t, fn, tn, bk=None):
+    """Wave 1: one async Gray FIFO pair (request qi: f -> t, response si: t -> f), constrained in both directions.
+    No set_clock_groups covers these clocks (it would override the max-delay bounds). Gray pointer skew is bounded to the
+    faster period, the FIFO storage -> read-side path to one destination period; hold is not checked on async paths."""
+    per = min(f["period_ps"], t["period_ps"]) / 1000
+    L = [f"set_max_delay $fc_cdc_opt {t['period_ps'] / 1000:.4f} -from [get_cells -hier *{qi}*mem*] -to [get_clocks {tn}]",
+         f"set_max_delay $fc_cdc_opt {f['period_ps'] / 1000:.4f} -from [get_cells -hier *{si}*mem*] -to [get_clocks {fn}]",
+         f"set_max_delay $fc_cdc_opt {per:.4f} -to [get_cells -hier *{tag}*_w1*]",
+         f"set_max_delay $fc_cdc_opt {per:.4f} -to [get_cells -hier *{tag}*_r1*]",
+         f"set_false_path -hold -from [get_cells -hier *{qi}*mem*] -to [get_clocks {tn}]",
+         f"set_false_path -hold -from [get_cells -hier *{si}*mem*] -to [get_clocks {fn}]",
+         f"set_false_path -hold -to [get_cells -hier *{tag}*_w1*]",
+         f"set_false_path -hold -to [get_cells -hier *{tag}*_r1*]"]
+    if bk:
+        L.append(f"set_false_path -to [get_cells -hier *{bk}*q1*]   ;# far-side ready level -> 2-FF synchronizer (fc_sync_2ff)")
+    return L
+
+
 def emit_sdc(M):
     L = [f"# Generated by {VER}."]
     used = sorted({M["fabric_clock"]} | {b["clock"] for b in M["blocks"]})
     for c in used:
         L.append(f"create_clock -name {c} -period {M['clocks'][c]['period_ps'] / 1000:.4f} [get_ports clk_{c}]")
+    gx = []
+    for x in M["crossings"] + list((M.get("partitions") or {}).get("crossings", [])):
+        if x["kind"] == "async_gray_fifo":
+            gx.append(frozenset((M["clocks"][x["from"]]["group"], M["clocks"][x["to"]]["group"])))
     groups = {}
     for c in used:
         groups.setdefault(M["clocks"][c]["group"], []).append(c)
-    if len(groups) > 1:
-        L.append("set_clock_groups -asynchronous " + " ".join("-group {" + " ".join(v) + "}" for _, v in sorted(groups.items())))
+    gs = sorted(groups)
+    for i, g1 in enumerate(gs):
+        for g2 in gs[i + 1:]:
+            if frozenset((g1, g2)) not in gx:   # no data crossing between these groups: plain asynchronous groups
+                L.append(f"set_clock_groups -asynchronous -group {{{' '.join(groups[g1])}}} -group {{{' '.join(groups[g2])}}}")
+    if gx:
+        L += ["# Async CDC FIFO clock pairs are NOT declared with set_clock_groups: it would override the set_max_delay bounds below.",
+              "# Max-delay option: -ignore_clock_latency (OpenSTA, PrimeTime, Genus; default) or -datapath_only (Vivado: set FC_SDC_TOOL=vivado).",
+              "if {[info exists ::env(FC_SDC_TOOL)] && $::env(FC_SDC_TOOL) eq \"vivado\"} { set fc_cdc_opt -datapath_only } else { set fc_cdc_opt -ignore_clock_latency }"]
     for x in M["crossings"]:
         if x["kind"] != "async_gray_fifo":   # Phase 7B sync-ratio bridge: see p7b.sdc_lines
             continue
-        L.append(f"# CDC {x['block']}: {x['from']} <-> {x['to']} gray FIFO depth {x['depth']}; bound pointer skew to one fast period")
-        L.append(f"set_max_delay -datapath_only {min(M['clocks'][x['from']]['period_ps'], M['clocks'][x['to']]['period_ps']) / 1000:.4f} -to [get_cells -hier *u_cdc*_{x['block']}*_r1*]")
+        nm = x["block"]
+        L.append(f"# CDC {nm}: {x['from']} <-> {x['to']} {x.get('sync_stages', 2)}-FF Gray FIFO pair depth {x['depth']}")
+        L += sdc_cdc_lines(f"u_cdcq_{nm}", f"u_cdcs_{nm}", f"u_cdc*_{nm}", M["clocks"][x["from"]], M["clocks"][x["to"]], x["from"], x["to"], f"u_tbk_{nm}")
     from . import p7b
     L += p7b.sdc_lines(M)
     if M.get("partitions"):   # Phase 9 partition-boundary crossings (empty for Phase 8 specs)
         from . import splitters
         L += splitters.sdc_lines(M)
+    rst = [_rst_port(M["clocks"][c]) for c in used]
+    pw = sorted({b["power_domain"] for b in M["blocks"] if M["power_domains"][b["power_domain"]]["switchable"]})
+    L += ["# Reset, power-switch and DFT inputs are asynchronous / static: they only reach reset synchronizers (async assert,",
+          "# synchronous release), 2-FF level synchronizers, clock-gate test enables and the DFT reset bypass.",
+          f"set_false_path -from [get_ports {{{' '.join(rst)}}}]"]
+    if pw:
+        L.append(f"set_false_path -from [get_ports {{{' '.join('pwr_on_' + p for p in pw)}}}]")
+    if M.get("dft"):
+        L.append("set_false_path -from [get_ports test_mode]")
     return "\n".join(L) + "\n"
 
 

@@ -102,7 +102,7 @@ def test_partition_boundary_once():
     assert B["sub_ctrl"]["clock"] == "slow" and not B["sub_ctrl"]["async"] and B["sub_ctrl"]["power_domain"] == "psub"
     assert M["crossings"] == [] and M["partitions"]["crossings"] == [{"partition": "sub", "from": "core", "to": "slow", "kind": "async_gray_fifo", "sync_stages": 2}]
     sdc = r["files"]["constraints/soc9.sdc"]
-    assert "set_max_delay -datapath_only 5.0000 -from [get_cells -hier *u_p9cdcq_sub*mem*] -to [get_clocks slow]" in sdc
+    assert "set_max_delay $fc_cdc_opt 5.0000 -from [get_cells -hier *u_p9cdcq_sub*mem*] -to [get_clocks slow]" in sdc
 
 
 def test_ratio_partition(tmp_path):

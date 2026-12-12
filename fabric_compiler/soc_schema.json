@@ -230,13 +230,13 @@
           },
           "secure": {
             "type": "boolean",
-            "default": true,
-            "description": "Phase 7A static AxPROT[1]==0 for masters without prot ports"
+            "default": false,
+            "description": "Phase 7A static AxPROT[1]==0 for masters without prot ports (fail closed: default non-secure)"
           },
           "privileged": {
             "type": "boolean",
-            "default": true,
-            "description": "Phase 7A static AxPROT[0] for masters without prot ports"
+            "default": false,
+            "description": "Phase 7A static AxPROT[0] for masters without prot ports (fail closed: default unprivileged)"
           },
           "firewall_exempt": {
             "type": "boolean",

@@ -47,7 +47,8 @@ module fc_cdc_fifo #(parameter int W = 8, parameter int AW = 2, parameter int SY
   end else begin : g_s2
     assign rg_ws = rg_w2; assign wg_rs = wg_r2;
   end
-  assign in_ready = (wgray != {~rg_ws[AW:AW-1], rg_ws[AW-2:0]});
+  // Never ready while the write side is in reset: a request offered then would be dropped (wbin is held at 0).
+  assign in_ready = wrst_n && (wgray != {~rg_ws[AW:AW-1], rg_ws[AW-2:0]});
   assign out_valid = (rgray != wg_rs);
   assign out_data = mem[rbin[AW-1:0]];
   always_ff @(posedge wclk or negedge wrst_n) begin
@@ -75,6 +76,16 @@ module fc_rst_sync (input logic clk, input logic arst_n, output logic rst_n);
     else begin q1 <= 1'b1; q2 <= q1; end
   end
   assign rst_n = q2;
+endmodule
+
+// 2-FF level synchronizer (asynchronous level -> clk domain), clears to 0 on reset.
+module fc_sync_2ff (input logic clk, input logic rst_n, input logic d, output logic q);
+  logic q1, q2;
+  always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin q1 <= 1'b0; q2 <= 1'b0; end
+    else begin q1 <= d; q2 <= q1; end
+  end
+  assign q = q2;
 endmodule
 
 // Integrated clock gate (latch + AND). Replace with the library ICG cell at synthesis.
@@ -250,6 +261,9 @@ endmodule
 // response (MODE 0: SLVERR, MODE 1: OKAY with SAFE read data), and every request already in
 // flight into the domain is answered locally in order, so the fabric never hangs. Late responses
 // from the domain are dropped; the domain and its crossing are held in reset while off.
+// pwr_on must be synchronous to clk. The generators drive it with a ready level (synchronized pwr_on AND both sides of
+// the crossing behind it out of reset), so nothing is forwarded into a FIFO that is still in reset, and a reset of
+// either clock domain alone is seen here as "off": every request in flight is answered locally (no hang, no replay).
 module fc_iso #(parameter int AW = 2, parameter bit MODE = 1'b0, parameter logic [31:0] SAFE = 32'h0) (
   input  logic clk, input logic rst_n, input logic pwr_on,
   input  logic u_req_valid, output logic u_req_ready, input logic [68:0] u_req_data,
@@ -259,7 +273,7 @@ module fc_iso #(parameter int AW = 2, parameter bit MODE = 1'b0, parameter logic
 );
   logic off, drain, wf_iv, wf_ir, wf_ov, wf_or, wf_od, loc_v, loc_we;
   logic [34:0] loc_resp;
-  assign off = !pwr_on || drain;
+  assign off = !pwr_on || drain || loc_v;   // a pending local answer is always delivered before forwarding resumes
   assign loc_resp = MODE ? {loc_we, 2'b00, loc_we ? 32'd0 : SAFE} : {loc_we, 2'b10, 32'd0};
   // in-flight tracker: we-bit per request forwarded into the domain
   fc_fifo #(.W(1), .AW(AW)) u_wf (.clk(clk), .rst_n(rst_n), .in_valid(wf_iv), .in_ready(wf_ir), .in_data(u_req_data[68]),

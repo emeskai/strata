@@ -100,7 +100,9 @@ module tb_soc9;
     axr(SUB, d, r, lat); chk(r == 2'b10, $sformatf("hung partition read -> SLVERR, got %b", r));
     chk(lat >= 400 && lat < 440, $sformatf("timeout after %0d cycles (timeout_cycles 400)", lat));
     chk(irqs == 1, $sformatf("sub_timeout_irq pulsed %0d time(s)", irqs));
-    axr(CFG, d, r, lat); chk(r == 2'b00 && d == 32'hC0F60000, "root not wedged: cfg read during the hang");
+    axr(CFG, d, r, lat); chk(r == 2'b00 && d == 32'hC0F60000, "root not wedged: cfg read after the timeout answered");
+    // This cfg read is issued after the hung read was answered (clock still gated). A cfg read issued while the hung
+    // read is still pending waits behind it: responses return in order (no non-blocking return path yet).
     sclk_en = 1; repeat (200) @(negedge clk);
     axr(SUB, d, r, lat); chk(r == 2'b00 && d == 32'h5B0C0001, $sformatf("late response drained; sub_ctrl reads %h", d));
     chk(rq.size() == 0, "no stray late response reached the master");

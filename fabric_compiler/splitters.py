@@ -609,7 +609,10 @@ def boundary_lines(M, n):
     pd = bd.get("power_domain")
     pdm = M["power_domains"].get(pd) if pd else None
     aw = max(2, (n["ot"] - 1).bit_length())
-    stages = (["to"] if "timeout_cycles" in bd else []) + (["iso"] if pd else []) + (["cdc"] if "cdc" in bd else [])
+    # Wave 1: a boundary whose child domain resets on its own gets an fc_iso guard right in front of the crossing (the
+    # power isolator doubles as it), so a reset of either side alone answers every request in flight locally.
+    guard = bool(pd) or ("cdc" in bd and dr != pr)
+    stages = (["to"] if "timeout_cycles" in bd else []) + (["iso"] if guard else []) + (["cdc"] if "cdc" in bd else [])
     K, q = len(stages), f"p9b_{nm}"
     desc = ", ".join(x for x in (f"timeout {bd['timeout_cycles']} {pc} cycles" if "timeout_cycles" in bd else "",
                                   f"isolation {pd} ({pdm['iso_mode']})" if pd else "",
@@ -622,21 +625,31 @@ def boundary_lines(M, n):
          f"  assign p9_{nm}_req_valid = {q}_qv[{K}]; assign {q}_qr[{K}] = p9_{nm}_req_ready; assign p9_{nm}_req_data = {q}_qd[{K}];",
          f"  assign {q}_sv[{K}] = p9_{nm}_resp_valid; assign p9_{nm}_resp_ready = {q}_sr[{K}]; assign {q}_sd[{K}] = p9_{nm}_resp_data;"]
     crst = pr
-    if pd:
+    arst = " && ".join([pr] + ([f"rn_{c}"] if c != pc else []) + ([f"pwr_on_{pd}"] if pd else []))
+    if guard:   # both sides of the crossing see every reset (parent, child clock, power) -> no stale pointers or responses
         crst = f"p9crn_{nm}"
-        L.append(f"  logic {crst}; fc_rst_sync u_p9crst_{nm} (.clk(clk_{pc}), .arst_n({pr} && pwr_on_{pd}), .rst_n({crst}));")
+        L.append(f"  logic {crst}; fc_rst_sync u_p9crst_{nm} (.clk(clk_{pc}), .arst_n({arst}), .rst_n({crst}));")
     if dr != pr:
-        arst = " && ".join([pr] + ([f"rn_{c}"] if c != pc else []) + ([f"pwr_on_{pd}"] if pd else []))
         L.append(f"  logic {dr}; fc_rst_sync u_p9rst_{nm} (.clk(clk_{c}), .arst_n({arst}), .rst_n({dr}));")
+    if guard:   # ready level for the guard: synchronized pwr_on AND both crossing sides out of reset (child reset brought back)
+        bk, bc = (dr, c) if dr != pr else (crst, pc)
+        L += [f"  logic p9ok_{nm}, p9bk_{nm}, p9rdy_{nm}; fc_sync_2ff u_p9tok_{nm} (.clk(clk_{bc}), .rst_n({bk}), .d(1'b1), .q(p9ok_{nm}));",
+              f"  fc_sync_2ff u_p9tbk_{nm} (.clk(clk_{pc}), .rst_n({crst}), .d(p9ok_{nm}), .q(p9bk_{nm}));"]
+        if pd:
+            L += [f"  logic p9pws_{nm}; fc_sync_2ff u_p9pws_{nm} (.clk(clk_{pc}), .rst_n({pr}), .d(pwr_on_{pd}), .q(p9pws_{nm}));",
+                  f"  assign p9rdy_{nm} = p9pws_{nm} && p9bk_{nm};"]
+        else:
+            L.append(f"  assign p9rdy_{nm} = p9bk_{nm};")
 
     def io(j, a="u", b="d"):
         return (f".{a}_req_valid({q}_qv[{j}]), .{a}_req_ready({q}_qr[{j}]), .{a}_req_data({q}_qd[{j}]), .{a}_resp_valid({q}_sv[{j}]), .{a}_resp_ready({q}_sr[{j}]), .{a}_resp_data({q}_sd[{j}]),\n"
                 f"    .{b}_req_valid({q}_qv[{j + 1}]), .{b}_req_ready({q}_qr[{j + 1}]), .{b}_req_data({q}_qd[{j + 1}]), .{b}_resp_valid({q}_sv[{j + 1}]), .{b}_resp_ready({q}_sr[{j + 1}]), .{b}_resp_data({q}_sd[{j + 1}])")
     for j, sname in enumerate(stages):
         if sname == "to":
-            L.append(f"  fc_p9_part_timeout #(.TO({bd['timeout_cycles']}), .AW({aw})) u_p9to_{nm} (.clk(clk_{pc}), .rst_n({pr}),\n    {io(j)},\n    .to_irq({nm}_timeout_irq));")
+            L.append(f"  fc_p9_part_timeout #(.TO({bd['timeout_cycles']}), .AW({aw})) u_p9to_{nm} (.clk(clk_{pc}), .rst_n({pr}), .dom_rst_n({'1' + chr(39) + 'b1' if guard else crst}),\n    {io(j)},\n    .to_irq({nm}_timeout_irq));")
         elif sname == "iso":
-            L.append(f"  fc_iso #(.AW({aw}), .MODE(1'b{1 if pdm['iso_mode'] == 'value' else 0}), .SAFE(32'h{pdm['iso_value']:08x})) u_p9iso_{nm} (.clk(clk_{pc}), .rst_n({pr}), .pwr_on(pwr_on_{pd}),\n    {io(j)});")
+            md, sv = (1 if pdm["iso_mode"] == "value" else 0, pdm["iso_value"]) if pd else (0, 0)
+            L.append(f"  fc_iso #(.AW({aw}), .MODE(1'b{md}), .SAFE(32'h{sv:08x})) u_p9iso_{nm} (.clk(clk_{pc}), .rst_n({pr}), .pwr_on(p9rdy_{nm}),\n    {io(j)});")
         elif bd["cdc"]["kind"] == "sync_ratio_bridge":
             L.append(f"  fc_sync_ratio_bridge u_p9srb_{nm} (.fclk(clk_{pc}), .frst_n({crst}), .sclk(clk_{c}), .srst_n({dr}),\n    {io(j, 'f', 's')});")
         else:
@@ -662,6 +675,7 @@ def needs_p7b_lib(M):
 
 
 def sdc_lines(M):
+    from .soc import sdc_cdc_lines
     L = []
     for x in (M.get("partitions") or {}).get("crossings", []):
         f, t, p = M["clocks"][x["from"]], M["clocks"][x["to"]], x["partition"]
@@ -669,12 +683,8 @@ def sdc_lines(M):
             L += [f"# partition {p}: synchronous {x['ratio']}:1 bridge at the partition boundary ({x['from']} -> {x['to']}); generate {x['to']} from {x['from']}:",
                   f"#   create_generated_clock -name {x['to']} -divide_by {x['ratio']} -source [get_ports clk_{x['from']}] [get_ports clk_{x['to']}]"]
             continue
-        per = min(f["period_ps"], t["period_ps"]) / 1000
-        L += [f"# partition {p}: ONE {x['sync_stages']}-FF Gray FIFO pair at the partition boundary ({x['from']} <-> {x['to']}); leaves inside need no CDC",
-              f"set_max_delay -datapath_only {t['period_ps'] / 1000:.4f} -from [get_cells -hier *u_p9cdcq_{p}*mem*] -to [get_clocks {x['to']}]",
-              f"set_max_delay -datapath_only {f['period_ps'] / 1000:.4f} -from [get_cells -hier *u_p9cdcs_{p}*mem*] -to [get_clocks {x['from']}]",
-              f"set_max_delay -datapath_only {per:.4f} -to [get_cells -hier *u_p9cdc*_{p}*_w1*]",
-              f"set_max_delay -datapath_only {per:.4f} -to [get_cells -hier *u_p9cdc*_{p}*_r1*]"]
+        L.append(f"# partition {p}: ONE {x['sync_stages']}-FF Gray FIFO pair at the partition boundary ({x['from']} <-> {x['to']}); leaves inside need no CDC")
+        L += sdc_cdc_lines(f"u_p9cdcq_{p}", f"u_p9cdcs_{p}", f"u_p9cdc*_{p}", f, t, x["from"], x["to"], f"u_p9tbk_{p}")
     return L
 
 
