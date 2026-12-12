@@ -28,9 +28,34 @@ def test_soc9_cli(tmp_path, capsys):
     if not all(tools.find(tool) for tool in ("iverilog", "vvp")):
         pytest.skip("Icarus and vvp required")
     assert main(["verify", str(PROFILE), "--seed", "42", "--json"]) == 0
-    assert json.loads(capsys.readouterr().out) == {"ok": True, "seed": 42, "transactions": 104}
+    assert json.loads(capsys.readouterr().out) == {"ok": True, "seed": 42, "transactions": 136}
 
 
 def test_packaged_profile_matches_example():
     from fabric_compiler.verify import HERE, PROFILE
     assert PROFILE.read_text() == (HERE.parent / "examples/soc9/soc9.fab.yaml").read_text()
+
+
+def test_checker_detects_ignored_write_strobes(monkeypatch):
+    import pytest
+    from fabric_compiler import soc, tools
+    from fabric_compiler.verify import PROFILE, verify
+
+    if not all(tools.find(tool) for tool in ("iverilog", "vvp")):
+        pytest.skip("Icarus and vvp required")
+    original = soc.build
+
+    def ignore_strobes(*args, **kwargs):
+        built = original(*args, **kwargs)
+        files = built["files"]
+        key = "rtl/soc9_fabric.sv"
+        assert files[key].count(".s_wstrb(cpu_wstrb)") == 1
+        files[key] = files[key].replace(".s_wstrb(cpu_wstrb)", ".s_wstrb(4'hf)")
+        return built
+
+    monkeypatch.setattr(soc, "build", ignore_strobes)
+    result = verify(PROFILE, 42)
+    assert not result["ok"]
+    assert (result["master"], result["operation"], result["address"]) == ("cpu", "read", "0x00200000")
+    assert result["expected"][0] == result["observed"][0] == "0"
+    assert result["expected"][1] != result["observed"][1]

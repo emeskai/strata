@@ -4,6 +4,7 @@ module verify_soc9;
   always #1 clk = ~clk;
   always #5 if (running) slow = ~slow;
   logic aw = 0, w = 0, ar = 0, br = 0, rr = 0;
+  logic [3:0] wstrb = 4'hf;
   wire awr, wr, arr, bv, rv;
   wire [1:0] bs, rs;
   wire [31:0] rd;
@@ -16,7 +17,7 @@ module verify_soc9;
   soc9_fabric dut (.test_mode(1'b0), .clk_core(clk), .clk_slow(slow),
     .rst_n_core(rst_n), .rst_n_slow(rst_n), .pwr_on_psub(power_on),
     .cpu_awaddr(addr), .cpu_awprot(prot), .cpu_awvalid(aw), .cpu_awready(awr),
-    .cpu_wdata(data), .cpu_wstrb(4'hf), .cpu_wvalid(w), .cpu_wready(wr),
+    .cpu_wdata(data), .cpu_wstrb(wstrb), .cpu_wvalid(w), .cpu_wready(wr),
     .cpu_bresp(bs), .cpu_bvalid(bv), .cpu_bready(br),
     .cpu_araddr(addr), .cpu_arprot(prot), .cpu_arvalid(ar), .cpu_arready(arr),
     .cpu_rdata(rd), .cpu_rresp(rs), .cpu_rvalid(rv), .cpu_rready(rr),
@@ -24,6 +25,7 @@ module verify_soc9;
     .dbg_pwdata(32'd0), .dbg_pstrb(4'd0), .dbg_pready(pready), .dbg_pslverr(pslverr), .dbg_prdata(prdata));
   localparam logic [31:0] SUB = 32'h00100000, CFG = 32'h00300000;
   integer fd, op, completed_reads = 0;
+  wire writing = op == 1 || op >= 3;
   task automatic issue_read(input logic [31:0] a);
     addr = a; ar = 1;
     do @(posedge clk); while (!arr);
@@ -40,7 +42,7 @@ module verify_soc9;
     if (rv && rr) completed_reads <= completed_reads + 1;
     if (bv && br) $display("TX %h 00000000", bs);
     if (rv && rr) $display("TX %h %08h", rs, rd);
-    if ((bv && op != 1) || (rv && op == 1)) $fatal(1, "unexpected response channel");
+    if ((bv && !writing) || (rv && writing)) $fatal(1, "unexpected response channel");
   end
   initial begin
     repeat (5) @(negedge slow);
@@ -51,7 +53,8 @@ module verify_soc9;
     while ($fscanf(fd, "%d %h %h %h", op, addr, data, prot) == 4) begin
       @(negedge clk);
       if (op == 2) running = 0;
-      aw = op == 1; w = aw; ar = !aw;
+      wstrb = op >= 3 ? 4'(op - 3) : 4'hf;
+      aw = writing; w = writing; ar = !writing;
       // Each AXI channel may handshake independently.
       while (aw || w || ar) begin
         logic take_aw, take_w, take_ar;
@@ -62,18 +65,18 @@ module verify_soc9;
         if (take_w) w = 0;
         if (take_ar) ar = 0;
       end
-      wait (op == 1 ? bv : rv);
+      wait (writing ? bv : rv);
       begin
         logic [33:0] held;
-        held = op == 1 ? {bs, 32'd0} : {rs, rd};
+        held = writing ? {bs, 32'd0} : {rs, rd};
         repeat (3) begin
           @(negedge clk);
-          if (op == 1 ? (bv !== 1'b1 || {bs, 32'd0} !== held)
+          if (writing ? (bv !== 1'b1 || {bs, 32'd0} !== held)
                       : (rv !== 1'b1 || {rs, rd} !== held))
             $fatal(1, "response changed while stalled addr=%h", addr);
         end
       end
-      br = op == 1; rr = !br;
+      br = writing; rr = !br;
       @(posedge clk);
       @(negedge clk);
       br = 0; rr = 0;
