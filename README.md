@@ -259,3 +259,14 @@ A second debug read contends for the CPU's splitter as CPU backpressure lifts.
 The checker compares each master's responses in order, then checks the slow
 register reset value after power-up. Shared-splitter forward progress under
 indefinite backpressure is outside this scenario.
+
+The interrupted-write scenario observes successful APB writes at the switched
+register bank independently of AXI responses. It cuts power before and after a
+destination write, checks isolation and reset readback across wake-up, and
+reads the always-on bank while the slow clock is stopped. It also stops the
+clock without removing power, waits for timeout, restarts the clock, and retries
+the command. Address and data arrive in both orders. A write that returns SLVERR
+can already have reached the destination, or can still execute on clock restart.
+Retrying a non-idempotent command therefore requires device-specific evidence
+of completion or a duplicate-suppression protocol. The example models logical
+power and reset behavior with a normal register and a destination write counter.
