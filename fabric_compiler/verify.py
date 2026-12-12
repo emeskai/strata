@@ -1,0 +1,91 @@
+"""Seeded AXI transaction checks for the shipped soc9 profile."""
+import random
+import subprocess
+import tempfile
+from pathlib import Path
+
+import yaml
+
+from . import soc, tools
+
+HERE = Path(__file__).resolve().parent
+PROFILE = HERE.parent / "examples/soc9/soc9.fab.yaml"
+
+
+def transactions(spec, seed):
+    """Return (operation, address, write data, prot, expected status, read data)."""
+    rng = random.Random(seed)
+    words = {}
+    for block in spec["blocks"]:
+        for index in range(block.get("count", 1)):
+            base = block["base"] + index * block.get("stride", 0)
+            for leaf in block.get("subblocks", [block]):
+                for reg in range(leaf["regs"]):
+                    words[base + leaf.get("offset", 0) + 4 * reg] = 0
+    addresses = list(words)
+    rng.shuffle(addresses)
+    for addr in addresses:
+        words[addr] = rng.getrandbits(32)
+        yield 1, addr, words[addr], 1, 0, 0
+    rng.shuffle(addresses)
+    for addr in addresses:
+        yield 0, addr, 0, 1, 0, words[addr]
+    blocks = {b["name"]: b for b in spec["blocks"]}
+    secure = blocks["sec"]["base"]
+    yield 1, secure, ~words[secure] & 0xffffffff, 3, 2, 0
+    yield 0, secure, 0, 3, 2, 0
+    yield 0, secure, 0, 1, 0, words[secure]
+    # Stop the slow clock for one read, then immediately read another slow leaf.
+    yield 2, blocks["sub_ctrl"]["base"], 0, 1, 2, 0
+    other = blocks["sub_dma"]["base"]
+    yield 0, other, 0, 1, 0, words[other]
+
+
+def compare(trace, vectors):
+    rows = [line.split()[1:] for line in trace.splitlines() if line.startswith("TX ")]
+    for i, (op, addr, _, _, status, data) in enumerate(vectors):
+        expected = [f"{status:x}", f"{data:08x}"]
+        actual = rows[i] if i < len(rows) else []
+        if actual != expected:
+            return {"index": i, "address": f"0x{addr:08x}", "operation": ["read", "write", "timeout read"][op],
+                    "expected": expected, "observed": actual}
+    if len(rows) != len(vectors) or "DONE" not in trace.splitlines():
+        return {"error": "unexpected completion or incomplete simulation", "observed_count": len(rows)}
+    return {}
+
+
+def verify(path, seed):
+    report = {"ok": False, "seed": seed}
+    try:
+        spec = yaml.safe_load(Path(path).read_text())
+        if spec != yaml.safe_load(PROFILE.read_text()):
+            return dict(report, error="verify currently supports the shipped soc9 specification only")
+        iv, vvp = tools.find("iverilog"), tools.find("vvp")
+        if not (iv and vvp):
+            return dict(report, error="iverilog and vvp are required")
+        built = soc.build(path)
+        if not built["ok"]:
+            return dict(report, error="fabric generation failed", findings=[f.to_dict() for f in built["findings"]])
+        vectors = list(transactions(spec, seed))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rtl = []
+            for name, content in built["files"].items():
+                if name.startswith("rtl/") and name.endswith(".sv"):
+                    dest = root / Path(name).name
+                    dest.write_text(content)
+                    rtl.append(str(dest))
+            (root / "vectors.txt").write_text("".join(
+                f"{op} {addr:x} {data:x} {prot:x}\n" for op, addr, data, prot, _, _ in vectors))
+            subprocess.run([iv, "-g2012", "-s", "verify_soc9", "-o", "sim.vvp",
+                            str(HERE / "verify_soc9.sv"), *rtl], cwd=root, capture_output=True,
+                           text=True, timeout=90, check=True)
+            sim = subprocess.run([vvp, "-n", "sim.vvp"], cwd=root, capture_output=True, text=True, timeout=90)
+            failure = compare(sim.stdout, vectors)
+            if sim.returncode or failure:
+                return dict(report, **failure, diagnostic=(sim.stdout + sim.stderr)[-600:])
+            return dict(report, ok=True, transactions=len(vectors))
+    except subprocess.CalledProcessError as err:
+        return dict(report, error=f"RTL compile exited {err.returncode}", diagnostic=(err.stdout + err.stderr)[-2000:])
+    except (OSError, ValueError, yaml.YAMLError, subprocess.TimeoutExpired) as err:
+        return dict(report, error=str(err))

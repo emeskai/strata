@@ -242,3 +242,15 @@ Known limits:
 ## License
 
 Strata is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+
+### Verify transactions on the soc9 example
+
+Run `bin/fabric verify examples/soc9/soc9.fab.yaml --seed 42 --json` with
+Icarus Verilog and vvp available. The command builds the fabric in a temporary
+directory and compares CPU AXI completions with register values calculated from
+the input YAML. It checks full-word writes and reads, response backpressure,
+secure access denial, and a stopped-clock read followed by a read of another
+leaf after recovery. A mismatch reports the seed, transaction index, address,
+and expected and observed status/data in hexadecimal. Verification errors exit
+nonzero. This first profile accepts the shipped soc9 specification and exercises
+one CPU transaction at a time.
