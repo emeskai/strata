@@ -417,6 +417,11 @@ def elaborate(raw, variant=None, overrides=()):
                 blocks[-1]["memory"] = mem_geom(b["memory"])
             if kind in ("external", "irq", "pmu", "perfmon", "firewall", "faultcap"):
                 blocks[-1]["size"] = b.get("size", span)
+            if kind == "external" and b.get("bus", "ext") != "ext":   # Wave 3: standard APB4 / AXI4-Lite master port
+                blocks[-1]["ext_bus"] = b["bus"]
+                if b["bus"] == "axi4-lite" and span > (1 << 29):
+                    fs.append(_f("FC840", f"/blocks/{i}/size", f"{nm}: an AXI4-Lite external region is at most 512 MiB (offset bits 31:29 carry AxPROT inside the fabric)",
+                                 "Lower size, or split the region into several blocks."))
             for k7, m7 in (("require_secure", "require_secure"), ("require_privileged", "require_privileged"), ("firewall", "lockable"),
                            ("timeout_cycles", "timeout_cycles"), ("shadow", "shadow"), ("shadow_commit", "shadow_commit"),
                            ("soft_reset", "soft_reset"), ("_softrst_ctrl", "softrst_ctrl")):   # Phase 7A, 7C
@@ -679,6 +684,7 @@ def emit_fabric(M):
           "    for (int i = 0; i < N; i++) if (gnt[i]) begin",
           "      sel_tgt = m_tgt[i];",
           "      t_in_data = (m_tgt[i] == TW'(" + str(T) + ")) ? {m_we[i], 30'd0, m_code[i], 32'd0, 4'd0} : {m_we[i], m_off[i], m_req_data[i][35:0]};",
+          *[f"      if (m_tgt[i] == TW'({t})) t_in_data[67:65] = m_prot[i] ^ 3'b010;   // {b['name']}: AXI4-Lite external, carry AxPROT" for t, b in enumerate(blocks) if b.get("ext_bus") == "axi4-lite"],
           "    end",
           f"    for (int t = 0; t <= {T}; t++) t_in_valid[t] = any_gnt && (sel_tgt == TW'(t));",
           "  end",
@@ -698,6 +704,7 @@ def emit_fabric(M):
           f"  assign t_resp_data[{T}] = {{err_q, 32'd0}};"]
     if not grouped:
         L = L[:hdr_end] + p7a.decls(M, False) + p7a.deny_map(L[hdr_end:], M)
+        L[hdr_end:hdr_end] = _prot_lines(M)
         L += p5b.hold_decls(M)
     leaf = LEAF_BUSES[M["leaf_bus"]]
     for t, b in enumerate(blocks):
@@ -783,9 +790,78 @@ def emit_fabric(M):
         L[blk_start:] = _p9_dom(L[blk_start:], b, fc)
     L += p5b.qchannel_logic(M)
     L += p7a.tail_lines(M, grouped)
+    L += _sec_checks(M, grouped, part)
     L.append("endmodule")
     from . import p7b, p7c
     return p7c.post_fabric(M, p7b.post_fabric(M, "\n".join(L) + "\n"))
+
+
+def _sec_checks(M, grouped, part):
+    """Wave 3: post-security checks that run in any simulator (+define+FC_SIM_ASSERT). Each check is derived from the
+    spec (view range, perm, require_secure / require_privileged, firewall lock bit), not from the generated security
+    stage, and checks the routed result (m_tgt / m_code after AxPROT and firewall) plus the target request valids."""
+    if not M.get("security_stage"):
+        return []
+    T, B = len(M["blocks"]), M["blocks"]
+    lay = (M.get("bundle") or {}).get("layout") or {}
+    fw = M.get("firewall")
+    L = ["BTifdef FC_SIM_ASSERT",
+         "  // post-security checks (simulation only): a denied request goes to the local error leaf with a non-OKAY code",
+         "  // and never raises a target request valid; an allowed request reaches its target."]
+    chk = []
+    for i, m in enumerate(M["masters"]):
+        s = m.get("security") or {}
+        if s.get("prot_ports"):
+            pl = lay["prot"][0]
+            ns, pv = f"m_req_data[{i}][{pl + 1}]", f"m_req_data[{i}][{pl}]"
+        else:
+            ns, pv = ("1'b0" if s.get("secure", False) else "1'b1"), ("1'b1" if s.get("privileged", False) else "1'b0")
+        hi = ""
+        if lay.get("addr_hi"):
+            a0 = lay["addr_hi"][0]
+            hi = f"(m_req_data[{i}][{a0 + 31}:{a0}] != 32'h{s.get('addr_hi', 0) & 0xFFFFFFFF:08x})"
+        for v in m["map"]:
+            b = B[v["tgt"]]
+            terms = []
+            if v.get("sec") or b.get("require_secure"):
+                terms.append(ns)
+            if v.get("priv") or b.get("require_privileged"):
+                terms.append(f"!{pv}")
+            k = fw["bits"].get(b["name"]) if fw else None
+            if k is not None and not s.get("firewall_exempt"):
+                terms.append(f"(m_we[{i}] ? fw_wlock[{k}] : fw_rlock[{k}])")
+            if hi:
+                terms.append(hi)
+            rng = f"m_req_valid[{i}] && {_rng(i, v['lo'], v['hi'])}"
+            ok_r, ok_w = PERM_RD[v["perm"]], PERM_WR[v["perm"]]
+            perm = "1'b1" if ok_r and ok_w else f"!m_we[{i}]" if ok_r else f"m_we[{i}]" if ok_w else "1'b0"
+            dn = " || ".join(terms) or "1'b0"
+            tag = f"{m['name']}_{v['block']}_{v['lo']:x}"
+            if terms:
+                chk.append(f"    if ({rng} && ({dn}) && !(m_tgt[{i}] == TW'({T}) && m_code[{i}] != 2'b00)) $error(QFC_ASSERT_FAIL a_{tag}_denied: denial not routed to the error leafQ);")
+                if not (grouped or part):
+                    chk.append(f"    if (gnt[{i}] && {rng} && ({dn}) && (|t_in_valid[{T - 1}:0])) $error(QFC_ASSERT_FAIL a_{tag}_no_req_valid: denied request raised a target req_validQ);")
+            if perm != "1'b0":
+                chk.append(f"    if ({rng} && ({perm}) && !({dn}) && m_tgt[{i}] != TW'({v['tgt']})) $error(QFC_ASSERT_FAIL a_{tag}_allowed: allowed request not routed to {v['block']}Q);")
+    fc = M["fabric_clock"]
+    L += [f"  always @(posedge clk_{fc}) if (rn_{fc}) begin"] + chk + ["  end", "BTendif"]
+    return [x.replace("BT", chr(96)).replace("Q);", chr(34) + ");").replace("$error(Q", "$error(" + chr(34)) for x in L]
+
+
+def _prot_lines(M):
+    """Wave 3: AxPROT of each master for AXI4-Lite external blocks (flat core only)."""
+    if not any(b.get("ext_bus") == "axi4-lite" for b in M["blocks"]):
+        return []
+    L = ["  logic [2:0] m_prot [0:N-1];   // AxPROT per master (AXI4-Lite external blocks)"]
+    lay = (M.get("bundle") or {}).get("layout")
+    for i, m in enumerate(M["masters"]):
+        if lay:
+            pl = lay["prot"][0]
+            L.append(f"  assign m_prot[{i}] = m_req_data[{i}][{pl + 2}:{pl}];")
+        else:
+            sec = m.get("security") or {}
+            L.append(f"  assign m_prot[{i}] = 3'd{(0 if sec.get('secure', False) else 2) | (1 if sec.get('privileged', False) else 0)};   // static (no AxPROT ports)")
+    return L
 
 
 def _p9_dom(lines, b, fc):
@@ -803,6 +879,15 @@ def block_ports(b):
     if k in ("irq", "pmu", "perfmon"):
         from . import p5b
         return p5b.block_ports(b)
+    if k == "external" and b.get("ext_bus") == "apb4":
+        return [("output", 1, "ext_psel"), ("output", 1, "ext_penable"), ("output", 1, "ext_pwrite"), ("output", 32, "ext_paddr"),
+                ("output", 32, "ext_pwdata"), ("output", 4, "ext_pstrb"), ("input", 32, "ext_prdata"), ("input", 1, "ext_pready"), ("input", 1, "ext_pslverr")]
+    if k == "external" and b.get("ext_bus") == "axi4-lite":
+        return [("output", 32, "ext_awaddr"), ("output", 3, "ext_awprot"), ("output", 1, "ext_awvalid"), ("input", 1, "ext_awready"),
+                ("output", 32, "ext_wdata"), ("output", 4, "ext_wstrb"), ("output", 1, "ext_wvalid"), ("input", 1, "ext_wready"),
+                ("input", 2, "ext_bresp"), ("input", 1, "ext_bvalid"), ("output", 1, "ext_bready"),
+                ("output", 32, "ext_araddr"), ("output", 3, "ext_arprot"), ("output", 1, "ext_arvalid"), ("input", 1, "ext_arready"),
+                ("input", 32, "ext_rdata"), ("input", 2, "ext_rresp"), ("input", 1, "ext_rvalid"), ("output", 1, "ext_rready")]
     if k == "external":
         return [("output", 1, "ext_req_valid"), ("input", 1, "ext_req_ready"), ("output", 1, "ext_req_write"), ("output", 32, "ext_req_addr"),
                 ("output", 32, "ext_req_wdata"), ("output", 4, "ext_req_wstrb"), ("input", 1, "ext_resp_valid"), ("output", 1, "ext_resp_ready"),
@@ -836,6 +921,17 @@ def _p5_instance(M, b, AW):
     if k in ("firewall", "faultcap"):
         from . import p7a
         return p7a.instance(M, b, io)
+    if k == "external" and b.get("ext_bus") == "apb4":
+        return [f"  // external region, APB4 master port {nm}_ext_p* (one transfer at a time; PREADY wait states and PSLVERR pass through)",
+                f"  fc_bus_apb4_m u_ext_{nm} ({io},", "    " + ", ".join(f".{n[4:]}({nm}_{n})" for _, _, n in block_ports(b)) + ");"]
+    if k == "external" and b.get("ext_bus") == "axi4-lite":
+        c = ", ".join(f".m_{n[4:]}({nm}_{n})" for _, _, n in block_ports(b) if n not in ("ext_awaddr", "ext_araddr", "ext_awprot", "ext_arprot"))
+        return [f"  // external region, AXI4-Lite master port {nm}_ext_* (up to {1 << AW} in flight, in order). Offset bits 31:29 carry AxPROT ^ 3'b010",
+                "  // from the fabric core (zero = non-secure, unprivileged, data: fail closed); the port sees them as AxPROT and a 29-bit offset.",
+                f"  logic [31:0] {nm}_xaw, {nm}_xar;",
+                f"  fc_p8_axil_m #(.OAW({AW})) u_ext_{nm} ({io},", f"    .m_awaddr({nm}_xaw), .m_araddr({nm}_xar), {c});",
+                f"  assign {nm}_ext_awaddr = {{3'b000, {nm}_xaw[28:0]}}; assign {nm}_ext_awprot = {nm}_xaw[31:29] ^ 3'b010;",
+                f"  assign {nm}_ext_araddr = {{3'b000, {nm}_xar[28:0]}}; assign {nm}_ext_arprot = {nm}_xar[31:29] ^ 3'b010;"]
     if k == "external":
         return [f"  // external region: no storage here; requests leave on {nm}_ext_req_*, in-order responses return on {nm}_ext_resp_*",
                 f"  fc_ext_region #(.AW({AW})) u_ext_{nm} ({io},", f"    {pp});"]
@@ -1252,6 +1348,8 @@ def p5_thunks(M):
     from . import p7c
     if p7c.needs_lib(M):
         out["rtl/fc_p7c_lib.sv"] = lambda: (HERE / "rtl_lib/fc_p7c_lib.sv").read_text()
+    if M.get("partitions") or any(b.get("ext_bus") == "axi4-lite" for b in M["blocks"]):   # Phase 8 / Wave 3 AXI4-Lite external (fc_p8_axil_m)
+        out["rtl/fc_p8_lib.sv"] = lambda: (HERE / "rtl_lib/fc_p8_lib.sv").read_text()
     if M.get("partitions"):   # Phase 8 (fc_p8_axil_m; splitters also use fc_soc_lib.sv)
         out["rtl/fc_p8_lib.sv"] = lambda: (HERE / "rtl_lib/fc_p8_lib.sv").read_text()
         from . import splitters

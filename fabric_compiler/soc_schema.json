@@ -344,6 +344,15 @@
             "minimum": 4,
             "description": "bytes of address space (kind external)"
           },
+          "bus": {
+            "enum": [
+              "ext",
+              "apb4",
+              "axi4-lite"
+            ],
+            "default": "ext",
+            "description": "kind external: port protocol on the fabric top. ext: <block>_ext_req_* / <block>_ext_resp_* pair; apb4: APB4 master <block>_ext_p*; axi4-lite: AXI4-Lite master <block>_ext_aw*, w*, b*, ar*, r* (AxPROT from the requesting master)"
+          },
           "memory": {
             "$ref": "#/$defs/memory"
           },
@@ -1327,6 +1336,15 @@
           "type": "integer",
           "minimum": 4,
           "description": "bytes of address space (kind external)"
+        },
+        "bus": {
+          "enum": [
+            "ext",
+            "apb4",
+            "axi4-lite"
+          ],
+          "default": "ext",
+          "description": "kind external: port protocol on the fabric top. ext: <block>_ext_req_* / <block>_ext_resp_* pair; apb4: APB4 master <block>_ext_p*; axi4-lite: AXI4-Lite master <block>_ext_aw*, w*, b*, ar*, r* (AxPROT from the requesting master)"
         },
         "memory": {
           "$ref": "#/$defs/memory"

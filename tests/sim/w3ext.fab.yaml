@@ -1,0 +1,15 @@
+# Wave 3 test spec: external blocks with standard APB4 and AXI4-Lite master ports.
+chip: w3ext
+fabric_clock: core
+clocks:
+  core: {freq: 500MHz}
+masters:
+  - name: cpu
+    bus: axi4-lite
+    ot_depth: 2
+    security_prot: true
+    view: {access: {regs: RW, apbx: RW, axix: RW}}
+blocks:
+  - {name: regs, base: 0x00000, regs: 4}
+  - {name: apbx, base: 0x10000, kind: external, bus: apb4, size: 0x1000, timeout_cycles: 64}
+  - {name: axix, base: 0x20000, kind: external, bus: axi4-lite, size: 0x1000, timeout_cycles: 64}
