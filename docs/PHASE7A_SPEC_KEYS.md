@@ -55,7 +55,9 @@ the locks. Typical use: boot firmware programs keys and fuses, then sets the loc
 
 - `timeout_cycles` on a block, sub-block or memory wraps its leaf in `fc_leaf_timeout`, in the leaf's own clock. If the
   head request gets no response within that many leaf cycles, the master gets SLVERR with rdata 0. The leaf's late
-  response is later drained and dropped. A request the leaf has not accepted yet is withdrawn and answered locally.
+  response is later drained and dropped. A request the leaf has not accepted by the deadline is answered locally, but
+  it stays offered to the leaf, unchanged, until the leaf accepts it. Its response is then drained. At most 255
+  responses are owed at any time, so the drain counter cannot wrap.
   Later transactions, to that leaf and to others, complete normally.
 - `fault_capture: {base}` adds a CSR block. It holds STATUS @0 (bit0 VALID W1C, bit1 OVERFLOW W1C, bit2 WRITE, bits 15:8
   MASTER), ADDR @4 (global address) and COUNT @8. It drives the top-level outputs `fault_irq` (one-cycle pulse per fault),

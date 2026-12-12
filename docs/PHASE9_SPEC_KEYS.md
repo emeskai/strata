@@ -9,7 +9,7 @@ Opt-in. A spec without these keys gives byte-identical output to Phase 8.
 |---|---|---|---|
 | `clock` | clock name | parent clock | The clock of this partition. If it differs from the parent clock, Strata puts ONE crossing at the partition boundary. The crossing is `fc_sync_ratio_bridge` for a same-group clock with `ratio: N`. Otherwise it is an `fc_cdc_fifo` pair with `cdc.sync_stages` synchronizers. |
 | `power_domain` | domain name | parent domain | A switchable domain gets ONE `fc_iso` isolator at the partition boundary. It uses the domain's `isolation` mode (error or value). The partition reset is `rst && pwr_on_<domain>`, synchronized. |
-| `timeout_cycles` | 2..65535 | none | A timeout at the partition boundary, in parent-clock cycles. A request with no response in time gets SLVERR. The top port `<partition>_timeout_irq` pulses for one cycle. A late response is drained. |
+| `timeout_cycles` | 2..65535 | none | A timeout at the partition boundary, in parent-clock cycles. A request with no response in time gets SLVERR. The top port `<partition>_timeout_irq` pulses for one cycle. A late response is drained. A request offered but not accepted by the deadline stays offered, unchanged, until the subsystem accepts it. At most 255 responses are owed, so the drain counter cannot wrap. |
 | `count` | 2..64 | none | Stamp-once tile partition. Strata makes N instances `<name>_0` .. `<name>_<N-1>` of ONE module `<chip>_split_<name>`. Instance i owns the i-th instance of each child array or family. The parent subtracts each tile base, so the shared module decodes tile-relative offsets `[0, size)`. |
 
 ## Rules

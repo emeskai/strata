@@ -48,7 +48,10 @@ raz_wi; APB dbg, non-secure and unprivileged; 11 blocks + a pe[0..3] composite a
   domain, the external region and the memory.
   - When the head request passes `timeout_cycles` it answers an internal code that carries the global address.
   - It counts late responses and drains them.
-  - A request the leaf never accepted is withdrawn and answered locally.
+  - A request the leaf did not accept by the deadline is answered locally. It stays offered, unchanged, until the leaf
+    accepts it (valid/ready stability). Its response is then drained.
+  - At most 255 responses are owed at any time, so the drain counter cannot wrap (fixed after release; see
+    "Timeout recovery fixes" in `PHASE9_RESULTS.md`).
   - The master edge turns the code into SLVERR with rdata 0 and feeds **fc_fault_cap**: first fault {master, write,
     address}, OVERFLOW, COUNT, `fault_irq` pulse and top-level `fault_*` outputs.
 - **completion_timeout_cycles** per master: FC811 (error) if leaf timeout + path latency exceeds it, and FC812

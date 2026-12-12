@@ -41,3 +41,12 @@ Generated splitters: `soc9_split_top_split.sv`, `soc9_split_sub.sv`, `soc9_split
 - **Stamp partitions.** They hold only leaves. Nested partitions inside a tile are not supported yet.
 - **Timeout events.** The partition timeout does not feed the Phase 7A fault-capture block. It has its own `<partition>_timeout_irq` port.
 - **Not covered.** No OpenROAD run on the Phase 9 modules. The FC403 timing check still models the flat core.
+
+## Timeout recovery fixes
+
+Two bugs in `fc_leaf_timeout` (Phase 7A) and `fc_p9_part_timeout` (Phase 9) are fixed.
+
+- **Drain counter wrap (high).** The 8-bit counter of owed late responses could wrap from 255 to 0. A late response could then reach a newer read as its data. Now a request is admitted only when owed responses + accepted requests + a parked offer < 255. The counter cannot wrap. When 255 responses are owed, a new request gets the timeout response and does not reach the leaf.
+- **Withdrawn request (medium).** On a timeout, the wrapper could drop `d_req_valid` before the receiver accepted the request. Now the request stays valid and unchanged until the receiver accepts it. READY on the deadline cycle completes the request normally, with one completion. If READY comes later, the master gets the timeout response and the late response is drained.
+- **No added latency.** The request path stays combinational, so every measured latency and the perf model stay the same. `d_req_valid` does not depend on `d_req_ready` or on the timer.
+- **Tests.** `tests/sim/tb_timeout_fixes.sv` runs on both modules. It has a per-cycle valid/ready monitor and an in-order scoreboard. It sends 260 reads that time out across the 255/256 boundary, drains 255 poison responses, then checks 4 reads to distinct addresses. It also covers READY on the deadline cycle, a permanent stall with recovery, and 3000 random requests. The old RTL fails this bench: it forwards the poison responses and has 4 valid/ready violations.
