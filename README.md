@@ -19,6 +19,8 @@ Core capabilities:
 - **Real-SoC partition features.** A partition can have its own clock, power domain and timeout. Strata puts the CDC, the isolation and the timeout at the partition boundary, once.
 - **Stamp-once tiles.** Strata emits one shared splitter module for a repeated tile. The fabric instantiates it once per tile.
 - **Security and ordering.** Strata supports AxPROT security checks, a runtime firewall, strict write ordering and fence registers.
+- **Per-master response return.** In the flat core and in an `fc` root splitter, each master gets its responses in its own order. A hung target does not stop a master that uses a different target.
+- **Standard ports for external IP.** A `kind: external` block can have an APB4 or AXI4-Lite master port (`bus: apb4` or `bus: axi4-lite`).
 - **Pre-RTL performance and timing model.** Strata calculates the latency of each path, the bottleneck and the timing slack.
 - **Offline HTML viewer.** One HTML file shows the topology, address maps, performance and power domains. It needs no network.
 - **CLI and MCP server.** Every command prints JSON. Agents can use the same commands through the Model Context Protocol (MCP).

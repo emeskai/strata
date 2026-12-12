@@ -668,6 +668,8 @@ def emit_fabric(M):
     elif part:
         from . import splitters
         L += splitters.core_lines(M)
+    elif N > 1:
+        L += _pm_core(M)
     else:
      L += [f"  logic [{T}:0] t_in_valid, t_in_ready, t_resp_valid, t_resp_ready;",
           f"  logic [68:0] t_in_data; logic [34:0] t_resp_data [0:{T}];",
@@ -846,6 +848,70 @@ def _sec_checks(M, grouped, part):
     fc = M["fabric_clock"]
     L += [f"  always @(posedge clk_{fc}) if (rn_{fc}) begin"] + chk + ["  end", "BTendif"]
     return [x.replace("BT", chr(96)).replace("Q);", chr(34) + ");").replace("$error(Q", "$error(" + chr(34)) for x in L]
+
+
+def _pm_core(M):
+    """Wave 3 flat core, N > 1 masters: per-master response return. Each master has its own order FIFO (target index of
+    every request in flight, T = local error) and its own local-error FIFO; each target reached by more than one master
+    has an owner FIFO (master index of every request in flight to it). Master i takes a response as soon as its oldest
+    request's target answers and that target's oldest owner is i. Per-master order stays strict, a response costs no
+    extra cycle, and a slow target only holds the masters that wait on it (no cross-master head-of-line blocking)."""
+    fc, T, AW, N = M["fabric_clock"], len(M["blocks"]), M["aw"], len(M["masters"])
+    reach = {}
+    for i, m in enumerate(M["masters"]):
+        for v in m["map"]:
+            reach.setdefault(v["tgt"], set()).add(i)
+    shared = sorted(t for t, ms in reach.items() if len(ms) > 1)
+    tm = M.get("_pm_note")
+    del tm
+    L = [f"  logic [{T}:0] t_in_valid, t_in_ready, t_resp_valid, t_resp_ready;",
+         f"  logic [68:0] t_in_data; logic [34:0] t_resp_data [0:{T}];",
+         "  logic [N-1:0] arb_req, gnt; logic [7:0] gidx; logic ord_in_ready, any_gnt;",
+         "  logic [TW-1:0] sel_tgt;",
+         "  logic [N-1:0] om_ir, om_v, om_pop, em_ir, em_v; logic [TW-1:0] om_q [0:N-1]; logic [2:0] em_q [0:N-1];",
+         f"  logic [{T}:0] ow_ok; logic [MW-1:0] t_own [0:{T}];",
+         "  always_comb begin",
+         "    for (int i = 0; i < N; i++) arb_req[i] = m_req_valid[i] && t_in_ready[m_tgt[i]] && om_ir[i] && em_ir[i] && ow_ok[m_tgt[i]];",
+         "  end",
+         f"  fc_arb #(.N(N), .RR(1'b{1 if M['arbitration'] == 'round_robin' else 0})) u_arb (.clk(clk_{fc}), .rst_n(rn_{fc}), .req(arb_req), .adv(any_gnt), .gnt(gnt), .gidx(gidx));",
+         "  assign any_gnt = |gnt;",
+         "  assign m_req_ready = gnt;",
+         "  assign ord_in_ready = &((om_ir & em_ir) | ~gnt);",
+         "  always_comb begin",
+         "    sel_tgt = '0; t_in_data = '0;",
+         "    for (int i = 0; i < N; i++) if (gnt[i]) begin",
+         "      sel_tgt = m_tgt[i];",
+         "      t_in_data = (m_tgt[i] == TW'(" + str(T) + ")) ? {m_we[i], 30'd0, m_code[i], 32'd0, 4'd0} : {m_we[i], m_off[i], m_req_data[i][35:0]};",
+         *[f"      if (m_tgt[i] == TW'({t})) t_in_data[67:65] = m_prot[i] ^ 3'b010;   // {b['name']}: AXI4-Lite external, carry AxPROT" for t, b in enumerate(M["blocks"]) if b.get("ext_bus") == "axi4-lite"],
+         "    end",
+         f"    for (int t = 0; t <= {T}; t++) t_in_valid[t] = any_gnt && (sel_tgt == TW'(t));",
+         "  end",
+         f"  // per-master response return (Wave 3): order FIFO + local-error FIFO per master (depth {M['order_depth']}), owner FIFO per shared target",
+         f"  assign t_in_ready[{T}] = 1'b1; assign t_resp_valid[{T}] = 1'b0; assign t_resp_data[{T}] = '0; assign ow_ok[{T}] = 1'b1; assign t_own[{T}] = '0;"]
+    for i in range(N):
+        L += [f"  fc_fifo #(.W(TW), .AW({AW})) u_order_m{i} (.clk(clk_{fc}), .rst_n(rn_{fc}), .in_valid(gnt[{i}]), .in_ready(om_ir[{i}]), .in_data(sel_tgt),",
+              f"    .out_valid(om_v[{i}]), .out_ready(om_pop[{i}]), .out_data(om_q[{i}]));",
+              f"  fc_fifo #(.W(3), .AW({AW})) u_err_m{i} (.clk(clk_{fc}), .rst_n(rn_{fc}), .in_valid(gnt[{i}] && t_in_valid[{T}]), .in_ready(em_ir[{i}]),",
+              f"    .in_data({{t_in_data[68], t_in_data[37:36]}}), .out_valid(em_v[{i}]), .out_ready(om_pop[{i}] && (om_q[{i}] == TW'({T}))), .out_data(em_q[{i}]));"]
+    for t in range(T):
+        if t in shared:
+            L += [f"  logic {M['blocks'][t]['name']}_owv;",
+                  f"  fc_fifo #(.W(MW), .AW({AW})) u_towner_{t} (.clk(clk_{fc}), .rst_n(rn_{fc}), .in_valid(t_in_valid[{t}]), .in_ready(ow_ok[{t}]), .in_data(gidx[MW-1:0]),",
+                  f"    .out_valid({M['blocks'][t]['name']}_owv), .out_ready(t_resp_valid[{t}] && t_resp_ready[{t}]), .out_data(t_own[{t}]));   // {M['blocks'][t]['name']}"]
+        else:
+            L.append(f"  assign ow_ok[{t}] = 1'b1; assign t_own[{t}] = MW'({min(reach.get(t, {0}))});   // {M['blocks'][t]['name']}: one master")
+    L += ["  always_comb begin",
+          "    for (int i = 0; i < N; i++) begin",
+          "      m_resp_valid[i] = 1'b0; m_resp_data[i] = {em_q[i], 32'd0};",
+          f"      if (om_v[i] && om_q[i] == TW'({T})) m_resp_valid[i] = em_v[i];",
+          f"      else if (om_v[i]) begin m_resp_valid[i] = t_resp_valid[om_q[i]] && (t_own[om_q[i]] == MW'(i)); m_resp_data[i] = t_resp_data[om_q[i]]; end",
+          "      om_pop[i] = m_resp_valid[i] && m_resp_ready[i];",
+          "    end",
+          f"    t_resp_ready = '0;",
+          f"    for (int t = 0; t < {T}; t++)",
+          "      for (int i = 0; i < N; i++) if (om_v[i] && om_q[i] == TW'(t) && t_own[t] == MW'(i)) t_resp_ready[t] = m_resp_ready[i];",
+          "  end"]
+    return L
 
 
 def _prot_lines(M):

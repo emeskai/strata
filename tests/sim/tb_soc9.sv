@@ -57,7 +57,7 @@ module tb_soc9;
     @(negedge clk); psel = 0; penable = 0;
   endtask
   localparam logic [31:0] SUB = 32'h00100000, TILE = 32'h00200000, CFG = 32'h00300000, SEC = 32'h00300100;
-  logic [31:0] d, q; logic [1:0] r; logic e; int lat, lsub, lcfg;
+  logic [31:0] d, q; logic [1:0] r; logic e; int lat, lsub, lcfg, t0, dcyc;
   initial begin
     repeat (4) @(posedge sclk); rstn = 1; repeat (6) @(posedge sclk);
     // 1. partition-boundary CDC: both leaves of the 200 MHz 'sub' partition through ONE crossing
@@ -95,14 +95,24 @@ module tb_soc9;
     bq.delete();
     axr(CFG + 4, d, r, lat); chk(d == 32'h0D0E0002, "cfg+4 landed");
     axr(SUB + 4, d, r, lat); chk(d == 32'h0D0E0001, "sub_ctrl+4 landed");
-    // 5. partition timeout: gate the subsystem clock; the boundary answers SLVERR and pulses timeout_irq
+    // 5. partition timeout + per-master response return: gate the subsystem clock and start a cpu read of 'sub'.
+    //    Without waiting for the timeout, dbg reads cfg: it completes while cpu is still hung, then cpu times out.
     sclk_en = 0; irqs = 0;
-    axr(SUB, d, r, lat); chk(r == 2'b10, $sformatf("hung partition read -> SLVERR, got %b", r));
+    @(negedge clk); araddr = SUB; arvalid = 1; #0.1;
+    while (!arready) @(negedge clk);
+    @(negedge clk); arvalid = 0;
+    repeat (2) @(negedge clk);
+    t0 = cyc; apb(0, CFG, 0, q, e); dcyc = cyc - t0;
+    chk(!e && q == 32'hC0F60000, $sformatf("dbg reads cfg while cpu is hung on sub (%h)", q));
+    chk(dcyc < 25, $sformatf("dbg cfg read finished in %0d cycles while cpu is hung", dcyc));
+    chk(rq.size() == 0 && irqs == 0, "cpu still waiting on sub after the dbg read (no response, no timeout yet)");
+    while (rq.size() == 0) @(negedge clk);
+    {r, d} = rq.pop_front(); lat = rt.pop_front() - at.pop_front();
+    chk(r == 2'b10, $sformatf("hung partition read -> SLVERR, got %b", r));
     chk(lat >= 400 && lat < 440, $sformatf("timeout after %0d cycles (timeout_cycles 400)", lat));
     chk(irqs == 1, $sformatf("sub_timeout_irq pulsed %0d time(s)", irqs));
+    $display("DBG_WHILE_HUNG dbg_cycles=%0d cpu_timeout_lat=%0d", dcyc, lat);
     axr(CFG, d, r, lat); chk(r == 2'b00 && d == 32'hC0F60000, "root not wedged: cfg read after the timeout answered");
-    // This cfg read is issued after the hung read was answered (clock still gated). A cfg read issued while the hung
-    // read is still pending waits behind it: responses return in order (no non-blocking return path yet).
     sclk_en = 1; repeat (200) @(negedge clk);
     axr(SUB, d, r, lat); chk(r == 2'b00 && d == 32'h5B0C0001, $sformatf("late response drained; sub_ctrl reads %h", d));
     chk(rq.size() == 0, "no stray late response reached the master");

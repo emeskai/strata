@@ -1,7 +1,7 @@
-# Wave 3 Review Fixes (Partial)
+# Wave 3 Review Fixes
 
-This wave adds bounded formal checks and repairs the CI workflow. The other Wave 3 items are not done yet.
-This file tells which items are done and which are open.
+Part 1 adds bounded formal checks and repairs the CI workflow. Part 2 adds standard ports for external blocks,
+post-security checks that run in simulation, and per-master response return. This file tells what is done and what is open.
 
 ## Done
 
@@ -41,12 +41,57 @@ Limits of these checks:
 - The valid/ready stability check stops after the first domain reset, because a domain reset withdraws the
   parked offer by design.
 
+### APB4 and AXI4-Lite ports for external blocks (review item 8)
+
+A `kind: external` block has a new optional key `bus`: `ext` (default, the old `<block>_ext_req_*` / `<block>_ext_resp_*` pair),
+`apb4` or `axi4-lite`. Old specs give the same output.
+
+- `apb4`: ports `<block>_ext_psel`, `_penable`, `_pwrite`, `_paddr`, `_pwdata`, `_pstrb`, `_prdata`, `_pready`, `_pslverr`, driven by the
+  verified `fc_bus_apb4_m` bridge. The port names keep the block prefix of the old external ports.
+- `axi4-lite`: ports `<block>_ext_awaddr` to `<block>_ext_rready` with `awprot` and `arprot`, driven by the verified `fc_p8_axil_m`
+  bridge (up to the order depth in flight). In the flat core the AxPROT of the requesting master travels in offset bits
+  31:29 (XOR 3'b010, so zero means non-secure, unprivileged: fail closed). The port shows a 29-bit offset. Finding FC840
+  rejects a larger region. The grouped and partitioned cores give the fixed value 3'b010.
+- The block keeps `clock`, `timeout_cycles`, `power_domain` and security, because only the leaf instance changes.
+- Tests: `tests/test_wave3_ext_sva.py` and `tests/sim/tb_wave3_ext.sv` attach a real APB4 slave (wait states, PSLVERR, byte
+  strobes) and a real AXI4-Lite slave (random AW/W/AR ready, B and R stalls, SLVERR, AxPROT log) to the generated fabric.
+  36 of 36 checks pass, including a hung APB slave that the leaf timeout answers with SLVERR.
+
+### Post-security checks that run in simulation (review item 4c)
+
+The fabric has a new `ifdef FC_SIM_ASSERT` block when the security stage exists. The generator derives each check from the
+spec (view range, permission, `require_secure`, `require_privileged`, firewall lock bit, 64-bit aperture), not from the
+generated security stage. The checks look at the routed result after AxPROT and firewall:
+
+- a denied request goes to the local error leaf with a non-OKAY code;
+- a denied request never raises a target `t_in_valid` (flat core);
+- an allowed request reaches its target.
+
+`tests/test_wave3_ext_sva.py` runs `tb_soc7a` (flat and grouped) with `-DFC_SIM_ASSERT` in Icarus Verilog: 242 of 242 checks
+pass and no check fires. Fault injection (`assign m_sdeny[0] = 1'b0`) makes the checks fire (for example
+`a_cpu_keys_1000_denied` and `a_cpu_keys_1000_no_req_valid`). Verilator `--binary --assert` was not used: the box has no
+C++ build tools for it.
+
+### Per-master response return (review item 6)
+
+- **Flat core, two or more masters:** one order FIFO per master (`u_order_m<i>`, target index of each request in flight),
+  one local-error FIFO per master (`u_err_m<i>`), and one owner FIFO (`u_towner_<t>`) per target that more than one master
+  reaches. Master i takes a response when the target of its oldest request answers and the oldest owner of that target
+  is i. Grants are in one global order, so the oldest request is always at the head of both FIFOs: no deadlock. A
+  single-master fabric keeps the old single order FIFO (same output).
+- **Partitioned core with an `fc` root splitter and two or more masters (`soc8`, `soc8_bus`, `soc9`):** the root splitter gets
+  `up_req_mid` (master index) and one response channel per master (`up_resp_valid[i]`, own register slices). Inside: an
+  order FIFO per master and an owner FIFO per child. The core has an order FIFO and a local-error FIFO per master.
+- **Result in `tb_soc9`:** with the `sub` clock stopped, cpu reads `sub`. Without a wait for the timeout, dbg reads `cfg`: the
+  read finishes in 12 cycles while cpu still waits. Then cpu gets SLVERR after 404 cycles. The old RTL needs 403 cycles
+  for the same dbg read. The normal latency does not change (`LAT sub=53 cfg=10`).
+- **Flat result (`tests/sim/tb_wave3_per_master.sv`):** cpu reads an external region that the testbench stalls. Four dbg
+  reads of a CSR block finish in 8 cycles each while cpu waits.
+- **Performance model:** `socperf.py` counts head-of-line wait only from the traffic of the master itself when per-master
+  return applies. Waits at a shared target stay in the leaf queueing terms.
+
 ## Open
 
-- **Per-master response return (review item 6).** Not done. The flat core, the grouped tree (`fc_tnode`) and the
-  partition splitters all return responses in one order. For `soc9`, the root splitter `top_split` is also in
-  order, so a fix only at the fabric core does not help. The fix needs per-master order FIFOs and per-target owner
-  FIFOs in the flat core and in the root splitter (with one response channel per master), and a separate design for
-  the grouped tree.
-- **APB4 and AXI4-Lite ports for external blocks (review item 8).** Not done.
-- **Post-security SVA that runs in simulation.** Not done. SVA is checked by lint only.
+- The grouped tree (`fc_tnode`), the lower splitters and the splitters below an APB4 or AXI4-Lite boundary (for example
+  `hier_c` in `soc8_bus`) still return in one order. AXI4-Lite has no IDs, so one order is correct at that boundary.
+- The concurrent SVA in `sva/` is still checked for lint only.

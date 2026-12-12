@@ -7,6 +7,7 @@ This file is the one-page state of the project. The old phase reports are in [do
 - **SoC multi-master generator** (`fabric soc compile`): address map, decoders, arbiters, pipeline stages, outstanding-transaction queues, async CDC FIFOs with reset-safe crossings, power isolation, partition timeouts, security and firewall (fail-closed defaults), strict write ordering, soft reset, SystemRDL registers.
 - **Phase 0 single-master generator** (`fabric compile`): a pipelined register tree for a tile array, with ASIC sizing from a calibrated model.
 - **Pre-RTL model:** latency, bottleneck and timing slack for each path. The latency model matches RTL simulation cycle for cycle on the checked examples.
+- **Wave 3:** APB4 and AXI4-Lite master ports for `kind: external` blocks (`bus:`), post-security checks that run in simulation, and per-master response return (flat core and `fc` root splitter). Refer to `docs/WAVE3_REVIEW_FIXES.md`.
 - **Outputs:** RTL, SVA, SDC, C headers, Python register model, per-master address-map documents, JSON model, offline HTML viewer, DOT and Mermaid diagrams.
 - **Interfaces:** CLI with `--json` on every command. MCP server over stdio. The MCP server writes only below `FC_MCP_ROOT`.
 - **Generator output is stable:** SHA-256 golden hashes cover every file of every older example (`tests/golden_pre_phase8.json`, `tests/golden_pre_phase9.json`).
@@ -15,7 +16,7 @@ This file is the one-page state of the project. The old phase reports are in [do
 
 | Run | Result |
 |---|---|
-| All tools installed (Verilator, Icarus Verilog, systemrdl-compiler, Yosys, OpenSTA, ASAP7 liberty, Chrome, gcc) | 455 passed, 0 skipped |
+| All tools installed (Verilator, Icarus Verilog, systemrdl-compiler, Yosys, OpenSTA, ASAP7 liberty, Chrome, gcc) | 472 passed, 2 skipped (Wave 3 part 2) |
 | No EDA tools (`FC_EDA_BIN=/nonexistent`, `PATH=/usr/bin:/bin`), systemrdl-compiler installed | 304 passed, 151 skipped, 0 failed |
 | No EDA tools and no systemrdl-compiler | 254 passed, 201 skipped, 0 failed |
 
@@ -40,9 +41,10 @@ OpenROAD has not run on the Phase 7, 8 and 9 modules.
 
 ## Known Limits
 
-- A hung target stalls every master behind it. Per-master response return is planned.
-- External IP needs standard APB4 or AXI4-Lite master ports. They are planned.
-- SVA is checked for lint only. Tests do not simulate it.
+- Per-master response return exists in the flat core and in an `fc` root splitter (Wave 3). The grouped tree (`hierarchy: grouped`), the lower splitters and the splitters below an APB4 or AXI4-Lite boundary still return responses in one order. A hung target in those parts stalls every master behind it.
+- The post-security checks run in simulation from an `ifdef FC_SIM_ASSERT` block in the fabric (Icarus Verilog). The concurrent SVA in `sva/` is still checked for lint only, because the box and CI have no C++ build for Verilator `--binary`.
+- An AXI4-Lite external block carries AxPROT in offset bits 31:29 inside the fabric. Thus its size is at most 512 MiB (finding FC840). In the grouped and partitioned cores, AxPROT on that port is the fixed value 3'b010 (non-secure, unprivileged).
+- The APB4 external port has no PPROT signal.
 - SymbiYosys checks (`formal/`) are bounded (BMC) and use only port-level properties. Unbounded (k-induction) proofs and checks on internal Gray-pointer encoding do not exist yet. Refer to `docs/WAVE3_REVIEW_FIXES.md`.
 - Random multi-master traffic with a scoreboard is limited to the Wave 1 crossing testbench. Most testbenches are directed.
 - The CDC SDC binds only when the netlist keeps RTL register names. The Yosys script in `fabric_compiler/backends/openroad.py` does this with `rename -wire`. Other flows must do the same.

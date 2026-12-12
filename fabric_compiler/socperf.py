@@ -9,8 +9,11 @@ Structural, analytic model (no simulation):
   * queueing at shared resources (the fabric arbiter: 1 grant per fabric cycle; each block's APB
     leaf: 2 block cycles per access) with M/D/1 mean wait and an M/M/1 tail bound for p99
     (conservative for deterministic service);
-  * head-of-line blocking from the shared in-order return FIFO: a response waits behind earlier
-    in-flight responses from slower targets;
+  * head-of-line blocking from in-order return: a response waits behind earlier in-flight responses
+    from slower targets. With one shared return order (single master, grouped tree, AXI4-Lite root
+    splitter) every master's traffic counts. With per-master return (Wave 3: flat core and fc root
+    splitter with N > 1 masters) only the master's own in-flight traffic counts; cross-master waits
+    stay only as queueing at shared targets (leaf service), which the leaf terms already model;
   * OT occupancy by Little's law, capped by each master's OT depth (OT-bound throughput);
   * boot-sequence time (one write per register by the boot master, pipelined up to its OT);
   * the binding bottleneck: the component with the highest utilisation, or, when unloaded,
@@ -113,6 +116,16 @@ def _targets(M, m):
     return {n: v / s for n, v in raw.items()}
 
 
+def per_master_return(M):
+    """True when responses return in order per master (Wave 3), not in one shared order."""
+    if len(M["masters"]) < 2 or (M.get("hierarchy") or {}).get("mode") == "grouped":
+        return False
+    if M.get("partitions"):
+        from .splitters import per_master_root, _node
+        return per_master_root(M, _node(M, M["partitions"]["root"]))
+    return True
+
+
 def _mmd1(lam, s):
     rho = lam * s
     if rho >= 1:
@@ -159,8 +172,14 @@ def analyze(M, sz=None):
     p_busy = min(1.0, inflight)
     share = {n: sum(v for (m, b), v in lam.items() if b == n) / Lam for n in B} if Lam else {}
     findings, paths, masters = [], [], {}
+    pm = per_master_return(M)
     for m in M["masters"]:
         rows = []
+        if pm:   # Wave 3: HOL only from this master's own in-flight responses
+            lm = {b: v for (mn, b), v in lam.items() if mn == m["name"]}
+            Lm = sum(lm.values())
+            p_busy = min(1.0, sum(v * L0[b] for b, v in lm.items()))
+            share = {n: lm.get(n, 0) / Lm for n in B} if Lm else {}
         for n in sorted({v["block"] for v in m["map"]}, key=lambda x: B[x]["base"]):
             b = B[n]
             hol = sum(share.get(j, 0) * max(0.0, L0[j] - L0[n]) for j in B) * p_busy
@@ -225,7 +244,7 @@ def analyze(M, sz=None):
             w = masters[mn]["p99_worst_ps"]
             if w == "inf" or w > ns * 1000:
                 findings.append(_f("FC501", f"/perf_budgets/p99_ns/{mn}", f"master {mn} worst p99 {w} ps > budget {ns} ns", "Reduce load or path latency on the slow path."))
-    return {"model": "analytic: structural latency + M/D/1 mean / M/M/1-bound p99 + in-order HOL + Little's law",
+    return {"model": "analytic: structural latency + M/D/1 mean / M/M/1-bound p99 + in-order HOL" + (" (per master)" if per_master_return(M) else "") + " + Little's law",
             "fabric_period_ps": Tf, "masters": masters, "paths": paths,
             "resources": {k: {"utilisation": _r(r["rho"], 4), "mean_wait_ps": _r(r["wq"]), "p99_wait_ps": _r(r["wq99"]),
                               "offered_mops": round(r["lam"] * 1e6, 3), "capacity_mops": round(1e6 / r["service_ps"], 3), "desc": r["desc"]}

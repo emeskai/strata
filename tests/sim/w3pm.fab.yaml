@@ -1,0 +1,16 @@
+# Wave 3 test spec: flat core, two masters; 'slowx' is an external region the testbench stalls, 'regs' is fast.
+chip: w3pm
+fabric_clock: core
+clocks:
+  core: {freq: 500MHz}
+masters:
+  - name: cpu
+    bus: axi4-lite
+    ot_depth: 2
+    view: {access: {regs: RW, slowx: RW}}
+  - name: dbg
+    bus: apb4
+    view: {access: {regs: RW, slowx: RW}}
+blocks:
+  - {name: regs, base: 0x00000, regs: 4}
+  - {name: slowx, base: 0x10000, kind: external, size: 0x1000, timeout_cycles: 300}

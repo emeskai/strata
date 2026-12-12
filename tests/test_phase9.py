@@ -170,7 +170,7 @@ def test_soc9_sim(tmp_path):
     c = subprocess.run([_eda("iverilog"), "-g2012", "-o", str(exe), str(SIM / "tb_soc9.sv")] + sorted(str(x) for x in (d / "rtl").glob("*.sv")), capture_output=True, text=True)
     assert c.returncode == 0, c.stderr[-3000:]
     out = subprocess.run([_eda("vvp"), "-n", str(exe)], capture_output=True, text=True, timeout=300).stdout
-    assert "PASS 47/47" in out, out[-3000:]
+    assert "PASS 50/50" in out, out[-3000:]
     assert "LAT sub=53 cfg=10" in out
 
 
