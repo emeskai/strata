@@ -39,20 +39,25 @@ module fv_to_leaf (input logic clk, input logic dom_rst_n, input logic u_req_val
     if (d_acc) dq[3'(dn - 4'(d_ret))] <= d_req_data[43:36];
     dn <= !dom_rst_n ? 4'd0 : dn + 4'(d_acc) - 4'(d_ret);
   end
-  // stability is checked while the domain has never been reset (a domain reset deliberately withdraws the offer)
-  logic dr_seen = 1'b0; always @(posedge clk) if (rst_n && !dom_rst_n) dr_seen <= 1'b1;
+  // A reset cancels the old stability obligation. Stalls in the next epoch create fresh obligations.
+  logic reset_seen = 1'b0, recovered_stall = 1'b0;
+  always @(posedge clk) if (rst_n) begin
+    if (!dom_rst_n) reset_seen <= 1'b1;
+    if (reset_seen && dom_rst_n && d_req_valid && !d_req_ready) recovered_stall <= 1'b1;
+  end
   logic dv_q = 1'b0; logic [68:0] dd_q;
-  always @(posedge clk) begin dv_q <= rst_n && d_req_valid && !d_req_ready; dd_q <= d_req_data; end
+  always @(posedge clk) begin dv_q <= rst_n && dom_rst_n && d_req_valid && !d_req_ready; dd_q <= d_req_data; end
   always @* if (rst_n && age == 2'd3) begin
     if (u_resp_valid) a_no_spurious_response: assert (un != 4'd0);
     if (u_resp_valid && u_resp_data[33:32] == 2'b00) a_response_is_for_oldest_request: assert (u_resp_data[7:0] == uq[0]);
-    if (dv_q && dom_rst_n && !dr_seen) begin
+    if (dv_q && dom_rst_n) begin
       a_req_valid_stable: assert (d_req_valid);
       a_req_data_stable: assert (d_req_data == dd_q);
     end
   end
   always @* if (rst_n && age == 2'd3) begin
     c_timeout_then_ok: cover (u_resp_valid && u_resp_data[33:32] == 2'b00 && un >= 4'd2);
+    c_reset_after_recovered_stall: cover (recovered_stall && !dom_rst_n);
     c_timeout_error: cover (u_resp_valid && u_resp_data[33:32] != 2'b00);
   end
 endmodule
@@ -92,20 +97,25 @@ module fv_to_p9 (input logic clk, input logic dom_rst_n, input logic u_req_valid
     if (d_acc) dq[3'(dn - 4'(d_ret))] <= d_req_data[43:36];
     dn <= !dom_rst_n ? 4'd0 : dn + 4'(d_acc) - 4'(d_ret);
   end
-  // stability is checked while the domain has never been reset (a domain reset deliberately withdraws the offer)
-  logic dr_seen = 1'b0; always @(posedge clk) if (rst_n && !dom_rst_n) dr_seen <= 1'b1;
+  // A reset cancels the old stability obligation. Stalls in the next epoch create fresh obligations.
+  logic reset_seen = 1'b0, recovered_stall = 1'b0;
+  always @(posedge clk) if (rst_n) begin
+    if (!dom_rst_n) reset_seen <= 1'b1;
+    if (reset_seen && dom_rst_n && d_req_valid && !d_req_ready) recovered_stall <= 1'b1;
+  end
   logic dv_q = 1'b0; logic [68:0] dd_q;
-  always @(posedge clk) begin dv_q <= rst_n && d_req_valid && !d_req_ready; dd_q <= d_req_data; end
+  always @(posedge clk) begin dv_q <= rst_n && dom_rst_n && d_req_valid && !d_req_ready; dd_q <= d_req_data; end
   always @* if (rst_n && age == 2'd3) begin
     if (u_resp_valid) a_no_spurious_response: assert (un != 4'd0);
     if (u_resp_valid && u_resp_data[33:32] == 2'b00) a_response_is_for_oldest_request: assert (u_resp_data[7:0] == uq[0]);
-    if (dv_q && dom_rst_n && !dr_seen) begin
+    if (dv_q && dom_rst_n) begin
       a_req_valid_stable: assert (d_req_valid);
       a_req_data_stable: assert (d_req_data == dd_q);
     end
   end
   always @* if (rst_n && age == 2'd3) begin
     c_timeout_then_ok: cover (u_resp_valid && u_resp_data[33:32] == 2'b00 && un >= 4'd2);
+    c_reset_after_recovered_stall: cover (recovered_stall && !dom_rst_n);
     c_timeout_error: cover (u_resp_valid && u_resp_data[33:32] != 2'b00);
   end
 endmodule

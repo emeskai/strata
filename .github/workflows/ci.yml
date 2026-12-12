@@ -54,3 +54,10 @@ jobs:
           python -m pip install -e ".[dev,rdl]"
       - name: Run pytest
         run: python -m pytest -q -rs
+      - name: Verify the installed wheel outside the checkout
+        run: |
+          python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/strata-dist" .
+          python -m venv "$RUNNER_TEMP/strata-wheel-env"
+          "$RUNNER_TEMP/strata-wheel-env/bin/pip" install "$RUNNER_TEMP"/strata-dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/strata-wheel-env/bin/fabric" verify "$GITHUB_WORKSPACE/examples/soc9/soc9.fab.yaml" --seed 42 --json

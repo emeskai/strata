@@ -9,7 +9,7 @@ import yaml
 from . import soc, tools
 
 HERE = Path(__file__).resolve().parent
-PROFILE = HERE.parent / "examples/soc9/soc9.fab.yaml"
+PROFILE = HERE / "profiles/soc9.fab.yaml"
 
 
 def transactions(spec, seed):
@@ -41,8 +41,22 @@ def transactions(spec, seed):
     yield 0, other, 0, 1, 0, words[other]
 
 
-def compare(trace, vectors):
-    rows = [line.split()[1:] for line in trace.splitlines() if line.startswith("TX ")]
+def recovery_expectations(spec, vectors):
+    # The switched bank was initialized during the serial phase. On power-up
+    # it resets, while the always-on bank must retain its seeded data.
+    words = {addr: data for op, addr, data, _, status, _ in vectors if op == 1 and status == 0}
+    bases = {block["name"]: block["base"] for block in spec["blocks"]}
+    slow, cfg = bases["sub_ctrl"], bases["cfg"]
+    cpu = [(0, slow, 0, 1, 2, 0)]
+    cpu.extend((0, cfg + offset, 0, 1, 0, words[cfg + offset]) for offset in (0, 4, 8))
+    cpu.append((0, slow, 0, 1, 0, 0))
+    debug_addr = bases["tile"] + 12
+    dbg = [(0, addr, 0, 1, 0, words[addr]) for addr in (debug_addr, cfg + 12)]
+    return cpu, dbg
+
+
+def compare(trace, vectors, channel="TX"):
+    rows = [line.split()[1:] for line in trace.splitlines() if line.startswith(channel + " ")]
     for i, (op, addr, _, _, status, data) in enumerate(vectors):
         expected = [f"{status:x}", f"{data:08x}"]
         actual = rows[i] if i < len(rows) else []
@@ -81,10 +95,17 @@ def verify(path, seed):
                             str(HERE / "verify_soc9.sv"), *rtl], cwd=root, capture_output=True,
                            text=True, timeout=90, check=True)
             sim = subprocess.run([vvp, "-n", "sim.vvp"], cwd=root, capture_output=True, text=True, timeout=90)
-            failure = compare(sim.stdout, vectors)
+            cpu, dbg = recovery_expectations(spec, vectors)
+            failure = compare(sim.stdout, vectors + cpu)
+            if failure:
+                failure["master"] = "cpu"
+            else:
+                failure = compare(sim.stdout, dbg, "DBG")
+                if failure:
+                    failure["master"] = "dbg"
             if sim.returncode or failure:
                 return dict(report, **failure, diagnostic=(sim.stdout + sim.stderr)[-600:])
-            return dict(report, ok=True, transactions=len(vectors))
+            return dict(report, ok=True, transactions=len(vectors) + len(cpu) + len(dbg))
     except subprocess.CalledProcessError as err:
         return dict(report, error=f"RTL compile exited {err.returncode}", diagnostic=(err.stdout + err.stderr)[-2000:])
     except (OSError, ValueError, yaml.YAMLError, subprocess.TimeoutExpired) as err:
