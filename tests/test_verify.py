@@ -28,7 +28,7 @@ def test_soc9_cli(tmp_path, capsys):
     if not all(tools.find(tool) for tool in ("iverilog", "vvp")):
         pytest.skip("Icarus and vvp required")
     assert main(["verify", str(PROFILE), "--seed", "42", "--json"]) == 0
-    assert json.loads(capsys.readouterr().out) == {"ok": True, "seed": 42, "transactions": 136}
+    assert json.loads(capsys.readouterr().out) == {"ok": True, "seed": 42, "transactions": 147}
 
 
 def test_packaged_profile_matches_example():

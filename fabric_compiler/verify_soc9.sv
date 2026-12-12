@@ -31,6 +31,46 @@ module verify_soc9;
     do @(posedge clk); while (!arr);
     @(negedge clk); ar = 0;
   endtask
+  // A bus completion does not tell software whether a command executed.
+  // Count successful destination writes independently, including late writes.
+  integer leaf_writes = 0;
+  logic track_commands = 0;
+  always @(posedge dut.sub_ctrl_clk)
+    if (track_commands && dut.sub_ctrl_trst_n && dut.sub_ctrl_psel &&
+        dut.sub_ctrl_penable && dut.sub_ctrl_pready && dut.sub_ctrl_pwrite &&
+        !dut.sub_ctrl_pslverr) begin
+      if (!power_on || dut.sub_ctrl_pwdata !== 32'hc011abcd || dut.sub_ctrl_paddr !== 0)
+        $fatal(1, "unexpected destination write during recovery");
+      leaf_writes <= leaf_writes + 1;
+    end
+
+  task automatic issue_command(input bit data_first);
+    op = 1; addr = SUB; data = 32'hc011abcd; wstrb = 4'hf;
+    fork
+      begin
+        if (data_first) repeat (3) @(negedge clk);
+        aw = 1;
+        do @(posedge clk); while (!awr);
+        @(negedge clk); aw = 0;
+      end
+      begin
+        if (!data_first) repeat (3) @(negedge clk);
+        w = 1;
+        do @(posedge clk); while (!wr);
+        @(negedge clk); w = 0;
+      end
+    join
+  endtask
+  task automatic collect_write;
+    wait (bv);
+    @(negedge clk); br = 1;
+    @(negedge clk); br = 0;
+  endtask
+  task automatic read_command;
+    op = 0; issue_read(SUB); rr = 1;
+    do @(posedge clk); while (!rv);
+    @(negedge clk); rr = 0;
+  endtask
   task automatic debug_read(input logic [31:0] a);
     paddr = a; psel = 1;
     @(negedge clk); penable = 1;
@@ -108,8 +148,46 @@ module verify_soc9;
       repeat (20) @(negedge slow);
       @(negedge clk); issue_read(SUB);
     end
+    rr = 1;
+    do @(posedge clk); while (!rv);
+    @(negedge clk); rr = 0; track_commands = 1;
+
+    // Lose power before the stopped destination could execute the write.
+    running = 0;
+    issue_command(0);
+    repeat (18) @(negedge clk);
+    power_on = 0;
+    collect_write();
+    debug_read(CFG + 12); // always-on bank remains accessible with the slow clock stopped
+    issue_command(1); collect_write(); // another command while isolated
+    running = 1; repeat (8) @(negedge slow);
+    power_on = 1; repeat (20) @(negedge slow);
+    @(negedge clk); read_command();
+    if (leaf_writes != 0) $fatal(1, "isolated writes replayed after wake");
+
+    // Cut power just after the destination accepted the command. Its
+    // completion is still crossing to the fabric when power is removed.
+    issue_command(1);
+    wait (leaf_writes == 1);
+    @(negedge clk); power_on = 0;
+    collect_write();
+    repeat (10) @(negedge slow);
+    power_on = 1; repeat (20) @(negedge slow);
+    @(negedge clk); read_command();
+    issue_command(0); collect_write();
+    if (leaf_writes != 2) $fatal(1, "post-commit retry count %0d", leaf_writes);
+    read_command();
+
+    // A clock stop alone preserves the parked write. It executes after
+    // timeout on restart, then a software retry executes it a second time.
+    running = 0; issue_command(0); collect_write();
+    if (leaf_writes != 2) $fatal(1, "write reached stopped destination");
+    running = 1;
+    wait (leaf_writes == 3);
+    @(negedge clk); issue_command(1); collect_write(); read_command();
     br = 1; rr = 1;
     repeat (500) @(negedge clk);
+    if (leaf_writes != 4) $fatal(1, "unexpected command count %0d", leaf_writes);
     $display("DONE");
     $finish;
   end

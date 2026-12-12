@@ -60,8 +60,15 @@ def recovery_expectations(spec, vectors):
     cpu = [(0, slow, 0, 1, 2, 0)]
     cpu.extend((0, cfg + offset, 0, 1, 0, words[cfg + offset]) for offset in (0, 4, 8))
     cpu.append((0, slow, 0, 1, 0, 0))
+    command = 0xc011abcd
+    failed_write = (1, slow, command, 1, 2, 0)
+    retry = (1, slow, command, 1, 0, 0)
+    reset_read = (0, slow, 0, 1, 0, 0)
+    command_read = (0, slow, 0, 1, 0, command)
+    cpu.extend([failed_write, failed_write, reset_read, failed_write, reset_read,
+                retry, command_read, failed_write, retry, command_read])
     debug_addr = bases["tile"] + 12
-    dbg = [(0, addr, 0, 1, 0, words[addr]) for addr in (debug_addr, cfg + 12)]
+    dbg = [(0, addr, 0, 1, 0, words[addr]) for addr in (debug_addr, cfg + 12, cfg + 12)]
     return cpu, dbg
 
 
