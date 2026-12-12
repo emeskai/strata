@@ -15,3 +15,10 @@ route.guide
 spike/work_p5b_or/
 build/
 *.egg-info/
+/formal/fc_*_bmc/
+/formal/fc_*_cover/
+/formal/fc_*_prove/
+/formal/fc_cdc_fifo/
+/formal/fc_iso/
+/formal/fc_timeout/
+/formal/fc_p9_timeout/

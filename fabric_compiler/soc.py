@@ -718,7 +718,7 @@ def emit_fabric(M):
             ar = " && ".join([f"rn_{fc}"] + ([f"rn_{tc}"] if tc != fc else []) + ([f"pwr_on_{pn}"] if pd["switchable"] else []))
             L.append(f"  logic {nm}_tok, {nm}_tbk, {nm}_rdy;" + (f" logic {nm}_pws;" if pd["switchable"] else ""))
             iso_at = len(L)
-            L += [f"  fc_iso #(.AW({AW}), .MODE(1'b{1 if pd.get("iso_mode") == "value" and pd["switchable"] else 0}), .SAFE(32'h{pd.get("iso_value", 0) if pd["switchable"] else 0:08x})) u_iso_{nm} (.clk(clk_{fc}), .rst_n(rn_{fc}), .pwr_on({nm}_rdy),",
+            L += [f"  fc_iso #(.AW({AW}), .MODE(1'b{1 if pd.get('iso_mode') == 'value' and pd['switchable'] else 0}), .SAFE(32'h{pd.get('iso_value', 0) if pd['switchable'] else 0:08x})) u_iso_{nm} (.clk(clk_{fc}), .rst_n(rn_{fc}), .pwr_on({nm}_rdy),",
                   f"    .u_req_valid(t_in_valid[{t}]), .u_req_ready(t_in_ready[{t}]), .u_req_data(t_in_data),",
                   f"    .u_resp_valid(t_resp_valid[{t}]), .u_resp_ready(t_resp_ready[{t}]), .u_resp_data(t_resp_data[{t}]),",
                   f"    .d_req_valid({nm}_dv), .d_req_ready({nm}_dr), .d_req_data({nm}_dd), .d_resp_valid({nm}_rv), .d_resp_ready({nm}_rr), .d_resp_data({nm}_rd));",

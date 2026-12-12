@@ -1,0 +1,22 @@
+[tasks]
+bmc
+cover
+
+[options]
+bmc: mode bmc
+bmc: depth 12
+cover: mode cover
+cover: depth 30
+multiclock on
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal fc_soc_lib.sv
+read -formal fv_cdc_fifo.sv
+prep -top fv_cdc_fifo
+
+[files]
+../fabric_compiler/rtl_lib/fc_soc_lib.sv
+fv_cdc_fifo.sv

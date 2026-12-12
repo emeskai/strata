@@ -1,0 +1,25 @@
+[tasks]
+bmc
+cover
+
+[options]
+bmc: mode bmc
+bmc: depth 12
+cover: mode cover
+cover: depth 16
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal fc_soc_lib.sv
+read -formal fc_p7a_lib.sv
+read -formal fc_p9_lib.sv
+read -formal fv_timeout.sv
+prep -top fv_to_p9
+
+[files]
+../fabric_compiler/rtl_lib/fc_soc_lib.sv
+../fabric_compiler/rtl_lib/fc_p7a_lib.sv
+../fabric_compiler/rtl_lib/fc_p9_lib.sv
+fv_timeout.sv

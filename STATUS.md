@@ -25,7 +25,7 @@ Static checks on the generated fabrics:
 - slang gives 0 errors and 0 warnings.
 - OpenSTA 2.3.1 binds every cell pattern of the `soc4` CDC constraints to real flops in a Yosys-synthesized ASAP7 netlist (test `tests/test_wave2_sdc_binding.py`).
 
-CI (`.github/workflows/ci.yml`) runs the tests on Python 3.11 and 3.13, and runs Verilator and Icarus Verilog tests in a second job.
+CI (`.github/workflows/ci.yml`) runs the tests on Python 3.11 and 3.13. A second job installs a pinned OSS CAD Suite (2026-11-30) and runs the Verilator, Icarus Verilog and SymbiYosys tests.
 
 ## Timing Results
 
@@ -42,10 +42,10 @@ OpenROAD has not run on the Phase 7, 8 and 9 modules.
 
 - A hung target stalls every master behind it. Per-master response return is planned.
 - External IP needs standard APB4 or AXI4-Lite master ports. They are planned.
-- SVA is checked for lint only. Tests do not simulate it. No formal proof (for example SymbiYosys) exists yet for the CDC FIFO, the isolator and the timeouts.
+- SVA is checked for lint only. Tests do not simulate it.
+- SymbiYosys checks (`formal/`) are bounded (BMC) and use only port-level properties. Unbounded (k-induction) proofs and checks on internal Gray-pointer encoding do not exist yet. Refer to `docs/WAVE3_REVIEW_FIXES.md`.
 - Random multi-master traffic with a scoreboard is limited to the Wave 1 crossing testbench. Most testbenches are directed.
 - The CDC SDC binds only when the netlist keeps RTL register names. The Yosys script in `fabric_compiler/backends/openroad.py` does this with `rename -wire`. Other flows must do the same.
 - A partition with its own clock, power domain or timeout must use the internal `fc` boundary bus.
 - `partitions:` does not work with `soft_reset`, Q-Channel or `hierarchy: grouped` (finding FC916).
 - The pre-RTL timing check (FC403) models the flat core. It does not model each splitter.
-- The CI workflow has not run yet. Ubuntu packages older Verilator and Icarus Verilog versions than the ones used in development.
