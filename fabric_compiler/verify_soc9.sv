@@ -25,6 +25,8 @@ module verify_soc9;
     .dbg_pwdata(32'd0), .dbg_pstrb(4'd0), .dbg_pready(pready), .dbg_pslverr(pslverr), .dbg_prdata(prdata));
   localparam logic [31:0] SUB = 32'h00100000, CFG = 32'h00300000;
   integer fd, op, completed_reads = 0;
+  logic stress = 0;
+  integer completed_writes = 0;
   wire writing = op == 1 || op >= 3;
   task automatic issue_read(input logic [31:0] a);
     addr = a; ar = 1;
@@ -77,12 +79,77 @@ module verify_soc9;
     do @(posedge clk); while (!pready);
     @(negedge clk); psel = 0; penable = 0;
   endtask
+  task automatic stress_returns;
+    integer plan, offset, delay_cycles, cut_power, rounds, power_cuts;
+    integer reads_before, writes_before, r_stalls, b_stalls;
+    logic [31:0] pattern, tag;
+    plan = $fopen("stress.txt", "r");
+    if (!plan) $fatal(1, "missing stress schedule");
+    rounds = 0; power_cuts = 0; r_stalls = 0; b_stalls = 0;
+    stress = 1;
+    while ($fscanf(plan, "%d %d %d %h %h", offset, delay_cycles, cut_power, pattern, tag) == 5) begin
+      reads_before = completed_reads; writes_before = completed_writes;
+      rr = 0; br = 0; running = 0;
+      issue_read(SUB);
+      issue_read(CFG + 4 * offset);
+      issue_read(CFG + 4 * ((offset + 1) % 3));
+      addr = CFG + 12; data = tag; wstrb = 4'hf; aw = 1; w = 1;
+      while (aw || w) begin
+        logic a_taken, w_taken;
+        @(posedge clk); a_taken = aw && awr; w_taken = w && wr;
+        @(negedge clk);
+        if (a_taken) aw = 0;
+        if (w_taken) w = 0;
+      end
+      // No earlier requests remain in either target from a previous batch.
+      // Observe the younger read waiting at the root while the older slow
+      // target still has no response. Count each four-slot batch only once.
+      do @(posedge clk); while (!(dut.p8_misc_resp_valid && !dut.p8_misc_resp_ready &&
+                                  !dut.p8_sub_resp_valid));
+      @(negedge clk);
+      repeat (delay_cycles) @(negedge clk);
+      if (dut.p8_misc_resp_valid !== 1 || dut.p8_misc_resp_ready !== 0 ||
+          dut.p8_misc_resp_data[34] !== 0 || dut.p8_sub_resp_valid !== 0)
+        $fatal(1, "inversion disappeared before slow target release");
+      if (cut_power) begin power_on = 0; power_cuts++; end
+      else running = 1;
+      fork
+        debug_read(32'h0020000c);
+        begin
+          while (completed_reads < reads_before + 3 || completed_writes < writes_before + 1) begin
+            pattern = {pattern[30:0], pattern[31] ^ pattern[21] ^ pattern[1] ^ pattern[0]};
+            rr = pattern[0] && pattern[4]; br = pattern[11] && pattern[7];
+            @(posedge clk);
+            if (rv && !rr) r_stalls++;
+            if (bv && !br) b_stalls++;
+            @(negedge clk);
+          end
+        end
+      join
+      rr = 0; br = 0;
+      debug_read(CFG + 12); // independent master observes the written tag
+      if (cut_power) begin
+        power_on = 1; running = 1;
+        repeat (20) @(negedge slow);
+        @(negedge clk);
+      end
+      rounds++;
+    end
+    $fclose(plan);
+    if (rounds != 64 || power_cuts != 8 || !r_stalls || !b_stalls)
+      $fatal(1, "incomplete stress coverage");
+    $display("COVER %0d %0d %0d %0d", rounds, power_cuts, r_stalls, b_stalls);
+  endtask
   always @(posedge clk) begin
     if (psel && penable && pready) $display("DBG %h %08h", pslverr, prdata);
     if (rv && rr) completed_reads <= completed_reads + 1;
-    if (bv && br) $display("TX %h 00000000", bs);
+    if (bv && br) begin
+      completed_writes <= completed_writes + 1;
+      if (stress) $display("STW %h 00000000", bs);
+      else $display("TX %h 00000000", bs);
+    end
     if (rv && rr) $display("TX %h %08h", rs, rd);
-    if ((bv && !writing) || (rv && writing)) $fatal(1, "unexpected response channel");
+    if (!stress && ((bv && !writing) || (rv && writing))) $fatal(1, "unexpected response channel");
   end
   initial begin
     repeat (5) @(negedge slow);
@@ -185,11 +252,12 @@ module verify_soc9;
     running = 1;
     wait (leaf_writes == 3);
     @(negedge clk); issue_command(1); collect_write(); read_command();
+    stress_returns();
     br = 1; rr = 1;
     repeat (500) @(negedge clk);
     if (leaf_writes != 4) $fatal(1, "unexpected command count %0d", leaf_writes);
     $display("DONE");
     $finish;
   end
-  initial begin #200000; $fatal(1, "watchdog addr=%h", addr); end
+  initial begin #2000000; $fatal(1, "watchdog addr=%h", addr); end
 endmodule

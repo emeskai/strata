@@ -270,3 +270,12 @@ can already have reached the destination, or can still execute on clock restart.
 Retrying a non-idempotent command therefore requires device-specific evidence
 of completion or a duplicate-suppression protocol. The example models logical
 power and reset behavior with a normal register and a destination write counter.
+
+The seeded return-path stress issues 64 four-slot CPU batches. Each batch
+observes a younger fast read response waiting at the root while the older
+slow partition has no response. Eight batches cut power at that point. The
+others restart the slow clock after a seeded delay. The checker varies CPU
+read and write response backpressure independently, compares each channel in
+order, and checks concurrent debug reads and cross-master write readback.
+The JSON report counts witnessed inverted batches, power cuts during those
+inversions, and cycles of actual stalled read and write responses.

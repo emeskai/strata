@@ -72,6 +72,29 @@ def recovery_expectations(spec, vectors):
     return cpu, dbg
 
 
+def stress_schedule(spec, vectors, seed):
+    rng = random.Random(seed)
+    bases = {block["name"]: block["base"] for block in spec["blocks"]}
+    slow, cfg, tile = bases["sub_ctrl"], bases["cfg"], bases["tile"]
+    words = {a: d for op, a, d, _, status, _ in vectors if op == 1 and status == 0}
+    slow_value = 0xc011abcd  # written by the preceding retry sequence
+    rows, reads, writes, debug = [], [], [], []
+    for batch in range(64):
+        offset = rng.randrange(3)
+        off = batch % 8 == 7
+        tag = rng.getrandbits(32)
+        rows.append(f"{offset} {rng.randrange(2, 22)} {int(off)} {rng.randrange(1, 2**32):x} {tag:x}")
+        if off:
+            slow_value = 0
+        reads.append((0, slow, 0, 1, 2 if off else 0, slow_value))
+        for index in (offset, (offset + 1) % 3):
+            addr = cfg + 4 * index
+            reads.append((0, addr, 0, 1, 0, words[addr]))
+        writes.append((1, cfg + 12, tag, 1, 0, 0))
+        debug.extend([(0, tile + 12, 0, 1, 0, words[tile + 12]), (0, cfg + 12, 0, 1, 0, tag)])
+    return rows, reads, writes, debug
+
+
 def compare(trace, vectors, channel="TX"):
     rows = [line.split()[1:] for line in trace.splitlines() if line.startswith(channel + " ")]
     for i, (op, addr, _, _, status, data) in enumerate(vectors):
@@ -108,21 +131,30 @@ def verify(path, seed):
                     rtl.append(str(dest))
             (root / "vectors.txt").write_text("".join(
                 f"{op} {addr:x} {data:x} {prot:x}\n" for op, addr, data, prot, _, _ in vectors))
+            schedule, reads, writes, debug = stress_schedule(spec, vectors, seed)
+            (root / "stress.txt").write_text("\n".join(schedule) + "\n")
             subprocess.run([iv, "-g2012", "-s", "verify_soc9", "-o", "sim.vvp",
                             str(HERE / "verify_soc9.sv"), *rtl], cwd=root, capture_output=True,
                            text=True, timeout=90, check=True)
             sim = subprocess.run([vvp, "-n", "sim.vvp"], cwd=root, capture_output=True, text=True, timeout=90)
             cpu, dbg = recovery_expectations(spec, vectors)
-            failure = compare(sim.stdout, vectors + cpu)
+            failure = compare(sim.stdout, vectors + cpu + reads)
             if failure:
                 failure["master"] = "cpu"
             else:
-                failure = compare(sim.stdout, dbg, "DBG")
+                failure = compare(sim.stdout, dbg + debug, "DBG")
                 if failure:
                     failure["master"] = "dbg"
+            if not failure:
+                failure = compare(sim.stdout, writes, "STW")
+                if failure:
+                    failure["master"] = "cpu-write"
             if sim.returncode or failure:
                 return dict(report, **failure, diagnostic=(sim.stdout + sim.stderr)[-600:])
-            return dict(report, ok=True, transactions=len(vectors) + len(cpu) + len(dbg))
+            coverage = next(line for line in sim.stdout.splitlines() if line.startswith("COVER "))
+            names = ("inverted_batches", "power_cut_inversions", "read_stall_cycles", "write_stall_cycles")
+            return dict(report, ok=True, transactions=len(vectors) + len(cpu) + len(dbg) + len(reads)
+                        + len(debug) + len(writes), coverage=dict(zip(names, map(int, coverage.split()[1:]))))
     except subprocess.CalledProcessError as err:
         return dict(report, error=f"RTL compile exited {err.returncode}", diagnostic=(err.stdout + err.stderr)[-2000:])
     except (OSError, ValueError, yaml.YAMLError, subprocess.TimeoutExpired) as err:
