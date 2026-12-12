@@ -130,6 +130,10 @@ def main(argv=None):
             p.add_argument("--dry-run", action="store_true", help="compile and report what would be written; touch nothing")
         if name == "explain":
             p.add_argument("--cut", help="only this cut point")
+    p = sub.add_parser("verify", help="check soc9 transactions against an independent register oracle")
+    p.add_argument("spec")
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--json", action="store_true")
     p = sub.add_parser("schema")
     p.add_argument("--json", action="store_true", help="(output is always JSON)")
     p.add_argument("--soc", action="store_true", help="the SoC fabric schema instead of the Phase 0 spec schema")
@@ -179,6 +183,11 @@ def main(argv=None):
     p.add_argument("--item", help="explain: only items starting with this (e.g. ot_depth, link.tile, cdc)")
     _query_args(p)
     args = ap.parse_args(argv)
+    if args.cmd == "verify":
+        from .verify import verify
+        result = verify(args.spec, args.seed)
+        _emit(args, result, json.dumps(result))
+        return 0 if result["ok"] else 1
     if args.cmd == "mcp":
         from .mcp_server import serve
         return serve()
